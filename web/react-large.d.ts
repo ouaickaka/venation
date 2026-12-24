@@ -61,3 +61,5 @@ export const Filter: Icon;
 export const Calendar: Icon;
 export const Candle: Icon;
 export const Lantern: Icon;
+export const Hide: Icon;
+export const Unlock: Icon;

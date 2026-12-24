@@ -27,9 +27,10 @@
   "folder": "c6262956e8bd",
   "ghost": "ed026c2475c3",
   "heart": "ffd0346fa26c",
+  "hide": "feaee1bc7d04",
   "home": "d4f7bdfc43a6",
   "image": "014aeb3c2fd3",
-  "key": "52ce4e0bb513",
+  "key": "d2f106e237d5",
   "lantern": "9e706d14c3c9",
   "link": "4199f1873bb5",
   "lock": "b757b9cecddc",
@@ -54,6 +55,7 @@
   "terminal": "25fb633f8267",
   "trash": "dc158a21fd58",
   "undo": "36eb3e6ad4f3",
+  "unlock": "ef189222440f",
   "upload": "289efe9ecce1",
   "user": "825fa9aeb644",
   "vein": "3de7a9d46066",
@@ -61,5 +63,7 @@
   "warning": "5fd45cf39ee8",
   "web": "55ef19ec8f9c"
  },
- "undecided": []
+ "undecided": [
+  "key"
+ ]
 }

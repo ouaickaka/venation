@@ -45,6 +45,8 @@ const app = { page: 'chat', asked: true, find: '', files: [['folder', 'sounds', 
 const pages = { chat: 'chat', files: 'folder', alerts: 'bell', bots: 'bot', settings: 'settings' };
 const button = (act, glyph, label, extra = '') => `<button type="button" class="tool" data-act="${act}" aria-label="${label}" title="${label}" ${extra}>${icon(glyph)}</button>`;
 const alerts = [['warning', 'the disk is nearly full', 'now'], ['vial', 'one test failed', '4 min'], ['skull', 'moth crashed', '6 min'], ['check', 'the build is done', '9 min'], ['clock', 'a routine starts at 09:00', '1 h']];
+/** What a setting looks like when it is off, where that is a picture of its own. */
+const off = { eye: 'hide', lock: 'unlock', sound: 'mute' };
 const panes = {
   chat: () => `<div class="say">${icon('user', 24, 'shaded')}<p>tidy the sounds folder</p></div>
     <div class="say">${icon('bot', 24, 'shaded')}<div><p>two files are not used anywhere.</p>
@@ -57,7 +59,7 @@ const panes = {
   },
   alerts: () => alerts.map(([g, t, w]) => `<div class="row">${icon(g, 24, 'shaded')}<b>${t}</b><small>${w}</small></div>`).join(''),
   bots: () => `<div class="empty">${icon('bot', 48, 'shaded')}<p>one bot is working</p><button type="button" class="do main" data-tymbal="join">${icon('plus', 16, 'shaded')}new bot</button></div>`,
-  settings: () => [['eye', 'show each step'], ['bolt', 'run without asking'], ['lock', 'lock when idle'], ['pulse', 'heartbeat']].map(([g, t]) => `<div class="row">${icon(g, 24, app[g] ? 'shaded' : 'line')}<b>${t}</b><small><button type="button" class="do" data-act="switch" data-key="${g}" data-tymbal="toggle" aria-pressed="${!!app[g]}" aria-label="${t}">${app[g] ? 'on' : 'off'}</button></small></div>`).join(''),
+  settings: () => [['eye', 'show each step'], ['lock', 'lock when idle'], ['sound', 'sounds']].map(([g, t]) => `<div class="row">${icon(off[g] && !app[g] ? off[g] : g, 24, app[g] ? 'shaded' : 'line')}<b>${t}</b><small><button type="button" class="do" data-act="switch" data-key="${g}" data-tymbal="toggle" aria-pressed="${!!app[g]}" aria-label="${t}">${app[g] ? 'on' : 'off'}</button></small></div>`).join(''),
 };
 function draw() {
   $('nav').innerHTML = Object.entries(pages).map(([p, g]) => `<button type="button" data-page="${p}" aria-label="${p}" data-tymbal="navigate" ${p === app.page ? 'aria-current="page"' : ''}>${icon(g, 24, p === app.page ? 'shaded' : 'line')}<em>${p}</em>${p === 'alerts' && !app.seen ? `<i>${alerts.length}</i>` : ''}</button>`).join('');

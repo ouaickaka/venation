@@ -61,3 +61,5 @@ export const Filter = /*#__PURE__*/ icon(d.Filter);
 export const Calendar = /*#__PURE__*/ icon(d.Calendar);
 export const Candle = /*#__PURE__*/ icon(d.Candle);
 export const Lantern = /*#__PURE__*/ icon(d.Lantern);
+export const Hide = /*#__PURE__*/ icon(d.Hide);
+export const Unlock = /*#__PURE__*/ icon(d.Unlock);

@@ -2,7 +2,7 @@
 
 Icons for the web and the terminal, made of the same dots by the same [Blood](https://blood-lang.org) code. Solid things in one colour, lit from the upper left. A venation is the pattern of veins in an insect's wing.
 
-An early version: 60 icons, not published yet.
+An early version: 62 icons, not published yet.
 
 ```jsx
 import { Check } from '@ouaickaka/venation/react';

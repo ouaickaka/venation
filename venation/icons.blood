@@ -6,9 +6,9 @@
 namespace venation
 
 @derive(Copy, Eq, Hash)
-pub enum Icon { Check, Close, Search, Settings, Bell, Terminal, Folder, Trash, User, Heart, Clock, Disk, Plus, File, Edit, Lock, Eye, Play, Warning, Chat, Bot, Bug, Bolt, Drop, Vial, Syringe, Bag, Vein, Pulse, Skull, Cell, Link, Bone, Stop, Send, Refresh, Home, Key, Book, Quill, Build, Web, Mail, Moon, Ghost, Pause, Download, Copy, Upload, Undo, Image, Sound, Mute, Rose, Shield, Crown, Filter, Calendar, Candle, Lantern }
+pub enum Icon { Check, Close, Search, Settings, Bell, Terminal, Folder, Trash, User, Heart, Clock, Disk, Plus, File, Edit, Lock, Eye, Play, Warning, Chat, Bot, Bug, Bolt, Drop, Vial, Syringe, Bag, Vein, Pulse, Skull, Cell, Link, Bone, Stop, Send, Refresh, Home, Key, Book, Quill, Build, Web, Mail, Moon, Ghost, Pause, Download, Copy, Upload, Undo, Image, Sound, Mute, Rose, Shield, Crown, Filter, Calendar, Candle, Lantern, Hide, Unlock }
 
-pub const ICONS: [Icon; 60] = [.Check, .Close, .Search, .Settings, .Bell, .Terminal, .Folder, .Trash, .User, .Heart, .Clock, .Disk, .Plus, .File, .Edit, .Lock, .Eye, .Play, .Warning, .Chat, .Bot, .Bug, .Bolt, .Drop, .Vial, .Syringe, .Bag, .Vein, .Pulse, .Skull, .Cell, .Link, .Bone, .Stop, .Send, .Refresh, .Home, .Key, .Book, .Quill, .Build, .Web, .Mail, .Moon, .Ghost, .Pause, .Download, .Copy, .Upload, .Undo, .Image, .Sound, .Mute, .Rose, .Shield, .Crown, .Filter, .Calendar, .Candle, .Lantern]
+pub const ICONS: [Icon; 62] = [.Check, .Close, .Search, .Settings, .Bell, .Terminal, .Folder, .Trash, .User, .Heart, .Clock, .Disk, .Plus, .File, .Edit, .Lock, .Eye, .Play, .Warning, .Chat, .Bot, .Bug, .Bolt, .Drop, .Vial, .Syringe, .Bag, .Vein, .Pulse, .Skull, .Cell, .Link, .Bone, .Stop, .Send, .Refresh, .Home, .Key, .Book, .Quill, .Build, .Web, .Mail, .Moon, .Ghost, .Pause, .Download, .Copy, .Upload, .Undo, .Image, .Sound, .Mute, .Rose, .Shield, .Crown, .Filter, .Calendar, .Candle, .Lantern, .Hide, .Unlock]
 
 pub fn Icon.name(i: Icon) -> str {
     match i {
@@ -72,6 +72,8 @@ pub fn Icon.name(i: Icon) -> str {
         .Calendar => "calendar",
         .Candle => "candle",
         .Lantern => "lantern",
+        .Hide => "hide",
+        .Unlock => "unlock",
     }
 }
 
@@ -138,6 +140,8 @@ pub fn Icon.job(i: Icon) -> str {
         .Calendar => "a day",
         .Candle => "an idea",
         .Lantern => "help, a light in the dark",
+        .Hide => "not shown",
+        .Unlock => "open to change",
     }
 }
 
@@ -204,6 +208,8 @@ pub fn Icon.glyph(i: Icon) -> str {
         .Calendar => "▦",
         .Candle => "¡",
         .Lantern => "?",
+        .Hide => "◡",
+        .Unlock => "⚲",
     }
 }
 
@@ -545,14 +551,11 @@ fn Icon.shapes(i: Icon) -> Vec<Shape> {
             bar(round(1.6), 1.0, 21.2, 23.0, 23.8),
         ],
         .Key => [
-            disc(round(2.0), 12.0, 3.7, 3.5),
-            disc(round(2.0), 7.8, 8.8, 3.5),
-            disc(round(2.0), 16.2, 8.8, 3.5),
-            disc(.Cut, 12.0, 3.7, 1.5),
-            disc(.Cut, 7.8, 8.8, 1.5),
-            disc(.Cut, 16.2, 8.8, 1.5),
-            bar(face(1.0, 1.0), 11.0, 7.0, 13.0, 24.0),
-            bar(face(1.0, 1.0), 9.0, 12.6, 15.0, 14.0),
+            bar(face(1.0, 1.0), 11.0, 12.0, 13.0, 24.0),
+            Shape { finish: round(4.5), start: at(12.0, 0.0), steps: [bend(14.6, 2.0, 18.6, 3.8, 18.6, 7.4), bend(18.6, 10.8, 15.6, 12.8, 12.0, 12.8), bend(8.4, 12.8, 5.4, 10.8, 5.4, 7.4), bend(5.4, 3.8, 9.4, 2.0, 12.0, 0.0)] },
+            bar(.Cut, 11.2, 2.8, 12.8, 11.0),
+            bar(.Cut, 9.46, 4.8, 14.54, 6.4),
+            bar(face(1.0, 1.0), 9.4, 13.4, 14.6, 14.8),
             bar(face(1.0, 1.0), 13.0, 17.0, 17.5, 19.0),
             bar(face(1.0, 1.0), 13.0, 21.0, 16.5, 23.0),
         ],
@@ -731,6 +734,22 @@ fn Icon.shapes(i: Icon) -> Vec<Shape> {
             plate(.Cut, [(4.6, 13.0), (7.4, 8.6), (10.0, 13.0)]),
             plate(.Cut, [(19.4, 13.0), (16.6, 8.6), (14.0, 13.0)]),
             plate(.Cut, [(3.6, 15.4), (7.0, 16.8), (8.4, 15.6), (10.0, 17.4), (12.0, 16.0), (14.0, 17.4), (15.6, 15.6), (17.0, 16.8), (20.4, 15.4), (17.0, 20.4), (14.8, 19.0), (13.0, 20.8), (11.0, 19.0), (9.2, 20.6), (7.0, 20.4)]),
+        ],
+        .Hide => [
+            Shape { finish: round(6.0), start: at(0.5, 12.0), steps: [bend(4.0, 6.0, 8.0, 4.0, 12.0, 4.0), bend(16.0, 4.0, 20.0, 6.0, 23.5, 12.0), bend(20.0, 18.0, 16.0, 20.0, 12.0, 20.0), bend(8.0, 20.0, 4.0, 18.0, 0.5, 12.0)] },
+            Shape { finish: .Cut, start: at(1.0, 11.8), steps: [bend(6.0, 16.6, 18.0, 16.6, 23.0, 11.8), .Line { to: at(23.0, 13.2) }, bend(18.0, 18.2, 6.0, 18.2, 1.0, 13.2)] },
+            plate(.Cut, [(11.4, 12.4), (12.6, 12.4), (12.6, 19.0), (11.4, 19.0)]),
+            plate(.Cut, [(6.9, 11.6), (8.0, 12.0), (6.4, 18.2), (5.3, 17.6)]),
+            plate(.Cut, [(17.1, 11.6), (16.0, 12.0), (17.6, 18.2), (18.7, 17.6)]),
+        ],
+        .Unlock => [
+            Shape { finish: round(2.2), start: at(5.0, 13.0), steps: [.Line { to: at(5.0, 7.0) }, bend(5.0, 3.5, 9.0, 2.0, 12.0, 0.0), bend(15.0, 2.0, 19.0, 3.5, 19.0, 7.0), .Line { to: at(19.0, 13.0) }] },
+            Shape { finish: .Cut, start: at(8.2, 13.0), steps: [.Line { to: at(8.2, 7.5) }, bend(8.2, 5.8, 10.5, 4.8, 12.0, 3.6), bend(13.5, 4.8, 15.8, 5.8, 15.8, 7.5), .Line { to: at(15.8, 13.0) }] },
+            bar(.Cut, 14.0, 6.6, 22.0, 10.4),
+            bar(.Cut, 0.0, 9.5, 24.0, 11.0),
+            plate(round(5.0), [(3.0, 10.5), (21.0, 10.5), (21.0, 20.0), (18.0, 23.5), (6.0, 23.5), (3.0, 20.0)]),
+            bar(.Cut, 11.2, 13.0, 12.8, 21.2),
+            bar(.Cut, 9.46, 15.0, 14.54, 16.6),
         ],
     }
 }
@@ -962,10 +981,9 @@ fn Icon.strokes(i: Icon) -> Vec<Stroke> {
             Stroke { start: at(9.0, 21.0), steps: [.Line { to: at(9.0, 16.0) }, bend(9.0, 15.0, 11.0, 14.0, 12.0, 13.0), bend(13.0, 14.0, 15.0, 15.0, 15.0, 16.0), .Line { to: at(15.0, 21.0) }] },
         ],
         .Key => [
-            around(disc(.Cut, 12.0, 4.0, 2.0)),
-            around(disc(.Cut, 8.0, 9.0, 2.0)),
-            around(disc(.Cut, 16.0, 9.0, 2.0)),
-            stroke([(12.0, 9.0), (12.0, 22.0)]),
+            Stroke { start: at(12.0, 2.0), steps: [bend(14.0, 3.0, 18.0, 5.0, 18.0, 8.0), bend(18.0, 11.0, 15.0, 13.0, 12.0, 13.0), bend(9.0, 13.0, 6.0, 11.0, 6.0, 8.0), bend(6.0, 5.0, 10.0, 3.0, 12.0, 2.0)] },
+            stroke([(12.0, 6.0), (12.0, 9.0)]),
+            stroke([(12.0, 13.0), (12.0, 22.0)]),
             stroke([(12.0, 17.0), (16.0, 17.0)]),
             stroke([(12.0, 21.0), (15.0, 21.0)]),
         ],
@@ -1096,6 +1114,18 @@ fn Icon.strokes(i: Icon) -> Vec<Stroke> {
             stroke([(8.0, 11.0), (8.0, 12.0)]),
             stroke([(16.0, 11.0), (16.0, 12.0)]),
             stroke([(6.0, 16.0), (9.0, 18.0), (12.0, 16.0), (15.0, 18.0), (18.0, 16.0)]),
+        ],
+        .Hide => [
+            Stroke { start: at(2.0, 9.0), steps: [bend(5.0, 14.0, 8.0, 16.0, 12.0, 16.0), bend(16.0, 16.0, 19.0, 14.0, 22.0, 9.0)] },
+            stroke([(12.0, 16.0), (12.0, 20.0)]),
+            stroke([(6.0, 14.0), (4.0, 18.0)]),
+            stroke([(18.0, 14.0), (20.0, 18.0)]),
+        ],
+        .Unlock => [
+            Stroke { start: at(7.0, 10.0), steps: [.Line { to: at(7.0, 7.0) }, bend(7.0, 5.0, 10.0, 4.0, 12.0, 2.0), bend(14.0, 4.0, 17.0, 4.4, 17.0, 6.0)] },
+            stroke([(4.0, 10.0), (20.0, 10.0), (20.0, 20.0), (18.0, 22.0), (6.0, 22.0), (4.0, 20.0), (4.0, 10.0)]),
+            stroke([(12.0, 13.0), (12.0, 19.0)]),
+            stroke([(10.0, 15.0), (14.0, 15.0)]),
         ],
     }
 }
@@ -1531,6 +1561,23 @@ fn Icon.small(i: Icon) -> Option<str> {
 .##..######..##.
 ..############..
 ....########....
+................
+................
+................
+................"),
+        .Hide => .Some("
+................
+................
+................
+.....######.....
+...##########...
+.##############.
+################
+################
+..#..#.##.#..#..
+.##############.
+...##########...
+.....######.....
 ................
 ................
 ................
