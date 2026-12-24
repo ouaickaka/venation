@@ -1,7 +1,7 @@
 {
   "name": "@ouaickaka/venation",
   "version": "0.1.0",
-  "description": "Icons for the web and the terminal, drawn by the same Blood code.",
+  "description": "Icons for terminal apps and websites, written in Blood. The same dots in both. No dependencies.",
   "type": "module",
   "exports": {
     ".": {
@@ -40,6 +40,7 @@
   },
   "files": [
     "web",
+    "!web/test.mjs",
     "svg"
   ],
   "sideEffects": false,
@@ -51,5 +52,7 @@
       "optional": true
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "github:ouaickaka/venation",
+  "homepage": "https://ouaickaka.github.io/venation/"
 }

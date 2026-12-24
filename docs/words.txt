@@ -1,0 +1,62 @@
+bag: blood bag package dependency iv
+bell: church cross notification alert
+bolt: lightning flash power energy
+bone: dog bones library
+book: open spellbook docs read guide documentation
+bot: midge fly insect mosquito robot agent ai
+bug: beetle insect error issue
+build: cauldron compile brew cook
+calendar: torn page date schedule
+candle: candelabra light flame tip
+cell: blood cell memory ram
+chat: speech bubble fangs vampire message comment
+check: bones tick done yes ok success
+clock: hourglass time timer sand history
+close: crossbones bones x cancel no remove
+copy: gravestones tombstones duplicate clone
+crown: thorns admin king owner
+disk: dripping stack database storage save
+download: arrow crescent import get
+drop: blood drip water
+edit: knife dagger write pencil change
+eye: slit pupil view visible watch
+file: dripping page document
+filter: castle gate portcullis funnel sort
+folder: dripping directory
+ghost: spirit anonymous incognito
+heart: love like health bleeding
+hide: closed eye stitched invisible hidden
+home: crypt church house
+image: picture frame photo landscape
+key: skeleton password secret access
+lantern: pumpkin halloween jack question support
+link: chain url
+lock: padlock cross secure closed
+mail: envelope wax seal letter email inbox
+moon: crescent night dark theme sleep
+mute: sewn mouth lips stitched silent volume off
+pause: pillars columns wait
+play: thorn run start
+plus: blades cross add new create
+pulse: heartbeat activity status live
+quill: feather pen note compose
+refresh: snake ouroboros reload sync
+rose: flower favorite star bookmark
+search: spectacles glasses find look magnifier
+send: arrow submit share
+settings: spiked wheel gear cog preferences options
+shield: security protect guard
+skull: death crash dead fatal
+sound: open mouth fangs lips volume audio speaker
+stop: hand palm halt block
+syringe: needle install inject
+terminal: crystal ball console shell cli prompt
+trash: coffin delete remove bin
+undo: scorpion tail arrow back revert
+unlock: open padlock cross
+upload: arrow crescent export put
+user: person collar account profile people
+vein: tree branch git fork
+vial: test tube lab check
+warning: triangle exclamation alert caution
+web: spider cobweb internet network globe

@@ -1,35 +1,243 @@
 # venation
 
-Icons for the web and the terminal, made of the same dots by the same [Blood](https://blood-lang.org) code. Solid things in one colour, lit from the upper left. A venation is the pattern of veins in an insect's wing.
+[![venation: a midge made of red characters](docs/media/venation.png)](https://ouaickaka.github.io/venation/)
 
-An early version: 62 icons, not published yet.
+**[See every icon](https://ouaickaka.github.io/venation/)**
+
+Icons for terminal apps and websites, written in [Blood](https://blood-lang.org). Sixty-two of them, shaded or in line. Both places show the same dots: as SVG on a page, as text in a terminal. No dependencies.
+
+They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a midge is a bot. A venation is the pattern of veins in an insect's wing.
+
+![All sixty-two icons, shaded and in line](docs/media/icons.png)
+
+## With an agent
+
+Paste this to it:
+
+```text
+Set up venation from https://github.com/ouaickaka/venation and read its skill.
+```
+
+[The skill](https://github.com/ouaickaka/venation/blob/main/skills/venation/SKILL.md) tells it how to install venation in a terminal app or on a website, which icon stands for what, and which size to use where. To keep it, copy `skills/venation` into your agent's skills folder.
+
+## Install
+
+For a website, from GitHub. It is not on npm yet.
+
+```sh
+npm install github:ouaickaka/venation#v0.1.0
+```
+
+For a terminal app, in the folder of its `package.blood`. It asks for no permissions. Blood 0.0.21 or newer.
+
+```sh
+blood pkg add github:ouaickaka/venation@v0.1.0 --path venation
+```
+
+## React
+
+Each icon is a component. Import the ones you use; the rest stay out of your bundle.
 
 ```jsx
-import { Check } from '@ouaickaka/venation/react';
-import { Disk } from '@ouaickaka/venation/react/large';
+import { Trash } from '@ouaickaka/venation/react';
 
-<Check size={16} aria-label="Done" />
-<Disk size={48} />
+export const Row = () => (
+  <button>
+    <Trash size={16} /> Delete
+  </button>
+);
 ```
 
-They take the colour of the text. They are sharpest at 16 and 24, at 48 from `react/large`, and at twice those.
+| Prop | Default | What it does |
+| --- | --- | --- |
+| `size` | `24` | Width and height, in pixels or any CSS length |
+| `aria-label` | none | Says what the icon means, for when no text beside it does |
+| anything else | | Goes on the `<svg>`: `className`, `style`, `onClick`, `ref` |
+
+They keep no state, so they work in server components. React 19 or newer. Types for TypeScript come with them.
+
+## Size
+
+Every icon is drawn three times, not stretched: 16, 24 and 48 dots wide. Each size has its own amount of detail.
+
+```jsx
+import { Skull } from '@ouaickaka/venation/react';
+import { Skull as BigSkull } from '@ouaickaka/venation/react/large';
+
+<Skull size={16} />
+<Skull size={24} />
+<BigSkull size={48} />
+```
+
+| Where | Size | Import |
+| --- | --- | --- |
+| Beside text, in buttons and rows | `16` | `react` |
+| Menus and toolbars | `24` | `react` |
+| Empty pages, headings, portraits | `48`, `96` | `react/large` |
+
+A dot is sharp when it covers whole pixels, so use 16, 24, 48 or twice those. Between them, such as at 20, dots come out uneven.
+
+## Colour
+
+Icons take the colour of the text around them. Shade is fewer dots, never a second colour, so one `color` is all there is to set.
+
+```jsx
+<Warning style={{ color: '#da223c' }} />
+<Heart className="text-red-500" />
+```
+
+They are lit from the upper left and look their best light on dark. On a light page the shading turns round; use the line variant there if you want it plainer.
+
+## Variants
+
+Each icon comes two ways, shaded and in line.
+
+| Variant | Import | Use it for |
+| --- | --- | --- |
+| Shaded | `react`, `react/large` | What is chosen, and anything big |
+| Line | `react/line`, `react/line/large` | What is at rest, and quiet places like toolbars |
+
+The names are the same in both, so one can stand in for the other:
+
+```jsx
+import * as shaded from '@ouaickaka/venation/react';
+import * as line from '@ouaickaka/venation/react/line';
+
+function Tab({ name, chosen }) {
+  const Icon = (chosen ? shaded : line)[name];
+  return <button aria-pressed={chosen}><Icon size={24} /> {name}</button>;
+}
+```
+
+Importing everything like this puts all sixty-two in your bundle: about 5 KB compressed for each variant.
+
+Some icons are pairs, in the same shape and place, so a switch can swap them: `Eye` and `Hide`, `Lock` and `Unlock`, `Sound` and `Mute`, `Upload` and `Download`.
+
+## Accessibility
+
+An icon is hidden from screen readers unless you label it. Beside text that says the same, leave it hidden. On its own in a button, name the button:
+
+```jsx
+<button aria-label="Delete">
+  <Trash size={16} />
+</button>
+```
+
+An icon that means something by itself gets the label:
+
+```jsx
+<Warning size={24} aria-label="The disk is nearly full" />
+```
+
+Some of these pictures are unusual. Put a word beside an icon the first time someone meets it.
+
+## Without React
+
+`svg` makes any icon into SVG text.
+
+```js
+import { Ghost, svg } from '@ouaickaka/venation';
+import { Ghost as LineGhost } from '@ouaickaka/venation/line';
+
+document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24, label: 'Hidden' });
+```
+
+With no build step, load the same file from a CDN:
+
+```html
+<span id="hidden"></span>
+<script type="module">
+  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.0/web/index.js';
+  document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24 });
+</script>
+```
+
+There are plain files too, in `svg/16`, `svg/24` and `svg/48`, and in `svg/16-line` and so on. An `<img>` does not take the colour of your text, so put the SVG in the page if it should.
+
+## In a terminal
+
+`picture` gives an icon as dots, and `text` turns those into lines of braille characters, which most terminal fonts have.
 
 ```blood
-let p = venation.Icon.Check.picture(.Small)
-p.text()
+pub fn main() needs { std.sys.Host } {
+    let ghost = venation.Icon.Ghost.picture(.Small)
+    std.sys.Stdio.write_out(ghost.text()) ?? ()
+}
 ```
 
-There are two variants. Shaded is the usual one. For the other, import from `react/line` and `react/line/large`, or ask for `.picture(.Small, .Line)`.
+| Call | What it gives |
+| --- | --- |
+| `Icon.picture(size, variant)` | The dots. The variant is `.Shaded` unless you say `.Line` |
+| `Picture.text()` | Lines of text, without colour. Set the colour around it as for any text |
+| `Picture.svg()` | An SVG file |
+| `Icon.glyph()` | One ordinary character, for a line of text |
+| `Icon.name()`, `Icon.job()` | What it is called, and what it stands for |
+| `icon_named(name)` | The icon with that name, if there is one |
+| `ICONS` | All of them |
 
-![Every icon, shaded and in line, at each size](variants.png)
+| Size | Rows | Columns |
+| --- | --- | --- |
+| `.Small` | 4 | 8 |
+| `.Medium` | 6 | 12 |
+| `.Large` | 12 | 24 |
 
-In a terminal, small is 4 rows, medium 6 and large 12. `Icon.job()` says what an icon stands for, since some are pictures of their own: a knife edits and a coffin deletes. `venation list` shows them all. `Icon.glyph()` is one character, for a line of text.
+A picture is the same every time. Draw it once and keep it.
 
-The icons are in `venation/icons.blood`. After changing one:
+## What they stand for
+
+Most are what they look like. These are the ones to know.
+
+| Icon | The picture | Stands for |
+| --- | --- | --- |
+| `Trash` | A coffin | Delete for good |
+| `Close`, `Check` | Crossbones, and two bones | Cancel, and done |
+| `Terminal` | A crystal ball | A command |
+| `Search` | Spectacles | Look for something |
+| `Edit` | A knife | Change the text |
+| `Bot` | A midge | A bot |
+| `Bug` | A beetle | Something is wrong |
+| `Skull` | A skull | It crashed |
+| `Vial` | A test tube | A test |
+| `Build` | A cauldron | Make it from source |
+| `Syringe` | A syringe | Install |
+| `Bag` | A bag of blood | A package |
+| `Bone` | A bone | A library |
+| `Vein` | A vein that branches | A branch |
+| `Cell` | A blood cell | Memory |
+| `Pulse` | A heartbeat | Running now |
+| `Refresh` | A snake eating its tail | Go round again |
+| `Filter` | A castle gate | Only some of them |
+| `Lantern` | A carved pumpkin | Help |
+| `Candle` | A candelabra | An idea |
+| `Rose` | A rose | A favourite |
+| `Crown` | A crown of thorns | In charge |
+
+## What it takes care of
+
+- **Small.** One icon is about 520 bytes compressed, with the code that draws it. Each one after that is about 80.
+- **Few files.** A bundler reads five modules, however many icons you use.
+- **The same everywhere.** Tests check that the page and the SVG files have the same dots, and the terminal draws from the same pictures.
+- **Sharp.** Every dot is a whole square. Nothing is blurred to fit.
+
+## Your own icons
+
+The drawings are in `venation/icons.blood`: shapes on a grid of 24, lit and turned into dots by `picture.blood`. After changing one, make the files again:
 
 ```sh
 blood check && blood test
-blood build venation_cli.main --release -o venation-bin && ./venation-bin write .
+blood build venation_cli.main --release -o venation-bin
+./venation-bin write .         # the files in svg and web
+./venation-bin ghost           # see one here
+./venation-bin ghost large line
+./venation-bin list            # every icon and what it stands for
 ```
 
-To see them in use, open `draft/index.html`. `draft/sheet.html` has every icon at every size, with what is new or changed marked (see `draft/status.mjs`).
+`docs/build.py` makes the site from this file. `review/sheet.mjs` makes a page of every icon at every size, with what is new or changed marked.
+
+## Thanks
+
+The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono) by Robin Brämer, under the SIL Open Font License. Its sounds are [tymbal](https://ouaickaka.github.io/tymbal/).
+
+## License
+
+[MIT](https://github.com/ouaickaka/venation/blob/main/LICENSE). Use them for anything.

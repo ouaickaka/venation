@@ -1,4 +1,4 @@
-// Makes draft/sheet.html: every icon at every size, undecided ones apart, new and changed ones marked. node draft/sheet.mjs
+// Makes review/sheet.html: every icon at every size, undecided ones apart, new and changed ones marked. node review/sheet.mjs
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { status } from './status.mjs';

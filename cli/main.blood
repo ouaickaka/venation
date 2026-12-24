@@ -5,7 +5,7 @@ const HELP: str = "venation, icons for the web and the terminal
 
   venation                every icon
   venation ICON [HOW]     one icon: small, medium or large; shaded or line
-  venation list           the icons and what each is for
+  venation list           every icon, what it is for, and its one character
   venation write FOLDER   the SVG files and the JavaScript, into FOLDER/svg and FOLDER/web
 "
 const MADE: str = "// Made by `venation write`. Edit venation/icons.blood.\n"
@@ -68,7 +68,7 @@ pub fn main() -> u8 needs { std.sys.Host } {
         for i in venation.ICONS { say("${i.glyph()}  ${i.name()}\n${i.picture(.Medium).text()}\n") }
         return 0
     }
-    if a[0] == "list" { for i in venation.ICONS { say("${i.name()}\t${i.job()}\n") }; return 0 }
+    if a[0] == "list" { for i in venation.ICONS { say("${i.name()}\t${i.job()}\t${i.glyph()}\n") }; return 0 }
     if a[0] == "write" && a.len() == 2 {
         return try { write_all(a[1])?; 0 } catch { std.sys.IoError { kind, .. } => { std.sys.Stdio.eprintln("${a[1]}: $kind"); 1 } }
     }

@@ -1,8 +1,8 @@
 // What the owner still has to look at. seen.json keeps a mark for each icon as it was last shown, and which are undecided.
-//   node draft/status.mjs              what is new, changed or undecided
-//   node draft/status.mjs seen         all of it has been shown; new icons stay undecided
-//   node draft/status.mjs keep NAME..  decided, so they join the set
-//   node draft/status.mjs ask NAME..   undecided again
+//   node review/status.mjs              what is new, changed or undecided
+//   node review/status.mjs seen         all of it has been shown; new icons stay undecided
+//   node review/status.mjs keep NAME..  decided, so they join the set
+//   node review/status.mjs ask NAME..   undecided again
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
