@@ -29,7 +29,9 @@ def tymbal():
     with urllib.request.urlopen("https://cdn.jsdelivr.net/gh/ouaickaka/tymbal@v0.3.1/web/tymbal.js") as r:
         text = r.read().decode()
     names = re.findall(r"^export (?:async )?(?:function|const) (\w+)", text, re.M)
-    return "const tymbal = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
+    notices = (ROOT / "THIRD-PARTY-NOTICES.md").read_text()
+    assert "*/" not in notices
+    return f"/* tymbal 0.3.1, as released under the MIT license.\n\n{notices}*/\n" + "const tymbal = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
 
 
 def inline(t):

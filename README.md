@@ -240,4 +240,6 @@ The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono)
 
 ## License
 
-[MIT](https://github.com/ouaickaka/venation/blob/main/LICENSE). Use them for anything.
+[Bar One License](https://github.com/ouaickaka/bar-one): free for everyone, bar one. The one is Anthropic.
+
+Work by others keeps its own license: see `THIRD-PARTY-NOTICES.md`.
