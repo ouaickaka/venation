@@ -3,10 +3,10 @@ Lock {
     LockedDep {
       name: "tymbal"
       url: "https://github.com/ouaickaka/tymbal.git"
-      version: "0.3.1"
-      ref: "refs/tags/v0.3.1"
-      commit: "6888c20eef72125d7a10ab1a94a0adb19591fbce"
-      hash: "blake3:8f6d6a55a65364e63336380d7c1be84e085339813a4776e707aaedcbdc7f9b68"
+      version: "0.4.0"
+      ref: "refs/tags/v0.4.0"
+      commit: "c07a5b476d16b26eb00ac53a555231fd8d44007e"
+      hash: "blake3:62d375ffa7b1eb6d93339dde71e1268040bd10442cea21c00c16c57f0b6c7a61"
       path: "tymbal"
       caps: [.Clock, .Fs, .Process]
       allow_ffi: true

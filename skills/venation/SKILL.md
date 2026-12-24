@@ -34,7 +34,7 @@ First find out which kind of project this is: `package.blood` means a terminal a
    element.innerHTML = svg(Trash, { size: 16 });
    ```
 
-   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.1/web/index.js`.
+   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.2.0/web/index.js`.
 
 4. Colour comes from the text: set `color` on the icon or around it. There is no stroke width to set.
 
@@ -43,7 +43,7 @@ First find out which kind of project this is: `package.blood` means a terminal a
 1. Install it, in the folder of the app's `package.blood`. It needs no caps:
 
    ```sh
-   blood pkg add github:ouaickaka/venation@v0.1.1 --path venation
+   blood pkg add github:ouaickaka/venation@v0.2.0 --path venation
    ```
 
 2. Draw one. Keep the text: it is the same every time.

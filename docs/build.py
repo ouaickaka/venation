@@ -26,12 +26,10 @@ def code_of(path):
 
 def tymbal():
     """tymbal as part of the page, so the first press is heard at once."""
-    with urllib.request.urlopen("https://cdn.jsdelivr.net/gh/ouaickaka/tymbal@v0.3.1/web/tymbal.js") as r:
+    with urllib.request.urlopen("https://cdn.jsdelivr.net/gh/ouaickaka/tymbal@v0.4.0/web/tymbal.js") as r:
         text = r.read().decode()
     names = re.findall(r"^export (?:async )?(?:function|const) (\w+)", text, re.M)
-    notices = (ROOT / "THIRD-PARTY-NOTICES.md").read_text()
-    assert "*/" not in notices
-    return f"/* tymbal 0.3.1, as released under the MIT license.\n\n{notices}*/\n" + "const tymbal = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
+    return "const tymbal = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
 
 
 def inline(t):

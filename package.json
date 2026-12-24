@@ -1,6 +1,6 @@
 {
   "name": "@ouaickaka/venation",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Icons for terminal apps and websites, written in Blood. The same dots in both. No dependencies.",
   "type": "module",
   "exports": {

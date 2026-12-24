@@ -31,7 +31,7 @@ npm install @ouaickaka/venation
 For a terminal app, in the folder of its `package.blood`. It asks for no permissions. Blood 0.0.21 or newer.
 
 ```sh
-blood pkg add github:ouaickaka/venation@v0.1.1 --path venation
+blood pkg add github:ouaickaka/venation@v0.2.0 --path venation
 ```
 
 ## React
@@ -147,7 +147,7 @@ With no build step, load the same file from a CDN:
 ```html
 <span id="hidden"></span>
 <script type="module">
-  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.1/web/index.js';
+  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.2.0/web/index.js';
   document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24 });
 </script>
 ```
