@@ -130,7 +130,7 @@ const canvas = document.querySelector('.face canvas'), g = canvas.getContext('2d
 const SIDE = 48, MARKS = '.:-=+*oa#%@', LEVELS = 24, LAST = 900;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const FACES = ['bot', 'skull', 'ghost', 'candle', 'heart', 'bug', 'lantern', 'crown', 'lock', 'terminal', 'trash', 'web', 'rose', 'eye', 'refresh', 'bell'];
-let face = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
+let face = 0, presses = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
 
 /** How bright each dot is: by how many are lit around it, and from the upper left. */
 function lights(name) {
@@ -187,6 +187,13 @@ document.querySelector('.face').addEventListener('click', () => {
   face = (face + 1) % FACES.length;
   before = after; after = lights(FACES[face]); start = performance.now();
   title(); repaint(); play('navigate', { weight: 'subtle' });
+  // Unlucky for some.
+  presses++;
+  if (presses === 9) $('face-more').textContent = 'they are waking up.';
+  if (presses < 13) return;
+  presses = 0;
+  $('face-more').textContent = 'press it.';
+  import('./dance/dance.js').then((d) => d.dance(ICONS), () => {});
 });
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / b.width * SIDE, y: (e.clientY - b.top) / b.height * SIDE }; repaint(); });
 canvas.addEventListener('pointerleave', () => { pointer = null; repaint(); });

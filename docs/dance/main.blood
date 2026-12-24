@@ -1,0 +1,59 @@
+/// The instruments for the dance on the site. Each is one WAV file; `dance.js` has the tune and plays them at
+/// whatever pitch it needs. Pitched ones are a D. blood run dance.main -- docs/dance
+namespace dance
+
+struct Instrument { name: str, loud: f64, layers: Vec<tymbal.Layer> }
+
+fn all() -> Vec<Instrument> {
+    let reed: tymbal.Body = .Stack { levels: [1.0, 0.8, 0.55, 0.4, 0.25, 0.15] }
+    let pipe: tymbal.Body = .Stack { levels: [1.0, 0.55, 0.12, 0.45, 0.0, 0.2] }
+    let voice: tymbal.Body = .Stack { levels: [1.0, 0.28, 0.1, 0.04, 0.0, 0.0] }
+    [
+        Instrument { name: "kick", loud: 0.42, layers: [
+            tymbal.Layer { body: .Pure, hz: 47.0, from: 160.0, over: 0.07, fall: 0.09 },
+            tymbal.Layer { body: .Air, hz: 1800.0, fall: 0.006, level: 0.25 },
+        ] },
+        Instrument { name: "snare", loud: 0.26, layers: [
+            tymbal.Layer { body: .Air, hz: 1500.0, fall: 0.012, q: 0.8 },
+            tymbal.Layer { body: .Air, hz: 1500.0, at: 0.013, fall: 0.012, q: 0.8 },
+            tymbal.Layer { body: .Air, hz: 1900.0, at: 0.026, fall: 0.07, q: 0.7 },
+            tymbal.Layer { body: .Pure, hz: 180.0, from: 260.0, over: 0.03, fall: 0.04, level: 0.5 },
+        ] },
+        Instrument { name: "hat", loud: 0.08, layers: [tymbal.Layer { body: .Air, hz: 9000.0, fall: 0.018, q: 1.2 }] },
+        // D2.
+        Instrument { name: "bass", loud: 0.30, layers: [
+            tymbal.Layer { body: reed, hz: 73.42, hold: 0.09, fall: 0.045 },
+            tymbal.Layer { body: .Pure, hz: 73.42, hold: 0.10, fall: 0.05, level: 0.8 },
+        ] },
+        // D4.
+        Instrument { name: "organ", loud: 0.12, layers: [tymbal.Layer { body: pipe, hz: 293.66, rise: 0.006, hold: 0.09, fall: 0.05, wander: 0.002 }] },
+        // D4, sliding in from below.
+        Instrument { name: "theremin", loud: 0.16, layers: [tymbal.Layer { body: voice, hz: 293.66, from: 262.0, over: 0.09, rise: 0.05, hold: 0.42, fall: 0.10, wander: 0.012 }] },
+        Instrument { name: "bell", loud: 0.22, layers: [
+            tymbal.Layer { body: .Glass, hz: 146.83, fall: 0.22 },
+            tymbal.Layer { body: .Pure, hz: 73.42, fall: 0.20, level: 0.6 },
+        ] },
+        Instrument { name: "wind", loud: 0.10, layers: [
+            tymbal.Layer { body: .Air, hz: 620.0, from: 260.0, over: 0.9, rise: 0.55, hold: 0.2, fall: 0.11, q: 5.0 },
+            tymbal.Layer { body: .Air, hz: 300.0, from: 480.0, over: 0.9, rise: 0.4, hold: 0.3, fall: 0.11, q: 3.0, level: 0.7 },
+        ] },
+        Instrument { name: "howl", loud: 0.20, layers: [
+            tymbal.Layer { body: voice, hz: 587.33, from: 293.66, over: 0.35, rise: 0.10, hold: 0.65, fall: 0.11, wander: 0.010 },
+            tymbal.Layer { body: voice, hz: 440.0, from: 220.0, over: 0.45, at: 0.12, rise: 0.10, hold: 0.55, fall: 0.10, level: 0.5, wander: 0.014 },
+        ] },
+        Instrument { name: "step", loud: 0.18, layers: [
+            tymbal.Layer { body: .Air, hz: 210.0, fall: 0.03, q: 1.4 },
+            tymbal.Layer { body: .Air, hz: 1300.0, at: 0.05, rise: 0.02, fall: 0.03, level: 0.25 },
+        ] },
+        Instrument { name: "creak", loud: 0.09, layers: [tymbal.Layer { body: reed, hz: 210.0, from: 120.0, over: 0.7, rise: 0.08, hold: 0.5, fall: 0.06, wander: 0.05 }] },
+    ]
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    let a = std.os.args()
+    if a.len() != 1 { std.sys.Stdio.eprintln("blood run dance.main -- FOLDER"); return 2 }
+    try {
+        for i in all() { std.sys.Fs.write_atomic("${a[0]}/${i.name}.wav", tymbal.wav(tymbal.render(i.layers, i.loud)))? }
+        0
+    } catch { std.sys.IoError { kind, .. } => { std.sys.Stdio.eprintln("${a[0]}: $kind"); 1 } }
+}

@@ -126,6 +126,13 @@ svg.dots { display: block; flex: none; }
 .top button { color: var(--soft); padding-block: 0.25rem; }
 .top button:hover { color: var(--ink); }
 
+/* What happens when it is pressed often enough: dance/dance.js */
+.dance { position: fixed; inset: 0; z-index: 10; background: #050505; overflow: hidden; animation: dusk 1.2s; }
+.dance canvas { display: block; image-rendering: pixelated; }
+.dance button { position: absolute; inset: 1rem 1.25rem auto auto; color: var(--soft); padding: 0.5rem 0.75rem; }
+.dance button:hover { color: var(--ink); }
+@keyframes dusk { from { opacity: 0; } }
+
 /* Every icon */
 .pick { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; margin-block-end: 1.5rem; }
 .find { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 16rem; padding: 0.5rem 0.875rem; background: var(--panel); border-block-end: 1px solid #4a4847; }
@@ -221,7 +228,7 @@ tr:has(.named) > * { vertical-align: middle; }
     <div class="code ask"><pre tabindex="0"><code id="ask-1"><span class="sh">Set up venation from <b>https://github.com/ouaickaka/venation</b> and read its skill.</span></code></pre><span class="copy"><button type="button" class="copy-button" data-copy="ask-1" aria-label="Copy code 1">copy</button><span class="tip" role="status"></span></span></div>
     <p class="out"><a href="https://github.com/ouaickaka/venation">GitHub &#8599;&#xFE0E;</a> <a href="https://blood-lang.org">Blood &#8599;&#xFE0E;</a> <a href="https://ouaickaka.github.io/tymbal/">tymbal, its sounds &#8599;&#xFE0E;</a></p>
     </div>
-    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. press it.</figcaption></figure>
+    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. <span id="face-more">press it.</span></figcaption></figure>
   </header>
   <main>
     <section id="icons">
@@ -519,7 +526,7 @@ const canvas = document.querySelector('.face canvas'), g = canvas.getContext('2d
 const SIDE = 48, MARKS = '.:-=+*oa#%@', LEVELS = 24, LAST = 900;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const FACES = ['bot', 'skull', 'ghost', 'candle', 'heart', 'bug', 'lantern', 'crown', 'lock', 'terminal', 'trash', 'web', 'rose', 'eye', 'refresh', 'bell'];
-let face = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
+let face = 0, presses = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
 
 /** How bright each dot is: by how many are lit around it, and from the upper left. */
 function lights(name) {
@@ -576,6 +583,13 @@ document.querySelector('.face').addEventListener('click', () => {
   face = (face + 1) % FACES.length;
   before = after; after = lights(FACES[face]); start = performance.now();
   title(); repaint(); play('navigate', { weight: 'subtle' });
+  // Unlucky for some.
+  presses++;
+  if (presses === 9) $('face-more').textContent = 'they are waking up.';
+  if (presses < 13) return;
+  presses = 0;
+  $('face-more').textContent = 'press it.';
+  import('./dance/dance.js').then((d) => d.dance(ICONS), () => {});
 });
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / b.width * SIDE, y: (e.clientY - b.top) / b.height * SIDE }; repaint(); });
 canvas.addEventListener('pointerleave', () => { pointer = null; repaint(); });

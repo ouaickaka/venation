@@ -126,6 +126,13 @@ svg.dots { display: block; flex: none; }
 .top button { color: var(--soft); padding-block: 0.25rem; }
 .top button:hover { color: var(--ink); }
 
+/* What happens when it is pressed often enough: dance/dance.js */
+.dance { position: fixed; inset: 0; z-index: 10; background: #050505; overflow: hidden; animation: dusk 1.2s; }
+.dance canvas { display: block; image-rendering: pixelated; }
+.dance button { position: absolute; inset: 1rem 1.25rem auto auto; color: var(--soft); padding: 0.5rem 0.75rem; }
+.dance button:hover { color: var(--ink); }
+@keyframes dusk { from { opacity: 0; } }
+
 /* Every icon */
 .pick { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; margin-block-end: 1.5rem; }
 .find { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 16rem; padding: 0.5rem 0.875rem; background: var(--panel); border-block-end: 1px solid #4a4847; }
@@ -221,7 +228,7 @@ tr:has(.named) > * { vertical-align: middle; }
     <!--ASK-->
     <p class="out"><a href="https://github.com/ouaickaka/venation">GitHub &#8599;&#xFE0E;</a> <a href="https://blood-lang.org">Blood &#8599;&#xFE0E;</a> <a href="https://ouaickaka.github.io/tymbal/">tymbal, its sounds &#8599;&#xFE0E;</a></p>
     </div>
-    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. press it.</figcaption></figure>
+    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. <span id="face-more">press it.</span></figcaption></figure>
   </header>
   <main>
     <section id="icons">
