@@ -34,7 +34,7 @@
   --blood-text: #f0435b;
   font: 95.5%/1.65 "Blood Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   accent-color: var(--blood);
-  scroll-padding-block-start: 2rem;
+  scroll-padding-block-start: 5rem;
   scrollbar-color: #6b6866 var(--ground);
 }
 * { box-sizing: border-box; }
@@ -53,7 +53,6 @@ nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap
 nav a { color: var(--soft); display: block; padding-block: 0.25rem; }
 nav a:hover { color: var(--ink); }
 
-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); column-gap: 1rem; align-items: center; padding-block: 1.5rem 5rem; }
 h1 { margin: 0 0 2rem; line-height: 0; }
 .mark { block-size: 3.25rem; inline-size: auto; max-inline-size: 100%; fill: var(--blood); overflow: visible; }
 .lead { max-inline-size: 60ch; }
@@ -62,19 +61,15 @@ h1 { margin: 0 0 2rem; line-height: 0; }
 .why { color: var(--soft); max-inline-size: 62ch; }
 .out { display: flex; gap: 1.5rem; margin: 0; }
 
-section { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: 3.75rem; padding-block-end: 7rem; }
-.side { color: var(--soft); }
-.side code { color: var(--ink); }
-.side p { max-inline-size: 60ch; }
-.main { min-inline-size: 0; }
-.main > p, .main > ul:not([class]) { max-inline-size: 66ch; }
-.main > :last-child { margin-block-end: 0; }
+.pages { min-inline-size: 0; }
+.pages section > p, .pages section > ul:not([class]) { max-inline-size: 66ch; }
+.pages section > :last-child { margin-block-end: 0; }
 h2 { font-size: 1.25rem; line-height: 1.25; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 1rem; color: var(--ink); }
 h3 { font-size: 1rem; font-weight: 400; color: var(--soft); margin: 2.5rem 0 1rem; }
-.main > ul:not([class]) { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; color: var(--soft); }
-.main > ul:not([class]) strong { color: var(--ink); font-weight: 400; }
-.main > ul:not([class]) li { padding-inline-start: 1.5rem; position: relative; }
-.main > ul:not([class]) li::before { content: ""; position: absolute; inset: 0.5em auto auto 0; border: 0.3em solid transparent; border-inline-start: 0.42em solid var(--blood); }
+.pages section > ul:not([class]) { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; color: var(--soft); }
+.pages section > ul:not([class]) strong { color: var(--ink); font-weight: 400; }
+.pages section > ul:not([class]) li { padding-inline-start: 1.5rem; position: relative; }
+.pages section > ul:not([class]) li::before { content: ""; position: absolute; inset: 0.5em auto auto 0; border: 0.3em solid transparent; border-inline-start: 0.42em solid var(--blood); }
 
 .table { container-type: inline-size; margin-block: 0 2rem; }
 table { inline-size: 100%; border-collapse: collapse; line-height: 1.5; }
@@ -100,6 +95,8 @@ pre code { font-feature-settings: "calt" 1; font-palette: dark; font-variation-s
 .ask pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 pre b { font-weight: 400; color: var(--blood-text); }
 pre .sh { font-feature-settings: "calt" 0; }
+pre .k { color: #f0122d; font-weight: 700; }
+pre .s { color: #e5a567; font-feature-settings: "calt" 0; }
 pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
 .copy { display: grid; justify-items: end; align-content: start; padding: 1rem 1.25rem; }
 .copy > * { grid-area: 1 / 1; }
@@ -110,8 +107,6 @@ pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
 @media (width < 60rem) {
   .shell { padding-inline: max(1rem, env(safe-area-inset-left)); }
   nav ul { justify-content: flex-start; column-gap: 1.125rem; }
-  header { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; padding-block: 1.5rem 4rem; }
-  section { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; padding-block-end: 5rem; }
   .code { grid-template-columns: minmax(0, 1fr); }
   .copy { padding: 0 1.25rem 0.75rem; justify-items: start; }
 }
@@ -121,10 +116,7 @@ pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
 .face canvas { inline-size: 100%; block-size: 100%; display: block; }
 .portrait { margin: 0; text-align: center; color: var(--soft); }
 .portrait b { color: var(--ink); font-weight: 400; }
-svg.dots { display: block; flex: none; }
-.top { display: flex; justify-content: flex-end; flex-wrap: wrap; column-gap: 1.5rem; }
-.top button { color: var(--soft); padding-block: 0.25rem; }
-.top button:hover { color: var(--ink); }
+svg.dots { display: block; flex: none; pointer-events: none; }
 
 /* What happens when it is pressed often enough: dance/dance.js */
 .dance { position: fixed; inset: 0; z-index: 10; background: #050505; overflow: hidden; animation: dusk 1.2s; }
@@ -132,6 +124,42 @@ svg.dots { display: block; flex: none; }
 .dance button { position: absolute; inset: 1rem 1.25rem auto auto; color: var(--soft); padding: 0.5rem 0.75rem; }
 .dance button:hover { color: var(--ink); }
 @keyframes dusk { from { opacity: 0; } }
+
+/* The page: a wordmark across it, the icons at full width, then docs beside their own menu */
+.bar-top { position: sticky; inset-block-start: 0; z-index: 3; display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-inline: -1rem; padding: 0.75rem 1rem; background: var(--ground); }
+.bar-top nav { margin-inline-start: auto; }
+.bar-top button { color: var(--soft); padding-block: 0.25rem; white-space: nowrap; }
+.bar-top button:hover { color: var(--ink); }
+.small-mark { transition: opacity 0.2s; }
+.small-mark.away { opacity: 0 !important; visibility: hidden; }
+.small-mark .mark { block-size: 1.375rem; display: block; }
+header { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 2.5rem 5rem; align-items: center; padding-block: 1.5rem 6rem; }
+header h1 { grid-column: 1 / -1; margin: 0; }
+header h1 .mark { inline-size: 100%; block-size: auto; display: block; }
+.wide { padding-block-end: 6rem; }
+.wide h2 { margin-block-end: 0.5rem; }
+.about { color: var(--soft); margin-block-end: 1.5rem; }
+.about code { color: var(--ink); }
+.browse { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 0.5rem; align-items: start; }
+.shown { position: sticky; inset-block-start: 4rem; display: grid; background: var(--panel-up); padding: 1.5rem; }
+.shown > svg { inline-size: 144px; block-size: 144px; margin: 0.5rem auto 1.75rem; }
+.shown p { margin: 0 0 1.25rem; }
+.shown p span { display: block; color: var(--soft); }
+.takes { display: grid; border-block-start: 1px solid #3a3836; }
+.takes span { display: none; }
+.takes button { text-align: start; color: var(--blood-text); padding-block: 0.375rem; border-block-end: 1px solid #3a3836; }
+.takes button::before { content: "copy "; color: var(--soft); }
+.takes button:hover { color: var(--ink); }
+.takes output { color: var(--soft); min-block-size: 1.65em; padding-block-start: 0.5rem; }
+.docs { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 4rem; border-block-start: 1px solid var(--line); padding-block-start: 4rem; }
+.menu { position: sticky; inset-block-start: 4.5rem; align-self: start; }
+.menu ul { display: grid; gap: 0.125rem; justify-content: stretch; }
+.menu a { display: flex; align-items: center; gap: 0.75rem; padding: 0.3125rem 0.75rem; border-inline-start: 2px solid var(--line); }
+.menu a:hover { text-decoration: none; }
+.menu [aria-current] { color: var(--ink); border-color: var(--blood); background: var(--panel); }
+.pages section { padding-block-end: 4.5rem; }
+.pages h2 { display: flex; align-items: center; gap: 0.75rem; }
+.pages h2 svg { color: var(--blood); }
 
 /* Every icon */
 .pick { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; margin-block-end: 1.5rem; }
@@ -144,14 +172,6 @@ svg.dots { display: block; flex: none; }
 .tabs button:hover { color: var(--ink); }
 .tabs [aria-pressed=true] { color: var(--ink); border-color: transparent; }
 .tabs [aria-pressed=true]::after { content: ""; position: absolute; inset: auto 0 -1px; block-size: 3px; background: var(--blood); filter: url(#torn); }
-.shown { position: sticky; inset-block-start: 0; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: center; background: var(--panel-up); padding: 1rem 1.25rem; margin-block-end: 0.5rem; box-shadow: 0 0.5rem 0 var(--ground); }
-.shown > svg { grid-row: span 2; }
-.shown p { margin: 0; }
-.shown p span { color: var(--soft); }
-.takes { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: baseline; }
-.takes button, .takes a { color: var(--blood-text); min-block-size: 1.75rem; }
-.takes button:hover { color: var(--ink); }
-.takes output { color: var(--soft); }
 .icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr)); gap: 0.5rem; }
 .icons button { inline-size: 100%; block-size: 7.25rem; display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; padding: 0.875rem 0.25rem 0.625rem; background: var(--panel); color: var(--soft); font-size: 0.9375rem; }
 .icons svg { color: var(--ink); }
@@ -162,7 +182,7 @@ svg.dots { display: block; flex: none; }
 .named { display: flex; align-items: center; gap: 0.5rem; }
 .named > span { margin-inline-start: 0.5rem; }
 .named svg { color: var(--ink); }
-.main > .term { margin-block: 0 1.5rem; }
+.pages section > .term { margin-block: 0 1.5rem; }
 tr:has(.named) > * { vertical-align: middle; }
 .out { flex-wrap: wrap; }
 .out a { white-space: nowrap; }
@@ -203,52 +223,72 @@ tr:has(.named) > * { vertical-align: middle; }
 .term i { font-style: normal; color: #8d8885; }
 .term u { text-decoration: none; color: var(--blood-text); }
 @media (width < 60rem) {
+  .bar-top { flex-wrap: wrap; justify-content: space-between; margin-inline: 0; padding-inline: 0; }
+  .bar-top nav { order: 1; inline-size: 100%; }
+  .bar-top nav ul { flex-wrap: nowrap; overflow-x: auto; }
+  .bar-top nav a { white-space: nowrap; }
+  header { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 1rem 4rem; }
+  .face { max-inline-size: 18rem; }
+  .browse, .docs { grid-template-columns: minmax(0, 1fr); }
+  .shown { order: -1; inset-block-start: 5.25rem; z-index: 2; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0.75rem 0.875rem; }
+  .shown > svg { inline-size: 48px; block-size: 48px; margin: 0; grid-row: span 2; }
+  .shown p { margin: 0; }
+  .shown p span { display: inline; }
+  .takes { display: flex; flex-wrap: wrap; column-gap: 1.125rem; border: 0; }
+  .takes button { border: 0; padding-block: 0.125rem; }
+  .takes button::before { content: none; }
+  .takes output { padding: 0; min-block-size: 0; }
+  .docs { gap: 2.5rem; padding-block-start: 2.5rem; }
+  .menu { position: static; }
+  .menu ul { grid-template-columns: 1fr 1fr; }
+  html { scroll-padding-block-start: 7rem; }
   .app { grid-template-columns: 3.5rem minmax(0, 1fr); }
   .app nav button { justify-content: center; padding-inline: 0; }
   .app nav em, .app nav i, .row small { display: none; }
   .row .tool { margin-inline-start: auto; }
   .row small:has(button) { display: block; }
-  .face { max-inline-size: 20rem; }
   .icons { grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); }
-  .shown { gap: 0.25rem 1rem; padding: 0.75rem 0.875rem; }
-  .shown > svg { inline-size: 48px; block-size: 48px; }
 }
 </style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true"><filter id="torn" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.14" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="shell">
-  <div class="top"><nav aria-label="On this page"><ul><!--NAV--></ul></nav><button type="button" id="sound" aria-pressed="false">sound: off</button></div>
-  <header>
-    <div>
+  <div class="bar-top"><a class="small-mark away" href="#top" aria-label="venation, back to the top"><svg class="mark" viewBox="0 0 317 60" aria-hidden="true"><g filter="url(#torn)"><path d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h13l5.500 40 5.500-40h13l-11 60h-15zM92 0h27v13h-13v10h11v13h-11v11h13v13h-27zM122 0h13l9 30v-30h13v60h-13l-9-30v30h-13zM194 0h34v13h-10v47h-14v-47h-10zM231 0h14v60h-14zM282 0h13l9 30v-30h13v60h-13l-9-30v30h-13z"/><path fill-rule="evenodd" d="M160 60l9-60h13l9 60h-13l-1.300-10h-4.400l-1.300 10zM173.500 39h4l-2-17zM255 0h17l7 7v46l-7 7h-17l-7-7v-46zM261 13v34h5v-34z"/></g></svg></a><nav aria-label="On this page"><ul><!--NAV--></ul></nav><button type="button" id="sound" aria-pressed="true">sound: on</button></div>
+  <header id="top">
     <h1><svg class="mark" viewBox="0 0 317 60" role="img" aria-label="venation"><g filter="url(#torn)"><path d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h13l5.500 40 5.500-40h13l-11 60h-15zM92 0h27v13h-13v10h11v13h-11v11h13v13h-27zM122 0h13l9 30v-30h13v60h-13l-9-30v30h-13zM194 0h34v13h-10v47h-14v-47h-10zM231 0h14v60h-14zM282 0h13l9 30v-30h13v60h-13l-9-30v30h-13z"/><path fill-rule="evenodd" d="M160 60l9-60h13l9 60h-13l-1.300-10h-4.400l-1.300 10zM173.500 39h4l-2-17zM255 0h17l7 7v46l-7 7h-17l-7-7v-46zM261 13v34h5v-34z"/></g></svg></h1>
-    <p class="lead">icons for terminal apps and websites, written in Blood.<br>
-      <strong>sixty-two icons</strong>, shaded or in line. a <strong>coffin</strong> deletes, a <strong>crystal ball</strong> is a terminal. <strong>the same dots</strong> on a page and in a terminal.</p>
-    <p class="why">a venation is the pattern of veins in an insect's wing.</p>
-    <!--ASK-->
-    <p class="out"><a href="https://github.com/ouaickaka/venation">GitHub &#8599;&#xFE0E;</a> <a href="https://blood-lang.org">Blood &#8599;&#xFE0E;</a> <a href="https://ouaickaka.github.io/tymbal/">tymbal, its sounds &#8599;&#xFE0E;</a></p>
-    </div>
     <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. <span id="face-more">press it.</span></figcaption></figure>
+    <div class="intro">
+      <p class="lead">icons for terminal apps and websites, written in Blood.<br>
+        <strong>sixty-two icons</strong>, shaded or in line. a <strong>coffin</strong> deletes, a <strong>crystal ball</strong> is a terminal. <strong>the same dots</strong> on a page and in a terminal.</p>
+      <p class="why">a venation is the pattern of veins in an insect's wing.</p>
+      <!--ASK-->
+      <p class="out"><a href="https://github.com/ouaickaka/venation">GitHub &#8599;&#xFE0E;</a> <a href="https://www.npmjs.com/package/@ouaickaka/venation">npm &#8599;&#xFE0E;</a> <a href="https://blood-lang.org">Blood &#8599;&#xFE0E;</a> <a href="https://ouaickaka.github.io/tymbal/">tymbal, its sounds &#8599;&#xFE0E;</a></p>
+    </div>
   </header>
   <main>
-    <section id="icons">
-      <div class="side"><h2>Icons</h2><p>search by name, by what it is for or by what it shows: try <code>delete</code> or <code>bones</code>.</p><p>press one, then copy it the way you need it.</p></div>
-      <div class="main">
-        <div class="pick">
-          <label class="find"><span id="lens"></span><input type="search" id="find" placeholder="find an icon" aria-label="find an icon" autocomplete="off" spellcheck="false" data-tymbal="type"></label>
-          <div class="tabs" id="variant" role="group" aria-label="Variant"></div>
-          <div class="tabs" id="size" role="group" aria-label="Size"></div>
-        </div>
+    <section class="wide" id="icons">
+      <h2>Icons</h2>
+      <p class="about">search by name, by what it is for or by what it shows: try <code>delete</code> or <code>bones</code>.</p>
+      <div class="pick">
+        <label class="find"><span id="lens"></span><input type="search" id="find" placeholder="find an icon" aria-label="find an icon" autocomplete="off" spellcheck="false" data-tymbal="type"></label>
+        <div class="tabs" id="variant" role="group" aria-label="Variant"></div>
+        <div class="tabs" id="size" role="group" aria-label="Size"></div>
+      </div>
+      <div class="browse">
+        <div><ul class="icons" id="grid"></ul><p class="nothing" id="nothing" role="status"></p></div>
         <div class="shown" id="shown"></div>
-        <ul class="icons" id="grid"></ul>
-        <p class="nothing" id="nothing" role="status"></p>
       </div>
     </section>
-    <section id="in-an-app">
-      <div class="side"><h2>In an app</h2><p>line at rest, shaded when chosen. everything here can be pressed.</p><p>in settings, each switch swaps a pair.</p></div>
-      <div class="main"><div class="app"><nav id="nav" aria-label="Example app"></nav><div class="pane" id="pane"></div></div></div>
+    <section class="wide" id="in-an-app">
+      <h2>In an app</h2>
+      <p class="about">line at rest, shaded when chosen. everything here can be pressed. in settings, each switch swaps a pair.</p>
+      <div class="app"><nav id="nav" aria-label="Example app"></nav><div class="pane" id="pane"></div></div>
     </section>
-    <!--BODY-->
+    <div class="docs" id="docs">
+      <nav class="menu" aria-label="Docs"><ul><!--MENU--></ul></nav>
+      <div class="pages"><!--BODY--></div>
+    </div>
   </main>
 </div>
 <script type="module">

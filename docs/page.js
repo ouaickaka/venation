@@ -3,18 +3,25 @@ const component = (name) => name[0].toUpperCase() + name.slice(1);
 /** An icon as SVG, from the picture made for its size. */
 const icon = (name, size = 16, variant = 'line') => svg(size >= 48 ? [ICONS[name][variant][2]] : ICONS[name][variant].slice(0, 2), { size }).replace('<svg ', '<svg class="dots" ');
 
-// Sound is off until asked for, and only then fetched.
-let play = () => {}, tymbal, sound = false;
-$('sound').addEventListener('click', async () => {
-  sound = !sound;
+// Browsers allow no sound before the first press. After that everything marked has its cue, unless it is turned off.
+const { play } = tymbal;
+let sound = true;
+try { sound = localStorage.getItem('sound') !== 'off'; } catch {}
+function hear() {
+  tymbal.setEnabled(sound);
   $('sound').textContent = `sound: ${sound ? 'on' : 'off'}`;
   $('sound').setAttribute('aria-pressed', sound);
-  try {
-    if (!tymbal) { tymbal = await import('https://cdn.jsdelivr.net/gh/ouaickaka/tymbal@v0.3.1/web/tymbal.js'); play = tymbal.play; tymbal.bind(); }
-    tymbal.setEnabled(sound);
-    if (sound) play('toggle');
-  } catch { $('sound').textContent = 'sound: could not load'; }
+}
+$('sound').addEventListener('click', () => {
+  sound = !sound;
+  try { localStorage.setItem('sound', sound ? 'on' : 'off'); } catch {}
+  hear();
+  if (sound) play('toggle');
 });
+hear();
+tymbal.bind();
+// The engine is made ready as a press begins, so the first one is heard too.
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (sound) tymbal.unlock(); }, { once: true, capture: true });
 
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); play('success', { weight: 'subtle' }); return 'copied'; } catch { return 'copy failed'; }
@@ -71,6 +78,17 @@ function show() {
   $('shown').innerHTML = `${big}<p>${chosen.name} <span>${ICONS[chosen.name].job}</span></p><div class="takes"><span>copy</span>${Object.keys(TAKE).map((t) => `<button type="button" data-take="${t}">${t}</button>`).join('')}<output></output></div>`;
 }
 show();
+
+// The menu beside the docs shows where you are.
+const links = new Map([...document.querySelectorAll('.menu a')].map((a) => [a.hash.slice(1), a]));
+const where = new IntersectionObserver((seen) => {
+  const now = seen.find((s) => s.isIntersecting);
+  if (now) for (const [id, a] of links) id === now.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}, { rootMargin: '-20% 0px -75%' });
+for (const id of links.keys()) where.observe($(id));
+
+// The small wordmark comes when the big one has gone.
+new IntersectionObserver(([big]) => document.querySelector('.small-mark').classList.toggle('away', big.isIntersecting)).observe(document.querySelector('h1'));
 
 // In an app
 const app = { page: 'chat', asked: true, find: '', eye: true, files: [['folder', 'sounds', '4 files'], ['file', 'main.blood', '2 KB'], ['file', 'notes.md', '1 KB'], ['lock', 'keys.env', 'locked'], ['disk', 'chats.db', '18 MB'], ['bag', 'tymbal', 'package']], seen: false };
@@ -193,7 +211,7 @@ document.querySelector('.face').addEventListener('click', () => {
   if (presses < 13) return;
   presses = 0;
   $('face-more').textContent = 'press it.';
-  import('./dance/dance.js').then((d) => d.dance(ICONS), () => {});
+  import('./dance/dance.js').then((d) => d.dance(ICONS, sound), () => {});
 });
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / b.width * SIDE, y: (e.clientY - b.top) / b.height * SIDE }; repaint(); });
 canvas.addEventListener('pointerleave', () => { pointer = null; repaint(); });

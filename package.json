@@ -1,6 +1,6 @@
 {
   "name": "@ouaickaka/venation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Icons for terminal apps and websites, written in Blood. The same dots in both. No dependencies.",
   "type": "module",
   "exports": {
@@ -53,6 +53,23 @@
     }
   },
   "license": "MIT",
-  "repository": "github:ouaickaka/venation",
-  "homepage": "https://ouaickaka.github.io/venation/"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ouaickaka/venation.git"
+  },
+  "homepage": "https://ouaickaka.github.io/venation/",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "terminal",
+    "tui",
+    "blood",
+    "gothic",
+    "pixel"
+  ]
 }

@@ -196,8 +196,8 @@ function fog(g, now, deep) {
 }
 
 let going = false;
-/** Everybody up. `icons` is what the page has. Comes back when it is over or stopped. */
-export async function dance(icons) {
+/** Everybody up, with music unless `sound` is off. `icons` is what the page has. Comes back when it is over or stopped. */
+export async function dance(icons, sound = true) {
   if (going) return;
   going = true;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, before = document.activeElement;
@@ -223,6 +223,7 @@ export async function dance(icons) {
 
   let context, start;
   try {
+    if (!sound) throw new Error('turned off');
     context = new (globalThis.AudioContext ?? globalThis.webkitAudioContext)();
     const out = context.createGain(), limit = context.createDynamicsCompressor();
     out.gain.value = 0.8;

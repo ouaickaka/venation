@@ -1,7 +1,7 @@
 /// `venation` from the shell, and what writes the web files.
 Package {
     name: "venation-cli"
-    version: "0.1.0"
+    version: "0.1.1"
     entry: "venation_cli.main"
     deps: [Dep { name: "venation" }]
 }

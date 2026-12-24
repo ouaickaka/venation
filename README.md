@@ -22,18 +22,16 @@ Set up venation from https://github.com/ouaickaka/venation and read its skill.
 
 ## Install
 
-For a website, from GitHub. It is not on npm yet.
+For a website:
 
 ```sh
-npm install --allow-git=root github:ouaickaka/venation#v0.1.0
+npm install @ouaickaka/venation
 ```
-
-npm takes nothing from GitHub unless you say so. Put `allow-git=root` in your project's `.npmrc` too, so that later installs work. With pnpm or Bun, `add github:ouaickaka/venation#v0.1.0` is enough.
 
 For a terminal app, in the folder of its `package.blood`. It asks for no permissions. Blood 0.0.21 or newer.
 
 ```sh
-blood pkg add github:ouaickaka/venation@v0.1.0 --path venation
+blood pkg add github:ouaickaka/venation@v0.1.1 --path venation
 ```
 
 ## React
@@ -149,7 +147,7 @@ With no build step, load the same file from a CDN:
 ```html
 <span id="hidden"></span>
 <script type="module">
-  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.0/web/index.js';
+  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.1/web/index.js';
   document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24 });
 </script>
 ```

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Makes docs/index.html from docs/page.html, docs/page.js, the README and the files in web.
-Needs blood. The page loads nothing but the font beside it, and tymbal if sound is turned on."""
-import html, json, os, re, subprocess, tempfile
+Needs blood and a network, for tymbal. The page itself loads nothing but the font beside it."""
+import html, json, os, re, subprocess, tempfile, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOOD = os.environ.get("BLOOD", str(Path.home() / ".local/blood/blood"))
-ORDER = ["With an agent", "Install", "React", "Size", "Colour", "Variants", "Accessibility", "Without React", "In a terminal", "What they stand for", "What it takes care of", "Your own icons", "Thanks", "License"]
-NAV = {"icons": "Icons", "install": "Install", "react": "React", "in-a-terminal": "In a terminal", "with-an-agent": "With an agent"}
+DOCS = {"Install": "syringe", "React": "cell", "Size": "eye", "Colour": "drop", "Variants": "copy", "Accessibility": "sound", "Without React": "bone", "In a terminal": "terminal", "With an agent": "bot", "What they stand for": "book", "What it takes care of": "shield", "Your own icons": "quill", "Thanks": "rose", "License": "key"}
+NAV = {"icons": "Icons", "in-an-app": "In an app", "docs": "Docs"}
 
 
 def modules():
@@ -22,6 +22,14 @@ def modules():
 
 def code_of(path):
     return re.sub(r"^export ", "", (ROOT / path).read_text(), flags=re.M)
+
+
+def tymbal():
+    """tymbal as part of the page, so the first press is heard at once."""
+    with urllib.request.urlopen("https://cdn.jsdelivr.net/gh/ouaickaka/tymbal@v0.3.1/web/tymbal.js") as r:
+        text = r.read().decode()
+    names = re.findall(r"^export (?:async )?(?:function|const) (\w+)", text, re.M)
+    return "const tymbal = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
 
 
 def inline(t):
@@ -45,10 +53,13 @@ def table(lines, title, icons):
 
 
 def coloured(text, lang):
-    """Blood Mono colours Blood by itself. Shell comments are ours to mark."""
+    """Blood Mono colours code by itself. Shell comments are ours to mark."""
     text = html.escape(text, quote=False)
     if lang == "blood":
         return text
+    if lang in ("js", "jsx", "html"):
+        # The font knows Blood's words. JavaScript's own, and its strings, are marked here.
+        return re.sub(r"('[^'\n]*')|\b(import|export|from|function|as)\b", lambda m: f'<span class="s">{m[1]}</span>' if m[1] else f'<span class="k">{m[2]}</span>', text)
     if lang == "sh":
         text = re.sub(r"(#(?!v\d).*)", r'<span class="c">\1</span>', text)
     if lang == "text":
@@ -117,18 +128,14 @@ def main():
     parts = sections(small)
     parts["In a terminal"] = parts["In a terminal"].replace("</p>", f'</p><pre class="term" tabindex="0" aria-label="Icons in a terminal">{shown}</pre>', 1)
     slug = lambda s: re.sub(r"[^a-z]+", "-", s.lower()).strip("-")
-    body = ""
-    for s in ORDER:
-        # The first words go beside the rest, under the heading.
-        first = re.search(r"<p>.*?</p>", parts[s]) if "<div" in parts[s] or "<ul" in parts[s] else None
-        side = first[0] if first else ""
-        rest = parts[s].replace(side, "", 1) if side else parts[s]
-        body += f'<section id="{slug(s)}"><div class="side"><h2>{html.escape(s)}</h2>{side}</div><div class="main">{rest}</div></section>\n'
+    tiny = {n: re.sub(r' xmlns="[^"]*"', ' class="dots" aria-hidden="true"', (ROOT / f"svg/16-line/{n}.svg").read_text().strip()) for n in DOCS.values()}
+    menu = "".join(f'<li><a href="#{slug(s)}">{tiny[n]}{html.escape(s)}</a></li>' for s, n in DOCS.items())
+    body = "\n".join(f'<section id="{slug(s)}"><h2>{small[n]}{html.escape(s)}</h2>{parts[s]}</section>' for s, n in DOCS.items())
     ask = re.search(r'<div class="code">.*?</div>', parts["With an agent"], re.S)[0].replace('"code-', '"ask-').replace('class="code"', 'class="code ask"')
-    script = f"const ICONS = {json.dumps(pictures, ensure_ascii=False, separators=(',', ':'))};\nconst svg = (() => {{\n{code_of('web/dots.js')}return svg;\n}})();\n{(ROOT / 'docs/page.js').read_text()}"
+    script = f"const ICONS = {json.dumps(pictures, ensure_ascii=False, separators=(',', ':'))};\nconst svg = (() => {{\n{code_of('web/dots.js')}return svg;\n}})();\n{tymbal()}\n{(ROOT / 'docs/page.js').read_text()}"
     assert "</script" not in script
     page = (ROOT / "docs/page.html").read_text()
-    for mark, value in {"NAV": "".join(f'<li><a href="#{k}">{v}</a></li>' for k, v in NAV.items()), "ASK": ask, "BODY": body, "CODE": script}.items():
+    for mark, value in {"NAV": "".join(f'<li><a href="#{k}">{v}</a></li>' for k, v in NAV.items()), "ASK": ask, "MENU": menu, "BODY": body, "CODE": script}.items():
         assert f"<!--{mark}-->" in page
         page = page.replace(f"<!--{mark}-->", value)
     (ROOT / "docs/index.html").write_text(page)

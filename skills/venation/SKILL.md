@@ -11,13 +11,11 @@ First find out which kind of project this is: `package.blood` means a terminal a
 
 ## A website
 
-1. Install it with the project's own package manager. It is not on npm, so install from GitHub:
+1. Install it with the project's own package manager:
 
    ```sh
-   npm install --allow-git=root github:ouaickaka/venation#v0.1.0
+   npm install @ouaickaka/venation
    ```
-
-   npm refuses packages from GitHub by default. Tell the user, and with their yes add `allow-git=root` to the project's `.npmrc`, or the next `npm install` or `npm ci` fails. pnpm and Bun need neither: `pnpm add github:ouaickaka/venation#v0.1.0`.
 
 2. React 19 or newer: every icon is a component, named as in the table below.
 
@@ -36,7 +34,7 @@ First find out which kind of project this is: `package.blood` means a terminal a
    element.innerHTML = svg(Trash, { size: 16 });
    ```
 
-   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.0/web/index.js`.
+   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.1.1/web/index.js`.
 
 4. Colour comes from the text: set `color` on the icon or around it. There is no stroke width to set.
 
@@ -45,7 +43,7 @@ First find out which kind of project this is: `package.blood` means a terminal a
 1. Install it, in the folder of the app's `package.blood`. It needs no caps:
 
    ```sh
-   blood pkg add github:ouaickaka/venation@v0.1.0 --path venation
+   blood pkg add github:ouaickaka/venation@v0.1.1 --path venation
    ```
 
 2. Draw one. Keep the text: it is the same every time.
