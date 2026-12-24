@@ -1,0 +1,87 @@
+/// `venation` from the shell: see the icons in a terminal, or write the files a website uses.
+namespace venation_cli
+
+const HELP: str = "venation, icons for the web and the terminal
+
+  venation                every icon
+  venation ICON [HOW]     one icon: small, medium or large; shaded or line
+  venation list           the icons and what each is for
+  venation write FOLDER   the SVG files and the JavaScript, into FOLDER/svg and FOLDER/web
+"
+const MADE: str = "// Made by `venation write`. Edit venation/icons.blood.\n"
+
+fn say(t: str) needs { std.sys.Stdio } { std.sys.Stdio.write_out(t) ?? () }
+
+/// `Check` for `check`.
+fn component(i: venation.Icon) -> str {
+    let name = i.name()
+    let out = std.text.from_scalar(name.byte(0).to_u32() - 32)
+    out.push(name[1..name.len()])
+    out
+}
+
+fn put(path: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError } { std.sys.Fs.write_atomic(path, std.bytes.of_str(text))? }
+
+/// One JavaScript module and its types, with a line for each icon.
+fn put_module(path: str, head: str, types: str, lines: [str], kind: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let code = "$MADE$head"
+    for l in lines { code.push(l) }
+    let said = "$MADE$types"
+    for i in venation.ICONS { said.push("export const ${component(i)}: $kind;\n") }
+    put("$path.js", code)?
+    put("$path.d.ts", said)?
+}
+
+/// The files of one variant. Shaded is the usual one, so its files have no word for it.
+fn write_variant(folder: str, v: venation.Variant) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let end = if v == .Shaded { "" } else { "-${v.name()}" }
+    let plain: Vec<str> = []
+    let large: Vec<str> = []
+    let react: Vec<str> = []
+    for i in venation.ICONS {
+        for s in venation.SIZES {
+            let to = "$folder/svg/${s.dots()}$end"
+            std.sys.Fs.make_dir_all(to)?
+            put("$to/${i.name()}.svg", i.picture(s, v).svg())?
+        }
+        let c = component(i)
+        plain.push("export const $c = ['${i.picture(.Small, v).packed()}', '${i.picture(.Medium, v).packed()}'];\n")
+        large.push("export const $c = ['${i.picture(.Large, v).packed()}'];\n")
+        react.push("export const $c = /*#__PURE__*/ icon(d.$c);\n")
+    }
+    let data = "import type { IconData } from './dots.js';\n"
+    let types = "import type { Icon } from './component.js';\nexport type { Icon, IconProps } from './component.js';\n"
+    for (size, lines) in [("", plain), ("-large", large)] {
+        put_module("$folder/web/icons$end$size", "", data, lines, "IconData")?
+        put_module("$folder/web/react$end$size", "import * as d from './icons$end$size.js';\nimport { icon } from './component.js';\n", types, react, "Icon")?
+    }
+}
+
+fn write_all(folder: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$folder/web")?
+    for v in venation.VARIANTS { write_variant(folder, v)? }
+}
+
+pub fn main() -> u8 needs { std.sys.Host } {
+    let a = std.os.args()
+    if a.is_empty() {
+        for i in venation.ICONS { say("${i.glyph()}  ${i.name()}\n${i.picture(.Medium).text()}\n") }
+        return 0
+    }
+    if a[0] == "list" { for i in venation.ICONS { say("${i.name()}\t${i.job()}\n") }; return 0 }
+    if a[0] == "write" && a.len() == 2 {
+        return try { write_all(a[1])?; 0 } catch { std.sys.IoError { kind, .. } => { std.sys.Stdio.eprintln("${a[1]}: $kind"); 1 } }
+    }
+    let .Some(i) = venation.icon_named(a[0]) else { say(HELP); return if a[0] == "help" { 0 } else { 2 } }
+    let size: venation.Size = .Medium
+    let variant: venation.Variant = .Shaded
+    for k in 1..a.len() {
+        match a[k] {
+            "small" => size = .Small, "medium" => size = .Medium, "large" => size = .Large,
+            "shaded" => variant = .Shaded, "line" => variant = .Line,
+            _ => { say(HELP); return 2 },
+        }
+    }
+    say(i.picture(size, variant).text())
+    0
+}

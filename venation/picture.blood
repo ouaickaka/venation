@@ -1,0 +1,140 @@
+/// An icon as dots, each there or not. The web and the terminal show the same ones.
+namespace venation
+
+/// Three pictures of each icon, not one stretched: 16, 24 or 48 dots each way. In a terminal, whose characters are
+/// four dots high, that is 4, 6 or 12 rows.
+@derive(Copy, Eq)
+pub enum Size { Small, Medium, Large }
+
+pub const SIZES: [Size; 3] = [.Small, .Medium, .Large]
+
+pub fn Size.dots(s: Size) -> u64 { match s { .Small => 16, .Medium => 24, .Large => 48 } }
+pub fn Size.rows(s: Size) -> u64 { s.dots() / 4 }
+
+/// Two ways to draw the same icon.
+@derive(Copy, Eq)
+pub enum Variant { Shaded, Line }
+
+pub const VARIANTS: [Variant; 2] = [.Shaded, .Line]
+
+pub fn Variant.name(v: Variant) -> str { match v { .Shaded => "shaded", .Line => "line" } }
+
+/// `side` dots each way, row by row.
+pub struct Picture { pub side: u64, pub dots: Vec<bool> }
+
+/// The order the dots of a four by four patch light up in, so that shade is an even pattern.
+const ORDER: [u64; 16] = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+
+/// Draw it once and keep it: it is the same every time.
+pub fn Icon.picture(i: Icon, size: Size, variant: Variant = .Shaded) -> Picture {
+    match variant {
+        .Shaded => if size == .Small && i.small() is .Some(rows) { drawn(rows) } else { lit(i.shapes(), size.dots()) },
+        .Line => if size == .Small && i.small_line() is .Some(rows) { drawn(rows) } else { ruled(i.strokes(), size.dots()) },
+    }
+}
+
+fn drawn(rows: str) -> Picture {
+    let dots = [c == 35 for c in rows.chars() if c == 35 || c == 46]
+    Picture { side: 16, dots }
+}
+
+/// How lit a shape must be for this dot to be there. At 24 there are only two tones, lit and every other dot:
+/// more of them look like dirt.
+fn shade_at(x: u64, y: u64, side: u64) -> f64 {
+    if side < 48 { return if (x + y) % 2 == 0 { 0.12 } else { 0.55 } }
+    (ORDER[y % 4 * 4 + x % 4].to_f64() + 0.5) / 16.0
+}
+
+fn lit(shapes: [Shape], side: u64) -> Picture {
+    let dots = Vec.filled(side * side, false)
+    let scale = 24.0 / side.to_f64()
+    for s in shapes {
+        let edges = s.edges()
+        let within = [inside(edges, Spot { x: ((k % side).to_f64() + 0.5) * scale, y: ((k / side).to_f64() + 0.5) * scale }) for k in 0..side * side]
+        let cut = s.finish is .Cut
+        // Under four dots deep, shade is only noise, and at 16 there is no room for any.
+        let plain = side == 16 || (if s.finish is .Round { depth } { depth < 4.0 * scale } else { false })
+        for k in 0..side * side {
+            if !within[k] { continue }
+            let (x, y) = (k % side, k / side)
+            // The edge is always drawn, so that a shape is clear even where it is dark.
+            let edge = x == 0 || y == 0 || x == side - 1 || y == side - 1 || !within[k - 1] || !within[k + 1] || !within[k - side] || !within[k + side]
+            let light = s.light(edges, Spot { x: (x.to_f64() + 0.5) * scale, y: (y.to_f64() + 0.5) * scale })
+            dots[k] = !cut && (edge || plain || light > shade_at(x, y, side))
+        }
+    }
+    Picture { side, dots }
+}
+
+fn placed(p: Spot, scale: f64) -> Spot {
+    if scale >= 1.0 { return Spot { x: p.x * scale, y: p.y * scale } }
+    Spot { x: std.f64.floor(p.x * scale) + 0.5, y: std.f64.floor(p.y * scale) + 0.5 }
+}
+
+/// Two dots wide at 24. At 16 a line goes through the middle of dots and is one wide, or two where it slants, or it
+/// would look thinner there.
+fn ruled(strokes: [Stroke], side: u64) -> Picture {
+    let dots = Vec.filled(side * side, false)
+    let scale = side.to_f64() / 24.0
+    let reach: f64 = if side == 16 { 0.72 } else { scale }
+    for s in strokes {
+        let steps = [match step {
+            .Line { to } => Step.Line { to: placed(to, scale) },
+            .Bend { a, b, to } => Step.Bend { a: placed(a, scale), b: placed(b, scale), to: placed(to, scale) },
+        } for step in s.steps]
+        let edges = trace(placed(s.start, scale), steps)
+        for k in 0..side * side {
+            let p = Spot { x: (k % side).to_f64() + 0.5, y: (k / side).to_f64() + 0.5 }
+            let q = nearest(edges, p)
+            if (q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y) <= reach * reach { dots[k] = true }
+        }
+    }
+    Picture { side, dots }
+}
+
+/// Lines of text, in braille characters: every terminal font has them, and they take the colour of the text.
+pub fn Picture.text(p: Picture) -> str {
+    let out = ""
+    for row in 0..p.side / 4 {
+        for column in 0..p.side / 2 {
+            let bits: u32 = 0
+            // Braille counts down the left side, then the right, and the lowest two last.
+            for (k, bit) in [(0u64, 1u32), (1, 8), (2, 2), (3, 16), (4, 4), (5, 32), (6, 64), (7, 128)] {
+                if p.dots[(row * 4 + k / 2) * p.side + column * 2 + k % 2] { bits = bits | bit }
+            }
+            std.text.push_scalar(mut out, if bits == 0 { 32 } else { 0x2800 + bits })
+        }
+        out.push("\n")
+    }
+    out
+}
+
+const LETTERS: str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+/// The dots as base64, six to a letter, for `web/dots.js`.
+pub fn Picture.packed(p: Picture) -> str {
+    let out = ""
+    let k: u64 = 0
+    while k < p.dots.len() {
+        let n: u64 = 0
+        for b in 0..6 { n = n * 2 + (if k + b < p.dots.len() && p.dots[k + b] { 1 } else { 0 }) }
+        out.push(LETTERS[n..n + 1])
+        k += 6
+    }
+    while out.len() % 4 != 0 { out.push("=") }
+    out
+}
+
+/// A whole SVG file, each run of dots a bar.
+pub fn Picture.svg(p: Picture) -> str {
+    let d = ""
+    for y in 0..p.side {
+        let x: u64 = 0
+        while x < p.side {
+            let from = x
+            while x < p.side && p.dots[y * p.side + x] { x += 1 }
+            if x > from { d.push("M$from ${y}h${x - from}v1H${from}z") } else { x += 1 }
+        }
+    }
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"${p.side}\" height=\"${p.side}\" viewBox=\"0 0 ${p.side} ${p.side}\" fill=\"currentColor\" shape-rendering=\"crispEdges\"><path d=\"$d\"/></svg>\n"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "@ouaickaka/venation",
+  "version": "0.1.0",
+  "description": "Icons for the web and the terminal, drawn by the same Blood code.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./web/index.d.ts",
+      "default": "./web/index.js"
+    },
+    "./large": {
+      "types": "./web/icons-large.d.ts",
+      "default": "./web/icons-large.js"
+    },
+    "./line": {
+      "types": "./web/icons-line.d.ts",
+      "default": "./web/icons-line.js"
+    },
+    "./line/large": {
+      "types": "./web/icons-line-large.d.ts",
+      "default": "./web/icons-line-large.js"
+    },
+    "./react": {
+      "types": "./web/react.d.ts",
+      "default": "./web/react.js"
+    },
+    "./react/large": {
+      "types": "./web/react-large.d.ts",
+      "default": "./web/react-large.js"
+    },
+    "./react/line": {
+      "types": "./web/react-line.d.ts",
+      "default": "./web/react-line.js"
+    },
+    "./react/line/large": {
+      "types": "./web/react-line-large.d.ts",
+      "default": "./web/react-line-large.js"
+    },
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "web",
+    "svg"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "license": "MIT"
+}

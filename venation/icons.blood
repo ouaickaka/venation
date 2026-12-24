@@ -1,0 +1,1541 @@
+/// The icons. What makes them a family:
+/// - They are things, not lines: solid, and lit from the upper left.
+/// - One colour. Shade is fewer dots, never another colour.
+/// - Parts are held apart by a dark gap.
+/// - Where Blood has its own picture for something, it is that one: a knife edits, a coffin deletes.
+namespace venation
+
+@derive(Copy, Eq, Hash)
+pub enum Icon { Check, Close, Search, Settings, Bell, Terminal, Folder, Trash, User, Heart, Clock, Disk, Plus, File, Edit, Lock, Eye, Play, Warning, Chat, Bot, Bug, Bolt, Drop, Vial, Syringe, Bag, Vein, Pulse, Skull, Cell, Link, Bone, Stop, Send, Refresh, Home, Key, Book, Quill, Build, Web, Mail, Moon, Ghost, Pause, Download, Copy, Upload, Undo, Image, Sound, Mute, Rose, Shield, Crown, Filter, Calendar, Candle, Lantern }
+
+pub const ICONS: [Icon; 60] = [.Check, .Close, .Search, .Settings, .Bell, .Terminal, .Folder, .Trash, .User, .Heart, .Clock, .Disk, .Plus, .File, .Edit, .Lock, .Eye, .Play, .Warning, .Chat, .Bot, .Bug, .Bolt, .Drop, .Vial, .Syringe, .Bag, .Vein, .Pulse, .Skull, .Cell, .Link, .Bone, .Stop, .Send, .Refresh, .Home, .Key, .Book, .Quill, .Build, .Web, .Mail, .Moon, .Ghost, .Pause, .Download, .Copy, .Upload, .Undo, .Image, .Sound, .Mute, .Rose, .Shield, .Crown, .Filter, .Calendar, .Candle, .Lantern]
+
+pub fn Icon.name(i: Icon) -> str {
+    match i {
+        .Check => "check",
+        .Close => "close",
+        .Search => "search",
+        .Settings => "settings",
+        .Bell => "bell",
+        .Terminal => "terminal",
+        .Folder => "folder",
+        .Trash => "trash",
+        .User => "user",
+        .Heart => "heart",
+        .Clock => "clock",
+        .Disk => "disk",
+        .Plus => "plus",
+        .File => "file",
+        .Edit => "edit",
+        .Lock => "lock",
+        .Eye => "eye",
+        .Play => "play",
+        .Warning => "warning",
+        .Chat => "chat",
+        .Bot => "bot",
+        .Bug => "bug",
+        .Bolt => "bolt",
+        .Drop => "drop",
+        .Vial => "vial",
+        .Syringe => "syringe",
+        .Bag => "bag",
+        .Vein => "vein",
+        .Pulse => "pulse",
+        .Skull => "skull",
+        .Cell => "cell",
+        .Link => "link",
+        .Bone => "bone",
+        .Stop => "stop",
+        .Send => "send",
+        .Refresh => "refresh",
+        .Home => "home",
+        .Key => "key",
+        .Book => "book",
+        .Quill => "quill",
+        .Build => "build",
+        .Web => "web",
+        .Mail => "mail",
+        .Moon => "moon",
+        .Ghost => "ghost",
+        .Pause => "pause",
+        .Download => "download",
+        .Copy => "copy",
+        .Upload => "upload",
+        .Undo => "undo",
+        .Image => "image",
+        .Sound => "sound",
+        .Mute => "mute",
+        .Rose => "rose",
+        .Shield => "shield",
+        .Crown => "crown",
+        .Filter => "filter",
+        .Calendar => "calendar",
+        .Candle => "candle",
+        .Lantern => "lantern",
+    }
+}
+
+/// What it stands for in an app. The pictures come from Blood, so some need saying.
+pub fn Icon.job(i: Icon) -> str {
+    match i {
+        .Check => "it is done",
+        .Close => "close or cancel",
+        .Search => "look for something",
+        .Settings => "change how it works",
+        .Bell => "something needs you",
+        .Terminal => "a command",
+        .Folder => "a folder",
+        .Trash => "delete for good",
+        .User => "a person",
+        .Heart => "alive and well",
+        .Clock => "waiting, or a time",
+        .Disk => "saved data",
+        .Plus => "add",
+        .File => "a file",
+        .Edit => "change the text",
+        .Lock => "locked or private",
+        .Eye => "show or watch",
+        .Play => "start",
+        .Warning => "look before you go on",
+        .Chat => "talk",
+        .Bot => "a bot",
+        .Bug => "something is wrong",
+        .Bolt => "fast",
+        .Drop => "Blood itself",
+        .Vial => "a test",
+        .Syringe => "install",
+        .Bag => "a package",
+        .Vein => "a branch",
+        .Pulse => "running now",
+        .Skull => "it crashed",
+        .Cell => "memory",
+        .Link => "a link",
+        .Bone => "a library",
+        .Stop => "stop",
+        .Send => "send",
+        .Refresh => "go round again",
+        .Home => "the way back to the start",
+        .Key => "a secret or a password",
+        .Book => "how it works",
+        .Quill => "write a note",
+        .Build => "make it from source",
+        .Web => "the internet",
+        .Mail => "a letter",
+        .Moon => "asleep, or dark",
+        .Ghost => "hidden or private",
+        .Pause => "wait here",
+        .Download => "bring it here",
+        .Copy => "make another one",
+        .Upload => "put it up there",
+        .Undo => "take it back",
+        .Image => "a picture",
+        .Sound => "sound is on",
+        .Mute => "no sound",
+        .Rose => "a favourite",
+        .Shield => "safe",
+        .Crown => "in charge",
+        .Filter => "only some of them",
+        .Calendar => "a day",
+        .Candle => "an idea",
+        .Lantern => "help, a light in the dark",
+    }
+}
+
+/// For a line of text, where there is room for one character.
+pub fn Icon.glyph(i: Icon) -> str {
+    match i {
+        .Check => "✓",
+        .Close => "×",
+        .Search => "⌕",
+        .Settings => "⚙",
+        .Bell => "♪",
+        .Terminal => "❯",
+        .Folder => "▤",
+        .Trash => "†",
+        .User => "☻",
+        .Heart => "♥",
+        .Clock => "⧗",
+        .Disk => "▭",
+        .Plus => "+",
+        .File => "≡",
+        .Edit => "✎",
+        .Lock => "⚿",
+        .Eye => "◎",
+        .Play => "▸",
+        .Warning => "!",
+        .Chat => "❝",
+        .Bot => "☺",
+        .Bug => "※",
+        .Bolt => "ϟ",
+        .Drop => "♦",
+        .Vial => "▯",
+        .Syringe => "↧",
+        .Bag => "▣",
+        .Vein => "⎇",
+        .Pulse => "∿",
+        .Skull => "☠",
+        .Cell => "◉",
+        .Link => "∞",
+        .Bone => "≍",
+        .Stop => "■",
+        .Send => "↑",
+        .Refresh => "↻",
+        .Home => "⌂",
+        .Key => "⚷",
+        .Book => "▥",
+        .Quill => "✑",
+        .Build => "⚗",
+        .Web => "⊛",
+        .Mail => "✉",
+        .Moon => "☾",
+        .Ghost => "∩",
+        .Pause => "‖",
+        .Download => "↓",
+        .Copy => "⧉",
+        .Upload => "⤒",
+        .Undo => "↶",
+        .Image => "▨",
+        .Sound => "♫",
+        .Mute => "⊘",
+        .Rose => "✿",
+        .Shield => "◈",
+        .Crown => "♛",
+        .Filter => "▽",
+        .Calendar => "▦",
+        .Candle => "¡",
+        .Lantern => "?",
+    }
+}
+
+pub fn icon_named(name: str) -> Option<Icon> {
+    for i in ICONS { if i.name() == name { return .Some(i) } }
+    .None
+}
+
+fn at(x: f64, y: f64) -> Spot { Spot { x, y } }
+fn bend(ax: f64, ay: f64, bx: f64, by: f64, x: f64, y: f64) -> Step { .Bend { a: at(ax, ay), b: at(bx, by), to: at(x, y) } }
+
+/// Straight sides, corner to corner.
+fn plate(finish: Finish, corners: [(f64, f64)]) -> Shape {
+    let (x, y) = corners[0]
+    Shape { finish, start: at(x, y), steps: [{ let (x, y) = corners[k]; Step.Line { to: at(x, y) } } for k in 1..corners.len()] }
+}
+
+fn bar(finish: Finish, x: f64, y: f64, to_x: f64, to_y: f64) -> Shape { plate(finish, [(x, y), (to_x, y), (to_x, to_y), (x, to_y)]) }
+
+fn disc(finish: Finish, x: f64, y: f64, r: f64) -> Shape {
+    let k = r * 0.5523
+    Shape { finish, start: at(x, y - r), steps: [
+        bend(x + k, y - r, x + r, y - k, x + r, y), bend(x + r, y + k, x + k, y + r, x, y + r),
+        bend(x - k, y + r, x - r, y + k, x - r, y), bend(x - r, y - k, x - k, y - r, x, y - r),
+    ] }
+}
+
+/// A drop hanging from (`x`, `top`), `r` wide either side.
+fn drop(finish: Finish, x: f64, top: f64, bottom: f64, r: f64) -> Shape {
+    let y = bottom - r
+    let k = r * 0.5523
+    let neck = (top + y) / 2.0
+    Shape { finish, start: at(x, top), steps: [
+        bend(x + r * 0.25, neck, x + r, y - k, x + r, y), bend(x + r, y + k, x + k, bottom, x, bottom),
+        bend(x - k, bottom, x - r, y + k, x - r, y), bend(x - r, y - k, x - r * 0.25, neck, x, top),
+    ] }
+}
+
+/// An egg shape, `half` wide either side of the middle.
+fn beetle(finish: Finish, top: f64, bottom: f64, half: f64) -> Shape {
+    let mid = (top + bottom) / 2.0
+    let k = (bottom - top) * 0.276
+    Shape { finish, start: at(12.0, top), steps: [
+        bend(12.0 + half * 0.6, top, 12.0 + half, mid - k, 12.0 + half, mid), bend(12.0 + half, mid + k, 12.0 + half * 0.6, bottom, 12.0, bottom),
+        bend(12.0 - half * 0.6, bottom, 12.0 - half, mid + k, 12.0 - half, mid), bend(12.0 - half, mid - k, 12.0 - half * 0.6, top, 12.0, top),
+    ] }
+}
+
+/// Eight spikes round a middle, `root` far out where they start.
+fn spikes(finish: Finish, tip: f64, root: f64) -> Shape {
+    let spots: Vec<(f64, f64)> = []
+    for spike in 0..8 { for (turn, r) in [(-0.34f64, root), (0.0, tip), (0.34, root)] {
+        let (s, k) = std.f64.sin_cos(spike.to_f64() * std.f64.PI / 4.0 + turn)
+        spots.push((12.0 + s * r, 12.0 - k * r))
+    } }
+    plate(finish, spots)
+}
+
+fn round(depth: f64) -> Finish { .Round { depth } }
+fn face(top: f64, bottom: f64) -> Finish { .Face { top, bottom } }
+
+/// Medium and large, on a grid of 24.
+fn Icon.shapes(i: Icon) -> Vec<Shape> {
+    match i {
+        .Check => [
+            plate(round(1.8), [(2.1, 14.0), (7.8, 19.6), (9.4, 18.0), (3.7, 12.4)]),
+            disc(round(1.9), 3.42, 11.6, 1.9),
+            disc(round(1.9), 1.31, 13.74, 1.9),
+            disc(round(1.9), 10.19, 18.26, 1.9),
+            disc(round(1.9), 8.08, 20.4, 1.9),
+            plate(.Cut, [(10.1, 21.2), (21.9, 6.6), (18.1, 3.4), (6.3, 18.0)]),
+            plate(round(1.8), [(10.4, 19.3), (21.4, 4.7), (19.4, 3.3), (8.4, 17.9)]),
+            disc(round(2.1), 7.53, 18.26, 2.1),
+            disc(round(2.1), 10.25, 20.3, 2.1),
+            disc(round(2.1), 19.55, 2.3, 2.1),
+            disc(round(2.1), 22.27, 4.34, 2.1),
+        ],
+        .Close => [
+            plate(round(1.6), [(4.5, 2.5), (21.5, 19.5), (19.5, 21.5), (2.5, 4.5)]),
+            disc(round(2.2), 2.8, 5.4, 2.4),
+            disc(round(2.2), 5.4, 2.8, 2.4),
+            disc(round(2.2), 21.2, 18.6, 2.4),
+            disc(round(2.2), 18.6, 21.2, 2.4),
+            plate(.Cut, [(20.0, 1.0), (23.0, 4.0), (4.0, 23.0), (1.0, 20.0)]),
+            plate(round(1.6), [(19.5, 2.5), (21.5, 4.5), (4.5, 21.5), (2.5, 19.5)]),
+            disc(round(2.2), 21.2, 5.4, 2.4),
+            disc(round(2.2), 18.6, 2.8, 2.4),
+            disc(round(2.2), 2.8, 18.6, 2.4),
+            disc(round(2.2), 5.4, 21.2, 2.4),
+        ],
+        .Search => [
+            disc(round(2.0), 6.0, 13.0, 6.0),
+            disc(.Cut, 6.0, 13.0, 3.8),
+            disc(round(2.0), 18.0, 13.0, 6.0),
+            disc(.Cut, 18.0, 13.0, 3.8),
+            Shape { finish: face(1.0, 1.0), start: at(10.8, 11.0), steps: [bend(11.4, 9.6, 12.6, 9.6, 13.2, 11.0), .Line { to: at(13.2, 12.6) }, bend(12.6, 11.4, 11.4, 11.4, 10.8, 12.6)] },
+            plate(face(1.0, 1.0), [(0.6, 10.5), (2.5, 3.5), (4.5, 3.5), (2.4, 9.0)]),
+            plate(face(1.0, 1.0), [(23.4, 10.5), (21.5, 3.5), (19.5, 3.5), (21.6, 9.0)]),
+            plate(face(1.0, 1.0), [(3.8, 13.0), (6.0, 10.6), (7.0, 10.6), (4.4, 14.0)]),
+            plate(face(1.0, 1.0), [(15.8, 13.0), (18.0, 10.6), (19.0, 10.6), (16.4, 14.0)]),
+        ],
+        .Settings => [spikes(round(2.5), 12.0, 7.0), disc(round(5.0), 12.0, 12.0, 7.6), disc(.Cut, 12.0, 12.0, 2.8)],
+        .Bell => [
+            bar(face(1.0, 1.0), 11.0, 0.0, 13.0, 5.0),
+            bar(face(1.0, 1.0), 9.0, 1.0, 15.0, 3.0),
+            disc(round(2.5), 12.0, 21.3, 2.7),
+            bar(.Cut, 1.0, 19.0, 23.0, 21.0),
+            Shape { finish: round(5.0), start: at(12.0, 4.0), steps: [bend(15.5, 4.0, 17.0, 6.0, 17.3, 9.0), bend(17.6, 13.5, 19.0, 15.5, 23.0, 17.5), .Line { to: at(23.0, 20.0) }, .Line { to: at(1.0, 20.0) }, .Line { to: at(1.0, 17.5) }, bend(5.0, 15.5, 6.4, 13.5, 6.7, 9.0), bend(7.0, 6.0, 8.5, 4.0, 12.0, 4.0)] },
+            bar(.Cut, 5.0, 8.0, 19.0, 9.0),
+            plate(.Cut, [(15.0, 21.0), (13.8, 17.0), (15.3, 14.5), (14.0, 11.5), (15.2, 11.5), (16.6, 14.5), (15.2, 17.0), (16.6, 21.0)]),
+        ],
+        .Terminal => [
+            plate(round(3.0), [(6.0, 16.0), (18.0, 16.0), (18.5, 19.5), (21.5, 23.5), (2.5, 23.5), (5.5, 19.5)]),
+            disc(.Cut, 12.0, 9.3, 10.0),
+            disc(round(8.0), 12.0, 9.3, 9.0),
+            Shape { finish: .Cut, start: at(6.2, 10.0), steps: [bend(5.8, 6.5, 8.0, 4.0, 11.0, 3.4), .Line { to: at(11.0, 4.6) }, bend(8.6, 5.4, 7.2, 7.2, 7.4, 10.0)] },
+        ],
+        .Folder => [
+            bar(face(1.0, 1.0), 6.0, 17.0, 8.0, 20.5),
+            disc(face(1.0, 1.0), 7.0, 20.5, 1.0),
+            bar(face(1.0, 1.0), 11.0, 17.0, 14.0, 22.0),
+            disc(face(1.0, 1.0), 12.5, 22.0, 1.5),
+            bar(face(1.0, 1.0), 17.0, 17.0, 19.0, 21.0),
+            disc(face(1.0, 1.0), 18.0, 21.0, 1.0),
+            plate(face(0.7, 0.4), [(2.0, 2.0), (9.0, 2.0), (11.0, 4.0), (22.0, 4.0), (22.0, 9.0), (2.0, 9.0)]),
+            bar(.Cut, 0.0, 6.0, 24.0, 17.0),
+            plate(face(1.0, 0.45), [(1.0, 7.0), (23.0, 7.0), (22.0, 18.0), (2.0, 18.0)]),
+            bar(.Cut, 7.0, 11.0, 17.0, 12.0),
+        ],
+        .Trash => [
+            plate(round(3.5), [(8.0, 1.0), (16.0, 1.0), (21.0, 8.0), (16.0, 23.0), (8.0, 23.0), (3.0, 8.0)]),
+            bar(.Cut, 11.0, 5.0, 13.0, 18.0),
+            bar(.Cut, 8.0, 8.0, 16.0, 10.0),
+        ],
+        .User => [
+            plate(round(5.0), [(1.0, 23.0), (2.5, 15.0), (5.0, 9.5), (12.0, 18.0), (19.0, 9.5), (21.5, 15.0), (23.0, 23.0)]),
+            disc(.Cut, 12.0, 7.0, 6.3),
+            disc(round(5.0), 12.0, 7.0, 5.2),
+        ],
+        .Heart => [
+            Shape { finish: round(6.0), start: at(12.0, 5.5), steps: [bend(13.5, 2.5, 15.5, 1.0, 17.5, 1.0), bend(20.8, 1.0, 23.0, 3.5, 23.0, 6.8), bend(23.0, 11.5, 17.5, 14.5, 12.0, 19.0), bend(6.5, 14.5, 1.0, 11.5, 1.0, 6.8), bend(1.0, 3.5, 3.2, 1.0, 6.5, 1.0), bend(8.5, 1.0, 10.5, 2.5, 12.0, 5.5)] },
+            drop(round(2.0), 12.0, 18.5, 24.0, 1.8),
+        ],
+        .Clock => [
+            // The glass, then what runs through it.
+            Shape { finish: face(1.0, 1.0), start: at(5.0, 4.0), steps: [.Line { to: at(19.0, 4.0) }, bend(19.0, 9.0, 13.5, 10.0, 13.5, 12.0), bend(13.5, 14.0, 19.0, 15.0, 19.0, 20.0), .Line { to: at(5.0, 20.0) }, bend(5.0, 15.0, 10.5, 14.0, 10.5, 12.0), bend(10.5, 10.0, 5.0, 9.0, 5.0, 4.0)] },
+            Shape { finish: .Cut, start: at(6.5, 5.0), steps: [.Line { to: at(17.5, 5.0) }, bend(17.5, 8.5, 12.5, 9.5, 12.5, 11.5), .Line { to: at(11.5, 11.5) }, bend(11.5, 9.5, 6.5, 8.5, 6.5, 5.0)] },
+            Shape { finish: .Cut, start: at(6.5, 19.0), steps: [.Line { to: at(17.5, 19.0) }, bend(17.5, 15.5, 12.5, 14.5, 12.5, 12.5), .Line { to: at(11.5, 12.5) }, bend(11.5, 14.5, 6.5, 15.5, 6.5, 19.0)] },
+            plate(face(1.0, 0.5), [(8.5, 7.0), (15.5, 7.0), (12.5, 10.5), (11.5, 10.5)]), bar(face(1.0, 1.0), 11.5, 10.0, 12.5, 18.0),
+            plate(face(1.0, 0.5), [(8.0, 19.0), (12.0, 15.0), (16.0, 19.0)]),
+            bar(round(2.0), 3.0, 1.0, 21.0, 4.0), bar(round(2.0), 3.0, 20.0, 21.0, 23.0),
+        ],
+        .Disk => [
+            bar(face(1.0, 1.0), 6.0, 17.0, 8.0, 21.5),
+            disc(face(1.0, 1.0), 7.0, 21.5, 1.0),
+            bar(face(1.0, 1.0), 11.0, 17.0, 14.0, 22.5),
+            disc(face(1.0, 1.0), 12.5, 22.5, 1.5),
+            bar(face(1.0, 1.0), 17.0, 17.0, 19.0, 22.0),
+            disc(face(1.0, 1.0), 18.0, 22.0, 1.0),
+            Shape { finish: round(2.6), start: at(2.0, 13.0), steps: [bend(2.0, 9.4, 22.0, 9.4, 22.0, 13.0), .Line { to: at(22.0, 16.6) }, bend(22.0, 20.2, 2.0, 20.2, 2.0, 16.6)] },
+            Shape { finish: .Cut, start: at(0.0, 11.0), steps: [bend(0.0, 15.799999999999999, 24.0, 15.799999999999999, 24.0, 11.0), .Line { to: at(24.0, 12.2) }, bend(24.0, 17.0, 0.0, 17.0, 0.0, 12.2)] },
+            Shape { finish: round(2.6), start: at(2.0, 8.2), steps: [bend(2.0, 4.6, 22.0, 4.6, 22.0, 8.2), .Line { to: at(22.0, 11.799999999999999) }, bend(22.0, 15.399999999999999, 2.0, 15.399999999999999, 2.0, 11.799999999999999)] },
+            Shape { finish: .Cut, start: at(0.0, 6.2), steps: [bend(0.0, 11.0, 24.0, 11.0, 24.0, 6.2), .Line { to: at(24.0, 7.4) }, bend(24.0, 12.2, 0.0, 12.2, 0.0, 7.4)] },
+            Shape { finish: round(2.6), start: at(2.0, 3.4), steps: [bend(2.0, -0.20000000000000018, 22.0, -0.20000000000000018, 22.0, 3.4), .Line { to: at(22.0, 7.0) }, bend(22.0, 10.6, 2.0, 10.6, 2.0, 7.0)] },
+        ],
+        .Plus => [
+            plate(round(3.0), [(12.0, 0.5), (15.0, 6.0), (13.7, 10.3), (18.0, 9.0), (23.5, 12.0), (18.0, 15.0), (13.7, 13.7), (15.0, 18.0), (12.0, 23.5), (9.0, 18.0), (10.3, 13.7), (6.0, 15.0), (0.5, 12.0), (6.0, 9.0), (10.3, 10.3), (9.0, 6.0)]),
+        ],
+        .File => [
+            bar(face(1.0, 1.0), 6.0, 17.0, 8.0, 20.5),
+            disc(face(1.0, 1.0), 7.0, 20.5, 1.0),
+            bar(face(1.0, 1.0), 11.0, 17.0, 14.0, 22.0),
+            disc(face(1.0, 1.0), 12.5, 22.0, 1.5),
+            bar(face(1.0, 1.0), 17.0, 17.0, 19.0, 21.0),
+            disc(face(1.0, 1.0), 18.0, 21.0, 1.0),
+            plate(face(1.0, 0.45), [(4.0, 1.0), (14.0, 1.0), (20.0, 7.0), (20.0, 18.0), (4.0, 18.0)]),
+            bar(.Cut, 13.0, 0.0, 21.0, 8.0),
+            plate(face(0.7, 0.4), [(14.0, 1.0), (20.0, 7.0), (14.0, 7.0)]),
+            bar(.Cut, 7.0, 10.0, 17.0, 11.0),
+            bar(.Cut, 7.0, 14.0, 14.0, 15.0),
+        ],
+        .Edit => [
+            Shape { finish: round(3.5), start: at(0.4, 21.4), steps: [bend(5.2, 21.9, 8.1, 20.7, 11.0, 17.8), .Line { to: at(15.6, 13.2) }, .Line { to: at(11.3, 8.8) }, .Line { to: at(3.1, 17.0) }] },
+            // The groove down the blade.
+            plate(.Cut, [(4.8, 17.3), (11.2, 11.0), (11.8, 11.6), (5.5, 18.0)]),
+            plate(round(1.5), [(10.1, 6.2), (11.6, 4.6), (19.4, 12.4), (17.8, 13.9)]),
+            plate(round(2.4), [(14.6, 6.2), (20.4, 0.4), (23.6, 3.6), (17.8, 9.4)]),
+            disc(.Cut, 18.0, 6.0, 0.7),
+            disc(.Cut, 20.3, 3.7, 0.7),
+        ],
+        .Lock => [
+            Shape { finish: round(2.2), start: at(5.0, 13.0), steps: [.Line { to: at(5.0, 7.0) }, bend(5.0, 3.5, 9.0, 2.0, 12.0, 0.0), bend(15.0, 2.0, 19.0, 3.5, 19.0, 7.0), .Line { to: at(19.0, 13.0) }] },
+            Shape { finish: .Cut, start: at(8.2, 13.0), steps: [.Line { to: at(8.2, 7.5) }, bend(8.2, 5.8, 10.5, 4.8, 12.0, 3.6), bend(13.5, 4.8, 15.8, 5.8, 15.8, 7.5), .Line { to: at(15.8, 13.0) }] },
+            bar(.Cut, 0.0, 9.5, 24.0, 11.0),
+            plate(round(5.0), [(3.0, 10.5), (21.0, 10.5), (21.0, 20.0), (18.0, 23.5), (6.0, 23.5), (3.0, 20.0)]),
+            bar(.Cut, 11.2, 13.0, 12.8, 21.0),
+            bar(.Cut, 9.2, 15.0, 14.8, 16.6),
+        ],
+        .Eye => [
+            Shape { finish: face(1.0, 0.5), start: at(0.5, 12.0), steps: [bend(4.0, 6.0, 8.0, 4.0, 12.0, 4.0), bend(16.0, 4.0, 20.0, 6.0, 23.5, 12.0), bend(20.0, 18.0, 16.0, 20.0, 12.0, 20.0), bend(8.0, 20.0, 4.0, 18.0, 0.5, 12.0)] },
+            disc(.Cut, 12.0, 12.0, 6.0), disc(round(5.0), 12.0, 12.0, 5.0), beetle(.Cut, 7.5, 16.5, 1.5),
+        ],
+        .Play => [
+            Shape { finish: round(5.0), start: at(3.0, 0.5), steps: [bend(8.0, 6.0, 15.0, 10.0, 23.5, 12.0), bend(15.0, 14.0, 8.0, 18.0, 3.0, 23.5), bend(6.5, 16.0, 6.5, 8.0, 3.0, 0.5)] },
+        ],
+        .Warning => [
+            plate(round(2.0), [(12.0, 0.0), (24.0, 22.0), (22.5, 24.0), (1.5, 24.0), (0.0, 22.0)]),
+            plate(.Cut, [(12.0, 5.2), (20.2, 20.8), (3.8, 20.8)]),
+            plate(face(1.0, 1.0), [(10.7, 10.8), (13.3, 10.8), (12.7, 16.0), (11.3, 16.0)]),
+            disc(face(1.0, 1.0), 12.0, 18.3, 1.3),
+        ],
+        .Chat => [
+            plate(round(6.0), [(3.0, 1.0), (21.0, 1.0), (23.0, 3.0), (23.0, 13.0), (21.0, 15.0), (19.0, 15.0), (17.0, 23.0), (14.0, 15.0), (10.0, 15.0), (7.0, 23.0), (5.0, 15.0), (3.0, 15.0), (1.0, 13.0), (1.0, 3.0)]),
+            bar(.Cut, 6.0, 7.0, 8.0, 9.0),
+            bar(.Cut, 11.0, 7.0, 13.0, 9.0),
+            bar(.Cut, 16.0, 7.0, 18.0, 9.0),
+        ],
+        .Bot => [
+            plate(face(1.0, 1.0), [(3.0, 23.0), (4.0, 17.0), (10.0, 13.0), (11.0, 14.0), (5.5, 18.0), (4.5, 23.0)]),
+            plate(face(1.0, 1.0), [(21.0, 23.0), (20.0, 17.0), (14.0, 13.0), (13.0, 14.0), (18.5, 18.0), (19.5, 23.0)]),
+            Shape { finish: face(0.7, 0.25), start: at(11.0, 9.0), steps: [bend(7.0, 3.0, 1.0, 4.0, 1.0, 8.0), bend(1.0, 13.0, 7.0, 14.0, 11.0, 12.0), .Line { to: at(11.0, 9.0) }] },
+            Shape { finish: face(0.7, 0.25), start: at(13.0, 9.0), steps: [bend(17.0, 3.0, 23.0, 4.0, 23.0, 8.0), bend(23.0, 13.0, 17.0, 14.0, 13.0, 12.0), .Line { to: at(13.0, 9.0) }] },
+            beetle(.Cut, 7.0, 24.0, 4.0),
+            beetle(round(3.0), 8.0, 23.0, 3.0),
+            disc(.Cut, 12.0, 6.0, 4.0),
+            disc(round(3.0), 12.0, 6.0, 3.0),
+            bar(face(1.0, 1.0), 11.5, 0.0, 12.5, 4.0),
+        ],
+        .Bug => [
+            plate(face(1.0, 1.0), [(16.5, 12.8), (21.4, 9.5), (21.9, 4.1), (20.1, 3.9), (19.6, 8.5), (15.5, 11.2)]),
+            plate(face(1.0, 1.0), [(8.5, 11.2), (4.4, 8.5), (3.9, 3.9), (2.1, 4.1), (2.6, 9.5), (7.5, 12.8)]),
+            plate(face(1.0, 1.0), [(17.3, 16.9), (21.9, 15.3), (21.9, 18.0), (23.8, 18.0), (23.8, 12.7), (16.7, 15.1)]),
+            plate(face(1.0, 1.0), [(7.3, 15.1), (0.2, 12.7), (0.2, 18.0), (2.1, 18.0), (2.1, 15.3), (6.7, 16.9)]),
+            plate(face(1.0, 1.0), [(15.8, 19.9), (19.6, 20.8), (20.1, 24.1), (21.9, 23.9), (21.4, 19.2), (16.2, 18.1)]),
+            plate(face(1.0, 1.0), [(7.8, 18.1), (2.6, 19.2), (2.1, 23.9), (3.9, 24.1), (4.4, 20.8), (8.2, 19.9)]),
+            // Its jaws, its head, then its back.
+            plate(face(1.0, 1.0), [(8.5, 0.0), (10.3, 2.5), (11.0, 5.0), (8.8, 5.0), (8.0, 2.5)]),
+            plate(face(1.0, 1.0), [(15.5, 0.0), (16.0, 2.5), (15.2, 5.0), (13.0, 5.0), (13.7, 2.5)]),
+            beetle(.Cut, 6.5, 24.0, 7.2),
+            disc(round(3.0), 12.0, 6.0, 3.0),
+            bar(.Cut, 7.0, 8.0, 17.0, 9.0),
+            beetle(round(6.0), 8.5, 23.5, 6.2),
+            bar(.Cut, 5.0, 12.0, 19.0, 13.0),
+            bar(.Cut, 11.5, 12.5, 12.5, 24.0),
+        ],
+        .Bolt => [plate(round(3.5), [(15.0, 1.0), (3.0, 14.0), (10.0, 14.0), (8.0, 23.0), (21.0, 9.0), (13.0, 9.0)])],
+        .Drop => [drop(round(8.0), 12.0, 0.5, 23.5, 8.0)],
+        .Vial => [
+            bar(round(2.0), 6.0, 1.0, 18.0, 4.0),
+            Shape { finish: round(4.0), start: at(8.0, 5.0), steps: [.Line { to: at(16.0, 5.0) }, .Line { to: at(16.0, 19.0) }, bend(16.0, 24.0, 8.0, 24.0, 8.0, 19.0), .Line { to: at(8.0, 5.0) }] },
+            bar(.Cut, 9.5, 5.0, 14.5, 11.0),
+            disc(.Cut, 11.0, 15.0, 1.0),
+            disc(.Cut, 13.5, 18.5, 1.0),
+        ],
+        .Syringe => [
+            bar(face(1.0, 1.0), 8.0, 0.0, 16.0, 2.0),
+            bar(face(1.0, 1.0), 11.0, 2.0, 13.0, 6.0),
+            bar(face(1.0, 1.0), 5.0, 6.0, 19.0, 8.0),
+            plate(round(4.0), [(8.0, 9.0), (16.0, 9.0), (16.0, 17.0), (14.0, 19.0), (10.0, 19.0), (8.0, 17.0)]),
+            bar(face(1.0, 1.0), 11.5, 19.0, 12.5, 24.0),
+            bar(.Cut, 12.0, 11.0, 16.0, 12.0),
+            bar(.Cut, 12.0, 14.0, 16.0, 15.0),
+        ],
+        .Bag => [
+            bar(face(1.0, 1.0), 9.0, 0.0, 15.0, 3.0),
+            bar(face(1.0, 1.0), 11.0, 19.0, 13.0, 24.0),
+            Shape { finish: round(5.0), start: at(6.0, 2.0), steps: [.Line { to: at(18.0, 2.0) }, .Line { to: at(19.0, 3.0) }, .Line { to: at(19.0, 15.0) }, bend(19.0, 18.0, 17.0, 20.0, 14.0, 20.0), .Line { to: at(10.0, 20.0) }, bend(7.0, 20.0, 5.0, 18.0, 5.0, 15.0), .Line { to: at(5.0, 3.0) }] },
+            bar(.Cut, 10.0, 2.0, 14.0, 3.0),
+            // Empty down to here.
+            bar(.Cut, 6.5, 5.0, 17.5, 9.0),
+            drop(.Cut, 12.0, 10.5, 17.5, 2.3),
+        ],
+        .Vein => [
+            plate(round(2.2), [(14.4, 24.2), (14.4, 16.6), (10.4, 10.8), (8.2, 5.4), (2.7, 0.3), (2.3, 0.7), (6.2, 6.6), (7.6, 12.2), (10.8, 17.4), (9.6, 23.8)]),
+            plate(round(2.0), [(13.5, 19.3), (17.3, 13.0), (18.0, 7.5), (21.7, 1.2), (21.3, 0.8), (16.0, 6.5), (14.7, 12.0), (10.9, 17.7)]),
+            plate(face(1.0, 1.0), [(9.1, 10.9), (4.4, 10.0), (0.4, 12.8), (0.6, 13.2), (4.6, 11.6), (8.5, 13.1)]),
+            plate(face(1.0, 1.0), [(16.1, 13.0), (19.8, 12.2), (23.4, 14.2), (23.6, 13.8), (20.2, 10.8), (15.9, 11.0)]),
+            plate(face(1.0, 1.0), [(9.3, 10.1), (12.4, 6.3), (12.5, 1.5), (12.1, 1.5), (11.2, 5.7), (7.9, 8.9)]),
+        ],
+        .Pulse => [
+            plate(round(2.0), [(1.0, 11.0), (5.0, 11.0), (8.5, 1.0), (11.0, 1.0), (14.5, 14.0), (16.0, 11.0), (23.0, 11.0), (23.0, 14.0), (18.0, 14.0), (15.5, 22.0), (13.0, 22.0), (9.5, 9.0), (7.5, 14.0), (1.0, 14.0)]),
+        ],
+        .Skull => [
+            Shape { finish: round(7.0), start: at(12.0, 1.0), steps: [bend(19.0, 1.0, 22.0, 5.0, 22.0, 11.0), bend(22.0, 15.0, 19.0, 16.0, 18.0, 17.0), .Line { to: at(18.0, 23.0) }, .Line { to: at(6.0, 23.0) }, .Line { to: at(6.0, 17.0) }, bend(5.0, 16.0, 2.0, 15.0, 2.0, 11.0), bend(2.0, 5.0, 5.0, 1.0, 12.0, 1.0)] },
+            disc(.Cut, 8.0, 11.0, 2.6),
+            disc(.Cut, 16.0, 11.0, 2.6),
+            plate(.Cut, [(12.0, 14.0), (14.0, 17.0), (10.0, 17.0)]),
+            bar(.Cut, 9.0, 20.0, 10.0, 23.0),
+            bar(.Cut, 11.5, 20.0, 12.5, 23.0),
+            bar(.Cut, 14.0, 20.0, 15.0, 23.0),
+        ],
+        .Cell => [
+            Shape { finish: round(5.0), start: at(8.2, 4.9), steps: [bend(13.6, 2.1, 19.6, 2.9, 21.7, 6.8), bend(23.8, 10.7, 21.1, 16.2, 15.8, 19.1), bend(10.4, 21.9, 4.4, 21.1, 2.3, 17.2), bend(0.2, 13.3, 2.9, 7.8, 8.2, 4.9)] },
+            Shape { finish: face(0.1, 0.75), start: at(10.6, 9.4), steps: [bend(13.3, 7.9, 16.1, 8.0, 16.9, 9.4), bend(17.6, 10.9, 16.1, 13.2, 13.4, 14.6), bend(10.7, 16.1, 7.9, 16.0, 7.1, 14.6), bend(6.4, 13.1, 7.9, 10.8, 10.6, 9.4)] },
+        ],
+        .Link => [
+            Shape { finish: round(2.2), start: at(1.53, 22.47), steps: [bend(0.05, 14.76, 5.14, 9.67, 12.85, 11.15), bend(14.33, 18.86, 9.24, 23.95, 1.53, 22.47)] },
+            Shape { finish: .Cut, start: at(3.94, 20.06), steps: [bend(3.43, 15.97, 6.36, 13.05, 10.44, 13.56), bend(10.95, 17.64, 8.03, 20.57, 3.94, 20.06)] },
+            Shape { finish: round(2.2), start: at(11.15, 12.85), steps: [bend(9.67, 5.14, 14.76, 0.05, 22.47, 1.53), bend(23.95, 9.24, 18.86, 14.33, 11.15, 12.85)] },
+            Shape { finish: .Cut, start: at(13.56, 10.44), steps: [bend(13.05, 6.36, 15.97, 3.43, 20.06, 3.94), bend(20.57, 8.03, 17.64, 10.95, 13.56, 10.44)] },
+            Shape { finish: .Cut, start: at(7.33, 16.67), steps: [bend(7.51, 11.71, 11.71, 7.51, 16.67, 7.33), bend(16.49, 12.29, 12.29, 16.49, 7.33, 16.67)] },
+            Shape { finish: face(1.0, 1.0), start: at(8.04, 15.96), steps: [bend(8.84, 12.4, 12.4, 8.84, 15.96, 8.04), bend(15.16, 11.6, 11.6, 15.16, 8.04, 15.96)] },
+        ],
+        .Bone => [Shape { finish: round(3.0), start: at(16.6, 9.6), steps: [
+            bend(17.1, 11.0, 18.8, 11.8, 20.2, 11.1), bend(21.7, 10.4, 22.2, 8.7, 21.5, 7.3), bend(20.7, 5.9, 18.9, 5.5, 17.6, 6.4),
+            bend(18.5, 5.1, 18.1, 3.3, 16.7, 2.5), bend(15.3, 1.8, 13.6, 2.3, 12.9, 3.8), bend(12.2, 5.2, 13.0, 6.9, 14.4, 7.4),
+            .Line { to: at(7.4, 14.4) }, bend(6.9, 13.0, 5.2, 12.2, 3.8, 12.9), bend(2.3, 13.6, 1.8, 15.3, 2.5, 16.7),
+            bend(3.3, 18.1, 5.1, 18.5, 6.4, 17.6), bend(5.5, 18.9, 5.9, 20.7, 7.3, 21.5), bend(8.7, 22.2, 10.4, 21.7, 11.1, 20.2),
+            bend(11.8, 18.8, 11.0, 17.1, 9.6, 16.6), .Line { to: at(16.6, 9.6) },
+        ] }],
+        .Stop => [
+            plate(round(3.0), [(5.0, 12.0), (19.0, 12.0), (19.0, 17.0), (16.0, 23.5), (9.0, 23.5), (5.0, 18.0)]),
+            plate(round(2.0), [(0.5, 11.5), (3.0, 10.5), (7.0, 15.5), (9.0, 21.0), (5.5, 18.5)]),
+            Shape { finish: round(1.6), start: at(5.0, 14.0), steps: [.Line { to: at(5.0, 4.5) }, bend(5.0, 2.7, 7.8, 2.7, 7.8, 4.5), .Line { to: at(7.8, 14.0) }] },
+            Shape { finish: round(1.6), start: at(8.8, 14.0), steps: [.Line { to: at(8.8, 2.0) }, bend(8.8, 0.19999999999999996, 11.600000000000001, 0.19999999999999996, 11.600000000000001, 2.0), .Line { to: at(11.600000000000001, 14.0) }] },
+            Shape { finish: round(1.6), start: at(12.6, 14.0), steps: [.Line { to: at(12.6, 2.5) }, bend(12.6, 0.7, 15.399999999999999, 0.7, 15.399999999999999, 2.5), .Line { to: at(15.399999999999999, 14.0) }] },
+            Shape { finish: round(1.6), start: at(16.4, 14.0), steps: [.Line { to: at(16.4, 5.5) }, bend(16.4, 3.7, 19.2, 3.7, 19.2, 5.5), .Line { to: at(19.2, 14.0) }] },
+            Shape { finish: .Cut, start: at(10.0, 19.0), steps: [bend(12.0, 17.0, 14.0, 16.5, 17.0, 16.5), .Line { to: at(17.0, 17.3) }, bend(14.0, 17.3, 12.0, 18.0, 10.5, 20.0)] },
+        ],
+        .Send => [
+            Shape { finish: round(2.6), start: at(12.0, 0.0), steps: [bend(10.6, 4.0, 8.0, 6.6, 4.4, 8.6), bend(8.0, 8.2, 10.0, 8.6, 11.0, 9.6), .Line { to: at(11.0, 17.0) }, .Line { to: at(13.0, 17.0) }, .Line { to: at(13.0, 9.6) }, bend(14.0, 8.6, 16.0, 8.2, 19.6, 8.6), bend(16.0, 6.6, 13.4, 4.0, 12.0, 0.0)] },
+            bar(face(1.0, 1.0), 11.0, 14.0, 13.0, 24.0),
+            Shape { finish: face(1.0, 1.0), start: at(13.5, 14.4), steps: [bend(14.6, 16.8, 16.6, 18.4, 19.4, 19.0), bend(17.6, 20.0, 16.9, 21.6, 17.0, 24.0), bend(15.0, 23.4, 13.5, 22.0, 13.5, 19.8)] },
+            Shape { finish: face(1.0, 1.0), start: at(10.5, 14.4), steps: [bend(9.4, 16.8, 7.4, 18.4, 4.6, 19.0), bend(6.4, 20.0, 7.1, 21.6, 7.0, 24.0), bend(9.0, 23.4, 10.5, 22.0, 10.5, 19.8)] },
+        ],
+        .Refresh => [
+            plate(round(2.0), [(17.3, 6.1), (19.0, 8.4), (19.9, 11.1), (19.8, 13.9), (18.7, 16.4), (16.9, 18.4), (14.4, 19.6), (15.5, 21.5), (18.1, 19.8), (20.2, 17.2), (21.2, 14.1), (21.1, 10.9), (19.9, 8.0), (17.8, 5.7)]),
+            plate(.Cut, [(9.4, -0.7), (14.7, -0.8), (18.9, 1.8), (21.9, 6.0), (21.2, 8.1), (16.2, 9.1), (11.3, 8.5), (7.3, 5.0)]),
+            plate(round(2.0), [(14.8, 19.5), (12.0, 19.9), (9.5, 19.3), (7.4, 18.0), (5.9, 16.0), (5.2, 13.7), (5.3, 11.3), (6.2, 9.2), (7.8, 7.5), (9.8, 6.5), (12.4, 6.2), (11.6, 1.6), (8.3, 2.4), (5.1, 4.3), (2.9, 7.2), (1.7, 10.7), (1.9, 14.3), (3.2, 17.6), (5.5, 20.2), (8.6, 21.8), (12.0, 22.3), (15.1, 21.7)]),
+            plate(round(2.5), [(10.5, 0.5), (14.5, 0.4), (17.6, 2.4), (19.9, 5.5), (19.3, 7.1), (15.6, 7.8), (12.0, 7.4), (8.9, 4.8)]),
+            disc(.Cut, 15.3, 3.4, 0.9),
+        ],
+        .Home => [
+            bar(face(1.0, 1.0), 11.3, 0.0, 12.7, 4.5),
+            bar(face(1.0, 1.0), 10.0, 1.2, 14.0, 2.4),
+            plate(round(3.0), [(12.0, 3.6), (23.0, 10.4), (1.0, 10.4)]),
+            bar(round(2.5), 3.0, 11.4, 21.0, 20.6),
+            Shape { finish: .Cut, start: at(8.2, 21.0), steps: [.Line { to: at(8.2, 16.0) }, bend(8.2, 14.0, 10.4, 13.4, 12.0, 12.2), bend(13.6, 13.4, 15.8, 14.0, 15.8, 16.0), .Line { to: at(15.8, 21.0) }] },
+            bar(face(1.0, 1.0), 9.8, 14.6, 10.9, 20.6),
+            bar(face(1.0, 1.0), 13.1, 14.6, 14.2, 20.6),
+            bar(round(1.6), 1.0, 21.2, 23.0, 23.8),
+        ],
+        .Key => [
+            disc(round(2.0), 12.0, 3.7, 3.5),
+            disc(round(2.0), 7.8, 8.8, 3.5),
+            disc(round(2.0), 16.2, 8.8, 3.5),
+            disc(.Cut, 12.0, 3.7, 1.5),
+            disc(.Cut, 7.8, 8.8, 1.5),
+            disc(.Cut, 16.2, 8.8, 1.5),
+            bar(face(1.0, 1.0), 11.0, 7.0, 13.0, 24.0),
+            bar(face(1.0, 1.0), 9.0, 12.6, 15.0, 14.0),
+            bar(face(1.0, 1.0), 13.0, 17.0, 17.5, 19.0),
+            bar(face(1.0, 1.0), 13.0, 21.0, 16.5, 23.0),
+        ],
+        .Book => [
+            Shape { finish: round(4.0), start: at(12.0, 5.0), steps: [bend(9.0, 2.6, 5.0, 2.0, 0.8, 3.0), .Line { to: at(0.8, 19.6) }, bend(5.0, 18.6, 9.0, 19.2, 12.0, 21.8)] },
+            Shape { finish: round(4.0), start: at(12.0, 5.0), steps: [bend(15.0, 2.6, 19.0, 2.0, 23.2, 3.0), .Line { to: at(23.2, 19.6) }, bend(19.0, 18.6, 15.0, 19.2, 12.0, 21.8)] },
+            bar(.Cut, 11.5, 3.0, 12.5, 22.0),
+            bar(.Cut, 3.2, 7.2, 9.4, 8.2),
+            bar(.Cut, 14.6, 7.2, 20.8, 8.2),
+            bar(.Cut, 3.2, 10.7, 9.4, 11.7),
+            bar(.Cut, 14.6, 10.7, 20.8, 11.7),
+            bar(.Cut, 3.2, 14.2, 9.4, 15.2),
+            bar(.Cut, 14.6, 14.2, 20.8, 15.2),
+        ],
+        .Quill => [
+            Shape { finish: round(4.0), start: at(22.8, 0.6), steps: [bend(13.0, 1.0, 6.0, 6.0, 5.0, 14.5), .Line { to: at(1.0, 22.5) }, .Line { to: at(2.5, 23.4) }, .Line { to: at(7.0, 17.6) }, bend(15.0, 16.6, 22.4, 11.0, 22.8, 0.6)] },
+            plate(.Cut, [(18.4, 4.2), (19.2, 5.0), (7.4, 16.4), (6.4, 15.4)]),
+            plate(.Cut, [(12.5, 18.0), (13.6, 12.6), (15.6, 16.6)]),
+            bar(face(1.0, 1.0), 10.5, 21.6, 22.0, 23.2),
+        ],
+        .Build => [
+            plate(face(1.0, 1.0), [(5.0, 18.0), (9.0, 21.0), (6.5, 24.0), (4.5, 24.0)]),
+            plate(face(1.0, 1.0), [(19.0, 18.0), (15.0, 21.0), (17.5, 24.0), (19.5, 24.0)]),
+            disc(round(6.0), 12.0, 14.0, 8.8),
+            bar(.Cut, 0.0, 4.0, 24.0, 9.4),
+            bar(round(1.6), 3.0, 6.2, 21.0, 8.8),
+            disc(face(1.0, 1.0), 9.0, 3.2, 2.0),
+            disc(.Cut, 9.0, 3.2, 0.9),
+            disc(face(1.0, 1.0), 14.6, 1.6, 1.4),
+            disc(face(1.0, 1.0), 15.6, 4.6, 0.9),
+        ],
+        .Web => [
+            plate(face(1.0, 1.0), [(12.0, 1.0), (16.1, 5.0), (21.5, 6.5), (20.1, 12.0), (21.5, 17.5), (16.1, 19.0), (12.0, 23.0), (7.9, 19.0), (2.5, 17.5), (3.9, 12.0), (2.5, 6.5), (7.9, 5.0)]),
+            plate(.Cut, [(12.0, 2.6), (15.5, 6.0), (20.1, 7.3), (19.0, 12.0), (20.1, 16.7), (15.5, 18.0), (12.0, 21.4), (8.5, 18.0), (3.9, 16.7), (5.0, 12.0), (3.9, 7.3), (8.5, 6.0)]),
+            plate(face(1.0, 1.0), [(12.0, 5.6), (14.4, 7.9), (17.5, 8.8), (16.7, 12.0), (17.5, 15.2), (14.4, 16.1), (12.0, 18.4), (9.6, 16.1), (6.5, 15.2), (7.3, 12.0), (6.5, 8.8), (9.6, 7.9)]),
+            plate(.Cut, [(12.0, 7.2), (13.8, 8.9), (16.2, 9.6), (15.6, 12.0), (16.2, 14.4), (13.8, 15.1), (12.0, 16.8), (10.2, 15.1), (7.8, 14.4), (8.4, 12.0), (7.8, 9.6), (10.2, 8.9)]),
+            plate(face(1.0, 1.0), [(12.7, 0.2), (12.7, 23.8), (11.3, 23.8), (11.3, 0.2)]),
+            plate(face(1.0, 1.0), [(22.5, 6.7), (2.1, 18.5), (1.5, 17.3), (21.9, 5.5)]),
+            plate(face(1.0, 1.0), [(21.9, 18.5), (1.5, 6.7), (2.1, 5.5), (22.5, 17.3)]),
+        ],
+        .Mail => [
+            bar(round(5.0), 1.0, 4.0, 23.0, 20.5),
+            plate(.Cut, [(1.0, 4.6), (12.0, 13.5), (23.0, 4.6), (23.0, 6.4), (12.0, 15.3), (1.0, 6.4)]),
+            disc(.Cut, 12.0, 14.2, 4.6),
+            disc(round(3.0), 12.0, 14.2, 3.6),
+            drop(.Cut, 12.0, 11.6, 16.6, 1.5),
+        ],
+        .Moon => [
+            disc(round(5.5), 11.5, 12.0, 11.0),
+            disc(.Cut, 16.6, 9.0, 9.4),
+        ],
+        .Ghost => [
+            Shape { finish: round(6.0), start: at(3.0, 23.5), steps: [.Line { to: at(3.0, 10.0) }, bend(3.0, 4.0, 7.0, 0.6, 12.0, 0.6), bend(17.0, 0.6, 21.0, 4.0, 21.0, 10.0), .Line { to: at(21.0, 23.5) }, .Line { to: at(18.0, 20.0) }, .Line { to: at(15.0, 23.5) }, .Line { to: at(12.0, 20.0) }, .Line { to: at(9.0, 23.5) }, .Line { to: at(6.0, 20.0) }] },
+            Shape { finish: .Cut, start: at(8.8, 6.6), steps: [bend(10.4, 7.4, 10.6, 10.0, 9.8, 11.8), bend(8.0, 11.6, 7.0, 8.6, 8.8, 6.6)] },
+            Shape { finish: .Cut, start: at(15.2, 6.6), steps: [bend(13.6, 7.4, 13.4, 10.0, 14.2, 11.8), bend(16.0, 11.6, 17.0, 8.6, 15.2, 6.6)] },
+            Shape { finish: .Cut, start: at(12.0, 13.0), steps: [bend(14.0, 13.0, 14.0, 17.6, 12.0, 17.6), bend(10.0, 17.6, 10.0, 13.0, 12.0, 13.0)] },
+        ],
+        .Pause => [
+            plate(round(2.6), [(7.0, 0.5), (10.6, 6.5), (10.6, 23.5), (3.4, 23.5), (3.4, 6.5)]),
+            plate(round(2.6), [(17.0, 0.5), (20.6, 6.5), (20.6, 23.5), (13.4, 23.5), (13.4, 6.5)]),
+        ],
+        .Download => [
+            Shape { finish: round(2.6), start: at(12.0, 17.0), steps: [bend(10.6, 13.0, 8.0, 10.4, 4.4, 8.4), bend(8.0, 8.8, 10.0, 8.4, 11.0, 7.4), .Line { to: at(11.0, 0.0) }, .Line { to: at(13.0, 0.0) }, .Line { to: at(13.0, 7.4) }, bend(14.0, 8.4, 16.0, 8.8, 19.6, 8.4), bend(16.0, 10.4, 13.4, 13.0, 12.0, 17.0)] },
+            Shape { finish: round(3.0), start: at(0.8, 10.6), steps: [bend(1.6, 16.0, 5.4, 19.6, 12.0, 19.6), bend(18.6, 19.6, 22.4, 16.0, 23.2, 10.6), bend(24.4, 18.4, 19.6, 24.0, 12.0, 24.0), bend(4.4, 24.0, -0.4, 18.4, 0.8, 10.6)] },
+        ],
+        .Copy => [
+            Shape { finish: face(0.75, 0.3), start: at(9.0, 18.0), steps: [.Line { to: at(9.0, 7.0) }, bend(9.0, 3.0, 12.0, 0.8, 15.5, 0.8), bend(19.0, 0.8, 22.0, 3.0, 22.0, 7.0), .Line { to: at(22.0, 18.0) }] },
+            Shape { finish: .Cut, start: at(0.8, 24.0), steps: [.Line { to: at(0.8, 12.0) }, bend(0.8, 7.4, 4.4, 4.8, 8.5, 4.8), bend(12.6, 4.8, 16.2, 7.4, 16.2, 12.0), .Line { to: at(16.2, 24.0) }] },
+            Shape { finish: round(4.0), start: at(2.0, 23.4), steps: [.Line { to: at(2.0, 12.0) }, bend(2.0, 8.0, 5.0, 6.0, 8.5, 6.0), bend(12.0, 6.0, 15.0, 8.0, 15.0, 12.0), .Line { to: at(15.0, 23.4) }] },
+            bar(.Cut, 7.8, 10.0, 9.2, 17.6),
+            bar(.Cut, 6.0, 12.0, 11.0, 13.4),
+        ],
+        .Upload => [
+            Shape { finish: round(2.6), start: at(12.0, 0.0), steps: [bend(10.6, 4.0, 8.0, 6.6, 4.4, 8.6), bend(8.0, 8.2, 10.0, 8.6, 11.0, 9.6), .Line { to: at(11.0, 17.0) }, .Line { to: at(13.0, 17.0) }, .Line { to: at(13.0, 9.6) }, bend(14.0, 8.6, 16.0, 8.2, 19.6, 8.6), bend(16.0, 6.6, 13.4, 4.0, 12.0, 0.0)] },
+            Shape { finish: round(3.0), start: at(0.8, 10.6), steps: [bend(1.6, 16.0, 5.4, 19.6, 12.0, 19.6), bend(18.6, 19.6, 22.4, 16.0, 23.2, 10.6), bend(24.4, 18.4, 19.6, 24.0, 12.0, 24.0), bend(4.4, 24.0, -0.4, 18.4, 0.8, 10.6)] },
+        ],
+        .Undo => [
+            plate(round(2.4), [(14.9, 24.9), (20.7, 22.4), (23.3, 15.8), (20.5, 9.6), (14.9, 7.1), (8.0, 7.1), (8.0, 10.1), (14.1, 10.5), (17.5, 12.4), (18.7, 15.8), (17.3, 18.8), (13.1, 20.3)]),
+            plate(.Cut, [(18.4, 16.6), (24.0, 18.4), (24.0, 19.4), (18.2, 17.6)]),
+            plate(.Cut, [(17.8, 13.2), (22.0, 9.4), (22.7, 10.1), (18.5, 13.9)]),
+            plate(.Cut, [(13.6, 11.4), (15.6, 6.0), (16.5, 6.4), (14.5, 11.8)]),
+            Shape { finish: face(1.0, 1.0), start: at(9.4, 2.8), steps: [bend(6.0, 5.0, 3.0, 7.0, 0.4, 8.6), bend(3.0, 10.2, 6.0, 12.2, 9.4, 14.2), bend(8.0, 10.4, 8.0, 6.8, 9.4, 2.8)] },
+        ],
+        .Image => [
+            plate(face(1.0, 1.0), [(8.5, 3.0), (12.0, 0.0), (15.5, 3.0)]),
+            bar(round(2.0), 1.0, 2.4, 23.0, 22.6),
+            bar(.Cut, 3.8, 5.2, 20.2, 19.8),
+            plate(round(3.0), [(4.8, 18.9), (9.0, 11.6), (12.0, 15.4), (15.2, 9.4), (19.2, 18.9)]),
+            disc(face(1.0, 1.0), 8.0, 8.4, 1.7),
+        ],
+        .Sound => [
+            Shape { finish: round(4.5), start: at(0.6, 12.0), steps: [bend(4.6, 5.0, 9.0, 2.6, 12.0, 5.0), bend(15.0, 2.6, 19.4, 5.0, 23.4, 12.0), bend(19.4, 19.4, 15.4, 21.6, 12.0, 21.6), bend(8.6, 21.6, 4.6, 19.4, 0.6, 12.0)] },
+            Shape { finish: .Cut, start: at(3.4, 12.0), steps: [bend(6.4, 8.0, 9.5, 7.2, 12.0, 8.4), bend(14.5, 7.2, 17.6, 8.0, 20.6, 12.0), bend(17.6, 17.2, 15.0, 18.8, 12.0, 18.8), bend(9.0, 18.8, 6.4, 17.2, 3.4, 12.0)] },
+            plate(face(1.0, 1.0), [(6.6, 8.6), (10.6, 7.4), (8.9, 14.0)]),
+            plate(face(1.0, 1.0), [(17.4, 8.6), (13.4, 7.4), (15.1, 14.0)]),
+            Shape { finish: round(2.0), start: at(8.4, 17.6), steps: [bend(9.6, 14.8, 11.0, 15.2, 12.0, 15.8), bend(13.0, 15.2, 14.4, 14.8, 15.6, 17.6), bend(14.4, 18.6, 13.2, 18.8, 12.0, 18.8), bend(10.8, 18.8, 9.6, 18.6, 8.4, 17.6)] },
+        ],
+        .Mute => [
+            Shape { finish: round(4.5), start: at(0.6, 12.0), steps: [bend(4.6, 5.0, 9.0, 2.6, 12.0, 5.0), bend(15.0, 2.6, 19.4, 5.0, 23.4, 12.0), bend(19.4, 19.4, 15.4, 21.6, 12.0, 21.6), bend(8.6, 21.6, 4.6, 19.4, 0.6, 12.0)] },
+            bar(.Cut, 3.4, 11.2, 20.6, 13.4),
+            bar(.Cut, 5.1, 8.4, 7.9, 16.2),
+            bar(face(1.0, 1.0), 5.9, 8.4, 7.1, 16.2),
+            bar(.Cut, 10.6, 8.4, 13.4, 16.2),
+            bar(face(1.0, 1.0), 11.4, 8.4, 12.6, 16.2),
+            bar(.Cut, 16.1, 8.4, 18.9, 16.2),
+            bar(face(1.0, 1.0), 16.9, 8.4, 18.1, 16.2),
+        ],
+        .Rose => [
+            bar(face(1.0, 1.0), 11.4, 14.0, 12.6, 24.0),
+            plate(face(1.0, 1.0), [(12.4, 21.0), (15.0, 17.6), (20.0, 16.8), (17.4, 20.6)]),
+            plate(face(1.0, 1.0), [(11.6, 23.0), (9.0, 19.6), (4.0, 18.8), (6.6, 22.6)]),
+            disc(.Cut, 12.0, 8.0, 8.8),
+            disc(round(5.0), 12.0, 8.0, 7.8),
+            plate(.Cut, [(7.9, 10.5), (7.2, 7.5), (8.4, 4.8), (10.9, 3.3), (13.9, 3.6), (16.1, 5.5), (16.8, 8.4), (15.6, 11.2), (16.5, 11.6), (17.8, 8.4), (16.9, 5.0), (14.3, 2.7), (10.7, 2.3), (7.7, 4.2), (6.2, 7.4), (6.9, 10.8)]),
+            plate(.Cut, [(13.0, 6.0), (14.0, 7.1), (14.2, 8.4), (13.5, 9.6), (12.3, 10.2), (10.9, 9.9), (10.0, 9.0), (9.8, 7.5), (8.8, 7.6), (9.1, 9.4), (10.5, 10.8), (12.4, 11.2), (14.2, 10.3), (15.1, 8.6), (14.9, 6.7), (13.7, 5.3)]),
+            plate(.Cut, [(4.0, 5.0), (8.0, 3.4), (8.4, 4.3), (4.4, 6.0)]),
+        ],
+        .Shield => [
+            Shape { finish: round(5.0), start: at(12.0, 0.4), steps: [bend(15.0, 3.0, 19.0, 4.0, 22.6, 4.0), bend(22.6, 13.0, 20.0, 19.6, 12.0, 23.8), bend(4.0, 19.6, 1.4, 13.0, 1.4, 4.0), bend(5.0, 4.0, 9.0, 3.0, 12.0, 0.4)] },
+            plate(.Cut, [(5.5, 11.4), (12.0, 7.4), (18.5, 11.4), (18.5, 13.4), (12.0, 9.4), (5.5, 13.4)]),
+            plate(.Cut, [(6.5, 15.6), (12.0, 12.2), (17.5, 15.6), (16.6, 17.0), (12.0, 14.2), (7.4, 17.0)]),
+        ],
+        .Crown => [
+            plate(round(4.0), [(2.6, 18.0), (0.4, 3.6), (5.4, 10.4), (6.8, 2.4), (9.8, 9.6), (12.0, 0.0), (14.2, 9.6), (17.2, 2.4), (18.6, 10.4), (23.6, 3.6), (21.4, 18.0)]),
+            drop(.Cut, 12.0, 8.6, 16.6, 2.0),
+            plate(.Cut, [(6.4, 12.4), (7.6, 14.4), (6.4, 16.4), (5.2, 14.4)]),
+            plate(.Cut, [(17.6, 12.4), (18.8, 14.4), (17.6, 16.4), (16.4, 14.4)]),
+            bar(round(1.6), 2.0, 19.0, 22.0, 21.4),
+            plate(face(1.0, 1.0), [(2.4, 21.2), (5.6, 21.2), (4.0, 24.0)]),
+            plate(face(1.0, 1.0), [(6.4, 21.2), (9.6, 21.2), (8.0, 24.0)]),
+            plate(face(1.0, 1.0), [(10.4, 21.2), (13.6, 21.2), (12.0, 24.0)]),
+            plate(face(1.0, 1.0), [(14.4, 21.2), (17.6, 21.2), (16.0, 24.0)]),
+            plate(face(1.0, 1.0), [(18.4, 21.2), (21.6, 21.2), (20.0, 24.0)]),
+        ],
+        .Filter => [
+            Shape { finish: round(2.0), start: at(1.0, 23.6), steps: [.Line { to: at(1.0, 10.0) }, bend(1.0, 5.0, 7.0, 3.0, 12.0, 0.0), bend(17.0, 3.0, 23.0, 5.0, 23.0, 10.0), .Line { to: at(23.0, 23.6) }, .Line { to: at(19.8, 23.6) }, .Line { to: at(19.8, 10.6) }, bend(19.8, 7.4, 15.4, 6.0, 12.0, 3.8), bend(8.6, 6.0, 4.2, 7.4, 4.2, 10.6), .Line { to: at(4.2, 23.6) }] },
+            plate(face(1.0, 1.0), [(6.25, 7.0), (7.75, 7.0), (7.75, 19.6), (7.0, 22.4), (6.25, 19.6)]),
+            plate(face(1.0, 1.0), [(9.65, 5.2), (11.15, 5.2), (11.15, 19.6), (10.4, 22.4), (9.65, 19.6)]),
+            plate(face(1.0, 1.0), [(12.85, 5.2), (14.35, 5.2), (14.35, 19.6), (13.6, 22.4), (12.85, 19.6)]),
+            plate(face(1.0, 1.0), [(16.25, 7.0), (17.75, 7.0), (17.75, 19.6), (17.0, 22.4), (16.25, 19.6)]),
+            bar(face(1.0, 1.0), 4.0, 10.0, 20.0, 11.4),
+            bar(face(1.0, 1.0), 4.0, 15.0, 20.0, 16.4),
+        ],
+        .Calendar => [
+            Shape { finish: round(4.0), start: at(2.0, 3.6), steps: [.Line { to: at(22.0, 3.6) }, .Line { to: at(22.0, 21.4) }, .Line { to: at(19.5, 23.2) }, .Line { to: at(17.0, 21.4) }, .Line { to: at(14.5, 23.2) }, .Line { to: at(12.0, 21.4) }, .Line { to: at(9.5, 23.2) }, .Line { to: at(7.0, 21.4) }, .Line { to: at(4.5, 23.2) }, .Line { to: at(2.0, 21.4) }] },
+            plate(.Cut, [(4.6, 0.0), (9.4, 0.0), (8.8, 6.4), (5.2, 6.4)]),
+            plate(.Cut, [(14.6, 0.0), (19.4, 0.0), (18.8, 6.4), (15.2, 6.4)]),
+            plate(face(1.0, 1.0), [(5.8, 0.0), (8.2, 0.0), (7.0, 6.2)]),
+            plate(face(1.0, 1.0), [(15.8, 0.0), (18.2, 0.0), (17.0, 6.2)]),
+            bar(.Cut, 2.0, 8.0, 22.0, 9.0),
+            bar(.Cut, 4.6, 11.0, 7.0, 13.4),
+            bar(.Cut, 4.6, 16.0, 7.0, 18.4),
+            bar(.Cut, 10.8, 11.0, 13.200000000000001, 13.4),
+            bar(.Cut, 17.0, 11.0, 19.4, 13.4),
+            bar(.Cut, 17.0, 16.0, 19.4, 18.4),
+            plate(.Cut, [(9.6, 15.4), (10.6, 14.8), (14.4, 19.4), (13.4, 20.0)]),
+            plate(.Cut, [(14.4, 15.4), (13.4, 14.8), (9.6, 19.4), (10.6, 20.0)]),
+        ],
+        .Candle => [
+            drop(face(1.0, 1.0), 12.0, 0.0, 5.2, 1.6),
+            drop(face(1.0, 1.0), 4.0, 3.6, 8.8, 1.6),
+            drop(face(1.0, 1.0), 20.0, 3.6, 8.8, 1.6),
+            bar(face(1.0, 1.0), 10.8, 5.8, 13.2, 10.0),
+            bar(face(1.0, 1.0), 2.8, 9.4, 5.2, 13.6),
+            bar(face(1.0, 1.0), 18.8, 9.4, 21.2, 13.6),
+            bar(face(1.0, 1.0), 1.8, 13.8, 6.2, 15.0),
+            bar(face(1.0, 1.0), 17.8, 13.8, 22.2, 15.0),
+            bar(face(1.0, 1.0), 9.8, 10.2, 14.2, 11.4),
+            plate(round(1.4), [(3.3, 14.8), (4.4, 18.0), (8.2, 20.0), (12.0, 20.2), (15.8, 20.0), (19.6, 18.0), (20.7, 14.8), (19.3, 14.4), (18.4, 16.8), (15.4, 18.0), (12.0, 18.2), (8.6, 18.0), (5.6, 16.8), (4.7, 14.4)]),
+            bar(face(1.0, 1.0), 11.0, 11.0, 13.0, 22.0),
+            plate(round(1.4), [(9.0, 21.4), (15.0, 21.4), (18.0, 24.0), (6.0, 24.0)]),
+        ],
+        .Lantern => [
+            Shape { finish: round(2.0), start: at(11.0, 5.4), steps: [.Line { to: at(11.6, 1.8) }, .Line { to: at(15.0, 0.4) }, .Line { to: at(15.6, 2.0) }, .Line { to: at(13.6, 3.0) }, .Line { to: at(13.4, 5.4) }] },
+            Shape { finish: round(4.0), start: at(8.0, 5.2), steps: [bend(2.4, 5.0, 0.6, 9.4, 0.6, 13.4), bend(0.6, 18.6, 3.4, 23.0, 8.0, 23.0), bend(10.0, 23.0, 10.0, 22.4, 12.0, 22.4), bend(14.0, 22.4, 14.0, 23.0, 16.0, 23.0), bend(20.6, 23.0, 23.4, 18.6, 23.4, 13.4), bend(23.4, 9.4, 21.6, 5.0, 16.0, 5.2), bend(14.0, 5.2, 14.0, 6.0, 12.0, 6.0), bend(10.0, 6.0, 10.0, 5.2, 8.0, 5.2)] },
+            plate(.Cut, [(4.6, 13.0), (7.4, 8.6), (10.0, 13.0)]),
+            plate(.Cut, [(19.4, 13.0), (16.6, 8.6), (14.0, 13.0)]),
+            plate(.Cut, [(3.6, 15.4), (7.0, 16.8), (8.4, 15.6), (10.0, 17.4), (12.0, 16.0), (14.0, 17.4), (15.6, 15.6), (17.0, 16.8), (20.4, 15.4), (17.0, 20.4), (14.8, 19.0), (13.0, 20.8), (11.0, 19.0), (9.2, 20.6), (7.0, 20.4)]),
+        ],
+    }
+}
+
+fn stroke(spots: [(f64, f64)]) -> Stroke {
+    let (x, y) = spots[0]
+    Stroke { start: at(x, y), steps: [{ let (x, y) = spots[k]; Step.Line { to: at(x, y) } } for k in 1..spots.len()] }
+}
+
+/// The edge of a shape, as a line.
+fn around(s: Shape) -> Stroke {
+    let steps = s.steps.clone()
+    steps.push(.Line { to: s.start })
+    Stroke { start: s.start, steps }
+}
+
+/// The line variant, on a grid of 24.
+fn Icon.strokes(i: Icon) -> Vec<Stroke> {
+    match i {
+        .Check => [
+            stroke([(4.0, 13.0), (9.0, 19.0), (20.0, 5.0)]),
+            stroke([(2.0, 14.0), (5.0, 11.0)]),
+            stroke([(18.0, 3.0), (22.0, 6.0)]),
+        ],
+        .Close => [
+            stroke([(5.0, 5.0), (19.0, 19.0)]),
+            stroke([(19.0, 5.0), (5.0, 19.0)]),
+            stroke([(3.0, 6.0), (6.0, 3.0)]),
+            stroke([(18.0, 3.0), (21.0, 6.0)]),
+            stroke([(3.0, 18.0), (6.0, 21.0)]),
+            stroke([(18.0, 21.0), (21.0, 18.0)]),
+        ],
+        .Search => [
+            around(disc(.Cut, 6.0, 14.0, 4.0)),
+            around(disc(.Cut, 18.0, 14.0, 4.0)),
+            Stroke { start: at(10.0, 13.0), steps: [bend(11.0, 12.0, 13.0, 12.0, 14.0, 13.0)] },
+            stroke([(2.0, 13.0), (4.0, 5.0)]),
+            stroke([(22.0, 13.0), (20.0, 5.0)]),
+        ],
+        .Settings => [around(spikes(.Cut, 11.0, 6.5)), around(disc(.Cut, 12.0, 12.0, 2.0))],
+        .Bell => [
+            stroke([(12.0, 1.0), (12.0, 5.0)]),
+            stroke([(10.0, 2.0), (14.0, 2.0)]),
+            Stroke { start: at(12.0, 5.0), steps: [bend(15.0, 5.0, 17.0, 7.0, 17.0, 10.0), bend(17.0, 14.0, 18.0, 16.0, 22.0, 18.0), .Line { to: at(2.0, 18.0) }, bend(6.0, 16.0, 7.0, 14.0, 7.0, 10.0), bend(7.0, 7.0, 9.0, 5.0, 12.0, 5.0)] },
+            stroke([(8.0, 9.0), (16.0, 9.0)]),
+            stroke([(11.0, 21.0), (13.0, 21.0)]),
+        ],
+        .Terminal => [
+            around(disc(.Cut, 12.0, 10.0, 8.0)),
+            stroke([(6.0, 18.0), (4.0, 22.0), (20.0, 22.0), (18.0, 18.0)]),
+            Stroke { start: at(8.0, 10.0), steps: [bend(8.0, 8.0, 9.0, 7.0, 11.0, 6.0)] },
+        ],
+        .Folder => [
+            stroke([(3.0, 3.0), (9.0, 3.0), (11.0, 6.0), (21.0, 6.0), (21.0, 18.0), (3.0, 18.0), (3.0, 3.0)]),
+            stroke([(9.0, 12.0), (15.0, 12.0)]),
+            stroke([(8.0, 18.0), (8.0, 20.0)]),
+            stroke([(13.0, 18.0), (13.0, 22.0)]),
+            stroke([(17.0, 18.0), (17.0, 20.0)]),
+        ],
+        .Trash => [
+            stroke([(8.0, 2.0), (16.0, 2.0), (20.0, 8.0), (16.0, 22.0), (8.0, 22.0), (4.0, 8.0), (8.0, 2.0)]),
+            stroke([(12.0, 6.0), (12.0, 17.0)]),
+            stroke([(9.0, 10.0), (15.0, 10.0)]),
+        ],
+        .User => [
+            around(disc(.Cut, 12.0, 6.0, 4.0)),
+            stroke([(3.0, 22.0), (3.0, 16.0), (5.0, 11.0), (12.0, 18.0), (19.0, 11.0), (21.0, 16.0), (21.0, 22.0), (3.0, 22.0)]),
+        ],
+        .Heart => [
+            Stroke { start: at(12.0, 6.0), steps: [bend(13.5, 3.5, 15.0, 3.0, 17.0, 3.0), bend(19.5, 3.0, 21.0, 5.0, 21.0, 7.5), bend(21.0, 11.0, 17.0, 14.0, 12.0, 18.0), bend(7.0, 14.0, 3.0, 11.0, 3.0, 7.5), bend(3.0, 5.0, 4.5, 3.0, 7.0, 3.0), bend(9.0, 3.0, 10.5, 3.5, 12.0, 6.0)] },
+            stroke([(12.0, 18.0), (12.0, 22.0)]),
+        ],
+        .Clock => [
+            stroke([(3.0, 2.0), (21.0, 2.0)]), stroke([(3.0, 22.0), (21.0, 22.0)]),
+            Stroke { start: at(6.0, 2.0), steps: [bend(6.0, 9.0, 11.0, 9.0, 11.0, 12.0), bend(11.0, 15.0, 6.0, 15.0, 6.0, 22.0)] },
+            Stroke { start: at(18.0, 2.0), steps: [bend(18.0, 9.0, 13.0, 9.0, 13.0, 12.0), bend(13.0, 15.0, 18.0, 15.0, 18.0, 22.0)] },
+            stroke([(9.0, 7.0), (15.0, 7.0)]), stroke([(10.0, 19.0), (12.0, 17.0), (14.0, 19.0), (10.0, 19.0)]),
+        ],
+        .Disk => [
+            Stroke { start: at(3.0, 4.0), steps: [bend(3.0, 1.0, 21.0, 1.0, 21.0, 4.0), bend(21.0, 7.0, 3.0, 7.0, 3.0, 4.0)] },
+            Stroke { start: at(3.0, 4.0), steps: [.Line { to: at(3.0, 16.0) }, bend(3.0, 19.0, 21.0, 19.0, 21.0, 16.0), .Line { to: at(21.0, 4.0) }] },
+            Stroke { start: at(3.0, 10.0), steps: [bend(3.0, 13.0, 21.0, 13.0, 21.0, 10.0)] },
+            stroke([(8.0, 18.0), (8.0, 20.0)]),
+            stroke([(13.0, 19.0), (13.0, 22.0)]),
+            stroke([(17.0, 18.0), (17.0, 20.0)]),
+        ],
+        .Plus => [
+            stroke([(12.0, 3.0), (12.0, 21.0)]),
+            stroke([(3.0, 12.0), (21.0, 12.0)]),
+            stroke([(12.0, 9.0), (15.0, 12.0), (12.0, 15.0), (9.0, 12.0), (12.0, 9.0)]),
+        ],
+        .File => [
+            stroke([(5.0, 2.0), (14.0, 2.0), (20.0, 8.0), (20.0, 18.0), (5.0, 18.0), (5.0, 2.0)]),
+            stroke([(14.0, 2.0), (14.0, 8.0), (20.0, 8.0)]),
+            stroke([(9.0, 13.0), (15.0, 13.0)]),
+            stroke([(8.0, 18.0), (8.0, 20.0)]),
+            stroke([(13.0, 18.0), (13.0, 22.0)]),
+            stroke([(17.0, 18.0), (17.0, 20.0)]),
+        ],
+        .Edit => [
+            Stroke { start: at(2.1, 20.2), steps: [bend(5.7, 21.1, 8.7, 19.8, 10.8, 17.7), .Line { to: at(15.8, 12.7) }, .Line { to: at(12.0, 8.9) }, .Line { to: at(3.5, 17.4) }, .Line { to: at(2.1, 20.2) }] },
+            stroke([(10.3, 6.6), (17.4, 13.7)]),
+            stroke([(13.9, 10.1), (20.6, 3.4)]),
+        ],
+        .Lock => [
+            Stroke { start: at(7.0, 10.0), steps: [.Line { to: at(7.0, 7.0) }, bend(7.0, 5.0, 10.0, 4.0, 12.0, 2.0), bend(14.0, 4.0, 17.0, 5.0, 17.0, 7.0), .Line { to: at(17.0, 10.0) }] },
+            stroke([(4.0, 10.0), (20.0, 10.0), (20.0, 20.0), (18.0, 22.0), (6.0, 22.0), (4.0, 20.0), (4.0, 10.0)]),
+            stroke([(12.0, 13.0), (12.0, 19.0)]),
+            stroke([(10.0, 15.0), (14.0, 15.0)]),
+        ],
+        .Eye => [
+            Stroke { start: at(2.0, 12.0), steps: [bend(5.0, 7.0, 8.0, 5.0, 12.0, 5.0), bend(16.0, 5.0, 19.0, 7.0, 22.0, 12.0), bend(19.0, 17.0, 16.0, 19.0, 12.0, 19.0), bend(8.0, 19.0, 5.0, 17.0, 2.0, 12.0)] },
+            stroke([(12.0, 9.0), (12.0, 15.0)]),
+        ],
+        .Play => [
+            Stroke { start: at(5.0, 3.0), steps: [bend(9.0, 7.0, 15.0, 10.0, 21.0, 12.0), bend(15.0, 14.0, 9.0, 17.0, 5.0, 21.0), bend(8.0, 15.0, 8.0, 9.0, 5.0, 3.0)] },
+        ],
+        .Warning => [
+            stroke([(12.0, 2.0), (22.0, 21.0), (2.0, 21.0), (12.0, 2.0)]),
+            stroke([(12.0, 9.0), (12.0, 14.0)]),
+            stroke([(12.0, 17.0), (12.0, 17.0)]),
+        ],
+        .Chat => [
+            stroke([(3.0, 3.0), (21.0, 3.0), (21.0, 14.0), (19.0, 14.0), (17.0, 21.0), (14.0, 14.0), (10.0, 14.0), (7.0, 21.0), (5.0, 14.0), (3.0, 14.0), (3.0, 3.0)]),
+            stroke([(8.0, 8.0), (8.0, 8.0)]),
+            stroke([(12.0, 8.0), (12.0, 8.0)]),
+            stroke([(16.0, 8.0), (16.0, 8.0)]),
+        ],
+        .Bot => [
+            Stroke { start: at(10.0, 9.0), steps: [bend(7.0, 4.0, 2.0, 4.0, 2.0, 8.0), bend(2.0, 13.0, 7.0, 13.0, 10.0, 12.0)] },
+            Stroke { start: at(14.0, 9.0), steps: [bend(17.0, 4.0, 22.0, 4.0, 22.0, 8.0), bend(22.0, 13.0, 17.0, 13.0, 14.0, 12.0)] },
+            around(beetle(.Cut, 8.0, 21.0, 2.0)),
+            around(disc(.Cut, 12.0, 6.0, 2.0)),
+            stroke([(12.0, 4.0), (12.0, 1.0)]),
+            stroke([(10.0, 15.0), (5.0, 18.0), (4.0, 22.0)]),
+            stroke([(14.0, 15.0), (19.0, 18.0), (20.0, 22.0)]),
+        ],
+        .Bug => [
+            around(beetle(.Cut, 8.0, 22.0, 5.0)),
+            stroke([(17.0, 12.0), (20.0, 10.0), (20.0, 6.0)]),
+            stroke([(7.0, 12.0), (4.0, 10.0), (4.0, 6.0)]),
+            stroke([(17.0, 15.0), (22.0, 15.0)]),
+            stroke([(7.0, 15.0), (2.0, 15.0)]),
+            stroke([(16.0, 18.0), (20.0, 19.0), (20.0, 22.0)]),
+            stroke([(8.0, 18.0), (4.0, 19.0), (4.0, 22.0)]),
+            stroke([(8.0, 12.0), (16.0, 12.0)]),
+            stroke([(12.0, 12.0), (12.0, 21.0)]),
+            stroke([(9.0, 2.0), (10.0, 5.0), (10.0, 8.0)]),
+            stroke([(15.0, 2.0), (14.0, 5.0), (14.0, 8.0)]),
+        ],
+        .Bolt => [
+            stroke([(14.0, 2.0), (4.0, 14.0), (11.0, 14.0), (10.0, 22.0), (20.0, 10.0), (13.0, 10.0), (14.0, 2.0)]),
+        ],
+        .Drop => [around(drop(.Cut, 12.0, 2.0, 22.0, 7.0))],
+        .Vial => [
+            stroke([(6.0, 3.0), (18.0, 3.0)]),
+            Stroke { start: at(8.0, 3.0), steps: [.Line { to: at(8.0, 18.0) }, bend(8.0, 23.0, 16.0, 23.0, 16.0, 18.0), .Line { to: at(16.0, 3.0) }] },
+            stroke([(8.0, 12.0), (16.0, 12.0)]),
+        ],
+        .Syringe => [
+            stroke([(8.0, 2.0), (16.0, 2.0)]),
+            stroke([(12.0, 2.0), (12.0, 7.0)]),
+            stroke([(6.0, 7.0), (18.0, 7.0)]),
+            stroke([(8.0, 7.0), (8.0, 16.0), (10.0, 18.0), (14.0, 18.0), (16.0, 16.0), (16.0, 7.0)]),
+            stroke([(12.0, 18.0), (12.0, 23.0)]),
+            stroke([(13.0, 12.0), (16.0, 12.0)]),
+        ],
+        .Bag => [
+            Stroke { start: at(6.0, 3.0), steps: [.Line { to: at(18.0, 3.0) }, .Line { to: at(18.0, 14.0) }, bend(18.0, 17.0, 16.0, 18.0, 14.0, 18.0), .Line { to: at(10.0, 18.0) }, bend(8.0, 18.0, 6.0, 17.0, 6.0, 14.0), .Line { to: at(6.0, 3.0) }] },
+            stroke([(6.0, 8.0), (18.0, 8.0)]),
+            stroke([(12.0, 18.0), (12.0, 22.0)]),
+            stroke([(12.0, 12.0), (12.0, 14.0)]),
+            stroke([(10.0, 1.0), (14.0, 1.0)]),
+        ],
+        .Vein => [
+            stroke([(12.0, 22.0), (12.0, 17.0), (8.0, 12.0), (7.0, 7.0), (4.0, 2.0)]),
+            stroke([(12.0, 17.0), (16.0, 12.0), (17.0, 7.0), (20.0, 2.0)]),
+            stroke([(8.0, 12.0), (3.0, 12.0)]),
+            stroke([(16.0, 12.0), (21.0, 13.0)]),
+            stroke([(8.0, 9.0), (12.0, 6.0), (12.0, 3.0)]),
+        ],
+        .Pulse => [
+            stroke([(2.0, 12.0), (6.0, 12.0), (9.0, 3.0), (14.0, 21.0), (17.0, 12.0), (22.0, 12.0)]),
+        ],
+        .Skull => [
+            Stroke { start: at(12.0, 2.0), steps: [bend(18.0, 2.0, 21.0, 6.0, 21.0, 11.0), bend(21.0, 14.0, 19.0, 16.0, 17.0, 17.0), .Line { to: at(17.0, 21.0) }, .Line { to: at(7.0, 21.0) }, .Line { to: at(7.0, 17.0) }, bend(5.0, 16.0, 3.0, 14.0, 3.0, 11.0), bend(3.0, 6.0, 6.0, 2.0, 12.0, 2.0)] },
+            around(disc(.Cut, 8.0, 11.0, 1.0)),
+            around(disc(.Cut, 16.0, 11.0, 1.0)),
+            stroke([(12.0, 18.0), (12.0, 21.0)]),
+        ],
+        .Cell => [
+            Stroke { start: at(8.7, 5.8), steps: [bend(13.6, 3.2, 19.0, 3.9, 20.8, 7.3), bend(22.6, 10.7, 20.2, 15.6, 15.3, 18.2), bend(10.4, 20.8, 5.0, 20.1, 3.2, 16.7), bend(1.4, 13.3, 3.8, 8.4, 8.7, 5.8)] },
+            Stroke { start: at(11.1, 10.2), steps: [bend(13.3, 9.1, 15.5, 8.9, 16.0, 9.9), bend(16.5, 10.9, 15.1, 12.6, 12.9, 13.8), bend(10.7, 14.9, 8.5, 15.1, 8.0, 14.1), bend(7.5, 13.1, 8.9, 11.4, 11.1, 10.2)] },
+        ],
+        .Link => [
+            Stroke { start: at(3.16, 20.84), steps: [bend(1.55, 14.17, 5.69, 10.04, 12.35, 11.65), bend(13.96, 18.31, 9.83, 22.45, 3.16, 20.84)] },
+            Stroke { start: at(11.65, 12.35), steps: [bend(10.04, 5.69, 14.17, 1.55, 20.84, 3.16), bend(22.45, 9.83, 18.31, 13.96, 11.65, 12.35)] },
+            stroke([(9.0, 15.0), (15.0, 9.0)]),
+        ],
+        .Bone => [Stroke { start: at(16.6, 10.1), steps: [
+            bend(17.3, 11.3, 18.8, 11.6, 20.0, 10.9), bend(21.1, 10.2, 21.5, 8.7, 20.8, 7.5), bend(20.1, 6.3, 18.6, 5.9, 17.4, 6.6),
+            bend(18.1, 5.4, 17.7, 3.9, 16.5, 3.2), bend(15.3, 2.5, 13.8, 2.9, 13.1, 4.0), bend(12.4, 5.2, 12.7, 6.7, 13.9, 7.4),
+            .Line { to: at(7.4, 13.9) }, bend(6.7, 12.7, 5.2, 12.4, 4.0, 13.1), bend(2.9, 13.8, 2.5, 15.3, 3.2, 16.5),
+            bend(3.9, 17.7, 5.4, 18.1, 6.6, 17.4), bend(5.9, 18.6, 6.3, 20.1, 7.5, 20.8), bend(8.7, 21.5, 10.2, 21.1, 10.9, 20.0),
+            bend(11.6, 18.8, 11.3, 17.3, 10.1, 16.6), .Line { to: at(16.6, 10.1) },
+        ] }],
+        .Stop => [
+            Stroke { start: at(6.0, 14.0), steps: [.Line { to: at(6.0, 5.0) }, bend(6.0, 3.0, 9.0, 3.0, 9.0, 5.0), .Line { to: at(9.0, 11.0) }] },
+            Stroke { start: at(9.0, 5.0), steps: [.Line { to: at(9.0, 4.0) }, bend(9.0, 1.0, 13.0, 1.0, 13.0, 4.0), .Line { to: at(13.0, 11.0) }] },
+            Stroke { start: at(13.0, 5.0), steps: [bend(13.0, 2.0, 17.0, 2.0, 17.0, 5.0), .Line { to: at(17.0, 11.0) }] },
+            Stroke { start: at(17.0, 7.0), steps: [bend(17.0, 5.0, 20.0, 5.0, 20.0, 7.0), .Line { to: at(20.0, 16.0) }, bend(20.0, 20.0, 17.0, 22.0, 13.0, 22.0), bend(9.0, 22.0, 8.0, 20.0, 6.0, 18.0), .Line { to: at(2.0, 13.0) }, bend(2.0, 11.0, 4.0, 11.0, 6.0, 14.0)] },
+        ],
+        .Send => [
+            stroke([(12.0, 3.0), (12.0, 21.0)]),
+            stroke([(7.0, 8.0), (12.0, 3.0), (17.0, 8.0)]),
+            stroke([(7.0, 22.0), (12.0, 17.0), (17.0, 22.0)]),
+        ],
+        .Refresh => [
+            Stroke { start: at(19.06, 8.74), steps: [bend(20.7, 11.83, 20.15, 15.62, 17.71, 18.11), bend(15.26, 20.6, 11.48, 21.21, 8.37, 19.63), bend(5.26, 18.04, 3.53, 14.62, 4.11, 11.18), bend(4.69, 7.74, 7.43, 5.06, 10.89, 4.58)] },
+            stroke([(10.0, 2.0), (13.0, 1.0), (17.0, 5.0), (12.0, 8.0), (10.0, 6.0)]),
+        ],
+        .Home => [
+            stroke([(12.0, 1.0), (12.0, 4.0)]),
+            stroke([(3.0, 10.0), (12.0, 5.0), (21.0, 10.0), (3.0, 10.0)]),
+            stroke([(5.0, 10.0), (5.0, 20.0)]),
+            stroke([(19.0, 10.0), (19.0, 20.0)]),
+            stroke([(2.0, 21.0), (22.0, 21.0)]),
+            Stroke { start: at(9.0, 21.0), steps: [.Line { to: at(9.0, 16.0) }, bend(9.0, 15.0, 11.0, 14.0, 12.0, 13.0), bend(13.0, 14.0, 15.0, 15.0, 15.0, 16.0), .Line { to: at(15.0, 21.0) }] },
+        ],
+        .Key => [
+            around(disc(.Cut, 12.0, 4.0, 2.0)),
+            around(disc(.Cut, 8.0, 9.0, 2.0)),
+            around(disc(.Cut, 16.0, 9.0, 2.0)),
+            stroke([(12.0, 9.0), (12.0, 22.0)]),
+            stroke([(12.0, 17.0), (16.0, 17.0)]),
+            stroke([(12.0, 21.0), (15.0, 21.0)]),
+        ],
+        .Book => [
+            Stroke { start: at(12.0, 6.0), steps: [bend(9.0, 4.0, 6.0, 3.0, 2.0, 4.0), .Line { to: at(2.0, 19.0) }, bend(6.0, 18.0, 9.0, 19.0, 12.0, 21.0)] },
+            Stroke { start: at(12.0, 6.0), steps: [bend(15.0, 4.0, 18.0, 3.0, 22.0, 4.0), .Line { to: at(22.0, 19.0) }, bend(18.0, 18.0, 15.0, 19.0, 12.0, 21.0)] },
+            stroke([(12.0, 6.0), (12.0, 21.0)]),
+            stroke([(6.0, 9.0), (8.0, 9.0)]),
+            stroke([(6.0, 13.0), (8.0, 13.0)]),
+            stroke([(16.0, 9.0), (18.0, 9.0)]),
+            stroke([(16.0, 13.0), (18.0, 13.0)]),
+        ],
+        .Quill => [
+            Stroke { start: at(21.0, 3.0), steps: [bend(13.0, 3.0, 7.0, 7.0, 6.0, 15.0), bend(14.0, 15.0, 20.0, 11.0, 21.0, 3.0)] },
+            stroke([(13.0, 9.0), (3.0, 21.0)]),
+            stroke([(12.0, 21.0), (20.0, 21.0)]),
+        ],
+        .Build => [
+            stroke([(4.0, 8.0), (20.0, 8.0)]),
+            Stroke { start: at(6.0, 8.0), steps: [bend(1.0, 14.0, 4.0, 21.0, 12.0, 21.0), bend(20.0, 21.0, 23.0, 14.0, 18.0, 8.0)] },
+            stroke([(6.0, 19.0), (5.0, 22.0)]),
+            stroke([(18.0, 19.0), (19.0, 22.0)]),
+            stroke([(9.0, 4.0), (9.0, 4.0)]),
+            stroke([(14.0, 3.0), (14.0, 3.0)]),
+        ],
+        .Web => [
+            stroke([(12.0, 3.0), (15.3, 6.2), (19.8, 7.5), (18.7, 12.0), (19.8, 16.5), (15.3, 17.8), (12.0, 21.0), (8.7, 17.8), (4.2, 16.5), (5.3, 12.0), (4.2, 7.5), (8.7, 6.2), (12.0, 3.0)]),
+            stroke([(12.0, 1.0), (12.0, 23.0)]),
+            stroke([(21.5, 6.5), (2.5, 17.5)]),
+            stroke([(21.5, 17.5), (2.5, 6.5)]),
+        ],
+        .Mail => [
+            stroke([(2.0, 5.0), (22.0, 5.0), (22.0, 20.0), (2.0, 20.0), (2.0, 5.0)]),
+            stroke([(3.0, 6.0), (9.0, 11.0)]),
+            stroke([(21.0, 6.0), (15.0, 11.0)]),
+            around(disc(.Cut, 12.0, 13.0, 2.0)),
+        ],
+        .Moon => [
+            Stroke { start: at(13.0, 3.0), steps: [bend(7.0, 3.0, 3.0, 7.0, 3.0, 12.0), bend(3.0, 17.0, 7.0, 21.0, 12.0, 21.0), bend(16.0, 21.0, 19.0, 19.0, 21.0, 15.0), bend(13.0, 17.0, 9.0, 10.0, 13.0, 3.0)] },
+        ],
+        .Ghost => [
+            Stroke { start: at(4.0, 21.0), steps: [.Line { to: at(4.0, 10.0) }, bend(4.0, 5.0, 7.0, 2.0, 12.0, 2.0), bend(17.0, 2.0, 20.0, 5.0, 20.0, 10.0), .Line { to: at(20.0, 21.0) }, .Line { to: at(17.0, 19.0) }, .Line { to: at(15.0, 22.0) }, .Line { to: at(12.0, 19.0) }, .Line { to: at(9.0, 22.0) }, .Line { to: at(7.0, 19.0) }, .Line { to: at(4.0, 21.0) }] },
+            stroke([(9.0, 8.0), (9.0, 10.0)]),
+            stroke([(15.0, 8.0), (15.0, 10.0)]),
+            stroke([(12.0, 14.0), (12.0, 15.0)]),
+        ],
+        .Pause => [
+            stroke([(7.0, 3.0), (9.0, 7.0), (9.0, 21.0), (5.0, 21.0), (5.0, 7.0), (7.0, 3.0)]),
+            stroke([(17.0, 3.0), (19.0, 7.0), (19.0, 21.0), (15.0, 21.0), (15.0, 7.0), (17.0, 3.0)]),
+        ],
+        .Download => [
+            stroke([(12.0, 2.0), (12.0, 14.0)]),
+            stroke([(7.0, 9.0), (12.0, 14.0), (17.0, 9.0)]),
+            Stroke { start: at(3.0, 14.0), steps: [bend(4.0, 19.0, 7.0, 21.0, 12.0, 21.0), bend(17.0, 21.0, 20.0, 19.0, 21.0, 14.0)] },
+        ],
+        .Copy => [
+            Stroke { start: at(3.0, 22.0), steps: [.Line { to: at(3.0, 12.0) }, bend(3.0, 9.0, 6.0, 7.0, 9.0, 7.0), bend(12.0, 7.0, 15.0, 9.0, 15.0, 12.0), .Line { to: at(15.0, 22.0) }, .Line { to: at(3.0, 22.0) }] },
+            Stroke { start: at(9.0, 4.0), steps: [bend(10.0, 3.0, 12.0, 2.0, 15.0, 2.0), bend(19.0, 2.0, 21.0, 4.0, 21.0, 7.0), .Line { to: at(21.0, 18.0) }, .Line { to: at(18.0, 18.0) }] },
+            stroke([(9.0, 11.0), (9.0, 17.0)]),
+            stroke([(7.0, 13.0), (11.0, 13.0)]),
+        ],
+        .Upload => [
+            stroke([(12.0, 3.0), (12.0, 15.0)]),
+            stroke([(7.0, 8.0), (12.0, 3.0), (17.0, 8.0)]),
+            Stroke { start: at(3.0, 14.0), steps: [bend(4.0, 19.0, 7.0, 21.0, 12.0, 21.0), bend(17.0, 21.0, 20.0, 19.0, 21.0, 14.0)] },
+        ],
+        .Undo => [
+            stroke([(8.0, 4.0), (3.0, 9.0), (8.0, 14.0)]),
+            Stroke { start: at(3.0, 9.0), steps: [.Line { to: at(14.0, 9.0) }, bend(19.0, 9.0, 21.0, 12.0, 21.0, 15.0), bend(21.0, 19.0, 18.0, 21.0, 14.0, 21.0)] },
+        ],
+        .Image => [
+            stroke([(2.0, 4.0), (22.0, 4.0), (22.0, 21.0), (2.0, 21.0), (2.0, 4.0)]),
+            stroke([(6.0, 17.0), (10.0, 13.0), (13.0, 16.0), (16.0, 11.0), (18.0, 15.0)]),
+            stroke([(8.0, 8.0), (8.0, 8.0)]),
+        ],
+        .Sound => [
+            Stroke { start: at(2.0, 12.0), steps: [bend(5.0, 7.0, 9.0, 4.0, 12.0, 6.0), bend(15.0, 4.0, 19.0, 7.0, 22.0, 12.0), bend(19.0, 18.0, 15.0, 20.0, 12.0, 20.0), bend(9.0, 20.0, 5.0, 18.0, 2.0, 12.0)] },
+            stroke([(7.0, 8.0), (9.0, 13.0), (11.0, 7.0)]),
+            stroke([(13.0, 7.0), (15.0, 13.0), (17.0, 8.0)]),
+        ],
+        .Mute => [
+            Stroke { start: at(2.0, 12.0), steps: [bend(5.0, 7.0, 9.0, 4.0, 12.0, 6.0), bend(15.0, 4.0, 19.0, 7.0, 22.0, 12.0), bend(19.0, 18.0, 15.0, 20.0, 12.0, 20.0), bend(9.0, 20.0, 5.0, 18.0, 2.0, 12.0)] },
+            stroke([(3.0, 12.0), (21.0, 12.0)]),
+            stroke([(8.0, 10.0), (8.0, 15.0)]),
+            stroke([(16.0, 10.0), (16.0, 15.0)]),
+            stroke([(12.0, 10.0), (12.0, 15.0)]),
+        ],
+        .Rose => [
+            around(disc(.Cut, 12.0, 8.0, 6.0)),
+            Stroke { start: at(9.0, 9.0), steps: [bend(9.0, 5.0, 14.0, 5.0, 14.0, 8.0)] },
+            stroke([(12.0, 14.0), (12.0, 22.0)]),
+            stroke([(12.0, 20.0), (17.0, 17.0)]),
+        ],
+        .Shield => [
+            Stroke { start: at(12.0, 2.0), steps: [bend(15.0, 4.0, 18.0, 5.0, 21.0, 5.0), bend(21.0, 13.0, 19.0, 18.0, 12.0, 22.0), bend(5.0, 18.0, 3.0, 13.0, 3.0, 5.0), bend(6.0, 5.0, 9.0, 4.0, 12.0, 2.0)] },
+            stroke([(8.0, 13.0), (12.0, 10.0), (16.0, 13.0)]),
+        ],
+        .Crown => [
+            stroke([(4.0, 17.0), (2.0, 5.0), (8.0, 11.0), (12.0, 2.0), (16.0, 11.0), (22.0, 5.0), (20.0, 17.0), (4.0, 17.0)]),
+            stroke([(4.0, 21.0), (20.0, 21.0)]),
+            stroke([(12.0, 13.0), (12.0, 14.0)]),
+        ],
+        .Filter => [
+            Stroke { start: at(3.0, 21.0), steps: [.Line { to: at(3.0, 10.0) }, bend(3.0, 6.0, 8.0, 5.0, 12.0, 2.0), bend(16.0, 5.0, 21.0, 6.0, 21.0, 10.0), .Line { to: at(21.0, 21.0) }] },
+            stroke([(9.0, 8.0), (9.0, 20.0)]),
+            stroke([(15.0, 8.0), (15.0, 20.0)]),
+            stroke([(3.0, 13.0), (21.0, 13.0)]),
+        ],
+        .Calendar => [
+            stroke([(3.0, 5.0), (21.0, 5.0), (21.0, 20.0), (18.0, 22.0), (15.0, 20.0), (12.0, 22.0), (9.0, 20.0), (6.0, 22.0), (3.0, 20.0), (3.0, 5.0)]),
+            stroke([(3.0, 10.0), (21.0, 10.0)]),
+            stroke([(8.0, 2.0), (8.0, 6.0)]),
+            stroke([(16.0, 2.0), (16.0, 6.0)]),
+            stroke([(10.0, 13.0), (14.0, 17.0)]),
+            stroke([(14.0, 13.0), (10.0, 17.0)]),
+        ],
+        .Candle => [
+            stroke([(12.0, 2.0), (12.0, 3.0)]),
+            stroke([(4.0, 6.0), (4.0, 7.0)]),
+            stroke([(20.0, 6.0), (20.0, 7.0)]),
+            stroke([(12.0, 7.0), (12.0, 21.0)]),
+            Stroke { start: at(4.0, 11.0), steps: [bend(4.0, 16.0, 7.0, 17.0, 12.0, 17.0), bend(17.0, 17.0, 20.0, 16.0, 20.0, 11.0)] },
+            stroke([(8.0, 22.0), (16.0, 22.0)]),
+        ],
+        .Lantern => [
+            stroke([(12.0, 6.0), (12.0, 3.0), (15.0, 2.0)]),
+            Stroke { start: at(9.0, 6.0), steps: [bend(4.0, 6.0, 2.0, 10.0, 2.0, 14.0), bend(2.0, 18.0, 5.0, 22.0, 9.0, 22.0), .Line { to: at(15.0, 22.0) }, bend(19.0, 22.0, 22.0, 18.0, 22.0, 14.0), bend(22.0, 10.0, 20.0, 6.0, 15.0, 6.0), .Line { to: at(9.0, 6.0) }] },
+            stroke([(8.0, 11.0), (8.0, 12.0)]),
+            stroke([(16.0, 11.0), (16.0, 12.0)]),
+            stroke([(6.0, 16.0), (9.0, 18.0), (12.0, 16.0), (15.0, 18.0), (18.0, 16.0)]),
+        ],
+    }
+}
+
+/// Line icons whose parts run into each other when ruled at 16 dots, drawn dot by dot instead.
+fn Icon.small_line(i: Icon) -> Option<str> {
+    match i {
+        .Settings => .Some("
+.......##.......
+......#..#......
+.###..#..#..###.
+.#..##....##..#.
+.#............#.
+..#..........#..
+..#....##....#..
+##....#..#....##
+##....#..#....##
+..#....##....#..
+..#..........#..
+.#............#.
+.#..##....##..#.
+.###..#..#..###.
+......#..#......
+.......##......."),
+        .Clock => .Some("
+.##############.
+...#........#...
+...#........#...
+...#.######.#...
+....#.####.#....
+.....#.##.#.....
+......#..#......
+......#..#......
+......#..#......
+.....#....#.....
+....#..##..#....
+...#..####..#...
+...#.######.#...
+...#........#...
+.##############.
+................"),
+        .Close => .Some("
+................
+...#........#...
+..#..........#..
+.#.#........#.#.
+....#......#....
+.....#....#.....
+......#..#......
+.......##.......
+.......##.......
+......#..#......
+.....#....#.....
+....#......#....
+.#.#........#.#.
+..#..........#..
+...#........#...
+................"),
+        .Web => .Some("
+.......##.......
+.#.....##.....#.
+.##...####...##.
+..##.#.##.#.##..
+..#.#..##..#.#..
+..#..#.##.#..#..
+..#...####...#..
+.#.....##.....#.
+.#.....##.....#.
+..#...####...#..
+..#..#.##.#..#..
+..#.#..##..#.#..
+..##.#.##.#.##..
+.##...####...##.
+.#.....##.....#.
+.......##......."),
+        .Mute => .Some("
+................
+................
+................
+...###....###...
+..#...####...#..
+.#............#.
+#..#..#..#..#..#
+################
+.#.#..#..#..#.#.
+..#..........#..
+...##......##...
+.....######.....
+................
+................
+................
+................"),
+        .Sound => .Some("
+................
+................
+................
+...###....###...
+..############..
+.#.###....###.#.
+#...#......#...#
+#..............#
+.#............#.
+..#..........#..
+...##......##...
+.....######.....
+................
+................
+................
+................"),
+        .Calendar => .Some("
+................
+...#........#...
+.##############.
+.#.#........#.#.
+.#............#.
+.##############.
+.#............#.
+.#...#....#...#.
+.#....#..#....#.
+.#.....##.....#.
+.#....#..#....#.
+.#...#....#...#.
+.#............#.
+.#.##.####.##.#.
+..#..#....#..#..
+................"),
+        _ => .None,
+    }
+}
+
+/// Shaded icons drawn dot by dot at 16, where it comes out clearer than the shapes do.
+fn Icon.small(i: Icon) -> Option<str> {
+    match i {
+        .Settings => .Some("
+.......##.......
+.#....####....#.
+.###..####..###.
+..############..
+..############..
+...###....###...
+.####......####.
+#####......#####
+#####......#####
+.####......####.
+...###....###...
+..############..
+..############..
+.###..####..###.
+.#....####....#.
+.......##......."),
+        .Bell => .Some("
+.......##.......
+.....######.....
+.......##.......
+.....######.....
+....########....
+................
+...##########...
+...##########...
+...##########...
+..############..
+.##############.
+################
+................
+......####......
+.......##.......
+................"),
+        .Eye => .Some("
+................
+................
+................
+.....######.....
+...##########...
+..###......###..
+.###..####..###.
+###..##..##..###
+###..##..##..###
+.###..####..###.
+..###......###..
+...##########...
+.....######.....
+................
+................
+................"),
+        .Bolt => .Some("
+.........##.....
+........###.....
+.......####.....
+......####......
+.....#####......
+....#####.......
+...##########...
+..##########....
+....########....
+.......####.....
+.......###......
+......###.......
+......##........
+.....##.........
+.....#..........
+................"),
+        .Drop => .Some("
+.......##.......
+.......##.......
+......####......
+......####......
+.....######.....
+....########....
+....########....
+...##########...
+..############..
+..##.#########..
+..##.#########..
+..##.#########..
+..###..#######..
+...##########...
+....########....
+......####......"),
+        .Clock => .Some("
+.##############.
+.##############.
+...#........#...
+...#.######.#...
+...##.####.##...
+....##.##.##....
+.....##..##.....
+......####......
+......####......
+.....##..##.....
+....##.##.##....
+...##..##..##...
+...#..####..#...
+...#.######.#...
+.##############.
+.##############."),
+        .Bone => .Some("
+................
+.........###....
+........#####...
+........#####...
+........#######.
+.........#######
+........########
+.......###.####.
+.####.###.......
+########........
+#######.........
+.#######........
+...#####........
+...#####........
+....###.........
+................"),
+        .Bag => .Some("
+......####......
+...##########...
+...###....###...
+...##########...
+...#........#...
+...#........#...
+...##########...
+...####..####...
+...###....###...
+...###....###...
+...####..####...
+...##########...
+....########....
+.......##.......
+.......##.......
+.......##......."),
+        .Cell => .Some("
+................
+................
+........#####...
+.....##########.
+...#############
+..#######...####
+.#####......####
+#####.....#####.
+.#####.....#####
+####......#####.
+####...#######..
+#############...
+.##########.....
+...#####........
+................
+................"),
+        .File => .Some("
+..########......
+..########.#....
+..########.##...
+..########.###..
+..########......
+..############..
+..##......####..
+..############..
+..##......####..
+..############..
+..############..
+...#..##...#....
+...#..##...#....
+......##...#....
+......##........
+................"),
+        .Folder => .Some("
+................
+.######.........
+.#############..
+.#############..
+................
+################
+################
+####......######
+################
+.##############.
+.##############.
+...#..##...#....
+...#..##...#....
+......##...#....
+......##........
+................"),
+        .Disk => .Some("
+................
+....########....
+..############..
+..############..
+...##########...
+..#..######..#..
+..###......###..
+..############..
+...##########...
+..#..######..#..
+..###......###..
+..############..
+....########....
+....#..##..#....
+.......##..#....
+.......#........"),
+        .Home => .Some("
+.......##.......
+......####......
+.......##.......
+......####......
+....########....
+..############..
+################
+................
+..############..
+..####....####..
+..###..##..###..
+..###..##..###..
+..###..##..###..
+..###..##..###..
+................
+################"),
+        .Web => .Some("
+.......##.......
+.#.....##.....#.
+.##...####...##.
+..##.#.##.#.##..
+..#.#..##..#.#..
+..#..#.##.#..#..
+..#...####...#..
+.#.....##.....#.
+.#.....##.....#.
+..#...####...#..
+..#..#.##.#..#..
+..#.#..##..#.#..
+..##.#.##.#.##..
+.##...####...##.
+.#.....##.....#.
+.......##......."),
+        .Rose => .Some("
+.....######.....
+....########....
+...##......##...
+...##.####.##...
+...##.#..#.##...
+...##.##.#.##...
+...##....#.##...
+....######.#....
+.....######.....
+.......##.......
+.###...##.......
+..####.##..###..
+....#########...
+.......####.....
+.......##.......
+.......##......."),
+        .Send => .Some("
+.......##.......
+......####......
+.....######.....
+....########....
+...##########...
+.......##.......
+.......##.......
+.......##.......
+.......##.......
+.....#.##.#.....
+....##.##.##....
+...###.##.###...
+..###..##..###..
+...##..##..##...
+...#........#...
+................"),
+        .Mute => .Some("
+................
+................
+................
+...###....###...
+..############..
+.##############.
+################
+#..#..#..#..#..#
+################
+.##############.
+..############..
+....########....
+................
+................
+................
+................"),
+        .Sound => .Some("
+................
+................
+................
+...###....###...
+..############..
+.#.##......##.#.
+##.##......##.##
+#...#......#...#
+##............##
+.##..######..##.
+..############..
+....########....
+................
+................
+................
+................"),
+        _ => .None,
+    }
+}

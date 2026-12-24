@@ -1,0 +1,109 @@
+/// Solid shapes and the light on them.
+namespace venation
+
+@derive(Copy)
+pub struct Spot { pub x: f64, pub y: f64 }
+
+/// A straight piece, or a cubic curve with its two handles.
+@derive(Copy)
+pub enum Step { Line { to: Spot }, Bend { a: Spot, b: Spot, to: Spot } }
+
+/// How a shape takes the light, which comes from the upper left. 0 is dark and 1 is fully lit.
+@derive(Copy)
+pub enum Finish {
+    /// Rounded off towards its edge, starting this far in. As far as its middle, and it is a ball.
+    Round { depth: f64 }
+    /// A face, from its top to its bottom.
+    Face { top: f64, bottom: f64 }
+    /// Not a thing but a gap: takes away whatever is under it.
+    Cut
+}
+
+/// A closed outline. Each shape of an icon lies on top of the ones before it.
+pub struct Shape { pub finish: Finish, pub start: Spot, pub steps: Vec<Step> }
+
+/// A line of the `Line` variant, open unless its last step comes back to its start.
+pub struct Stroke { pub start: Spot, pub steps: Vec<Step> }
+
+@derive(Copy)
+struct Edge { a: Spot, b: Spot }
+
+/// Straight pieces a curve is drawn with.
+const PIECES: u64 = 12
+
+fn Shape.edges(s: Shape) -> Vec<Edge> {
+    let out = trace(s.start, s.steps)
+    out.push(Edge { a: out[out.len() - 1].b, b: s.start })
+    out
+}
+
+/// The straight pieces along some steps.
+fn trace(start: Spot, steps: [Step]) -> Vec<Edge> {
+    let out: Vec<Edge> = []
+    let from = start
+    for step in steps {
+        match step {
+            .Line { to } => { out.push(Edge { a: from, b: to }); from = to },
+            .Bend { a, b, to } => {
+                let last = from
+                for p in 1..PIECES + 1 {
+                    let t = p.to_f64() / PIECES.to_f64()
+                    let u = 1.0 - t
+                    let (i, j, k, l) = (u * u * u, 3.0 * u * u * t, 3.0 * u * t * t, t * t * t)
+                    let next = Spot { x: i * from.x + j * a.x + k * b.x + l * to.x, y: i * from.y + j * a.y + k * b.y + l * to.y }
+                    out.push(Edge { a: last, b: next })
+                    last = next
+                }
+                from = to
+            },
+        }
+    }
+    out
+}
+
+fn inside(edges: [Edge], p: Spot) -> bool {
+    let odd = false
+    for e in edges {
+        if (e.a.y <= p.y) == (e.b.y <= p.y) { continue }
+        if e.a.x + (p.y - e.a.y) / (e.b.y - e.a.y) * (e.b.x - e.a.x) > p.x { odd = !odd }
+    }
+    odd
+}
+
+/// The nearest point on the outline.
+fn nearest(edges: [Edge], p: Spot) -> Spot {
+    let best = edges[0].a
+    let least: f64 = 1000000.0
+    for e in edges {
+        let (x, y) = (e.b.x - e.a.x, e.b.y - e.a.y)
+        let long = x * x + y * y
+        if long == 0.0 { continue }
+        let t = std.num.clamp<f64>(((p.x - e.a.x) * x + (p.y - e.a.y) * y) / long, 0.0, 1.0)
+        let q = Spot { x: e.a.x + t * x, y: e.a.y + t * y }
+        let far = (q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y)
+        if far < least { least = far; best = q }
+    }
+    best
+}
+
+/// How lit a shape is at a point inside it.
+fn Shape.light(s: Shape, edges: [Edge], p: Spot) -> f64 {
+    match s.finish {
+        .Cut => 0.0,
+        .Face { top, bottom } => {
+            let (high, low) = (edges[0].a.y, edges[0].a.y)
+            for e in edges { high = std.num.min(high, e.a.y); low = std.num.max(low, e.a.y) }
+            top + (bottom - top) * (p.y - high) / (low - high)
+        },
+        .Round { depth } => {
+            let q = nearest(edges, p)
+            let (x, y) = (q.x - p.x, q.y - p.y)
+            let far = std.f64.sqrt(x * x + y * y)
+            // The surface leans outwards more and more towards the edge.
+            let lean = std.num.max(1.0 - far / depth, 0.0)
+            let up = std.f64.sqrt(1.0 - lean * lean)
+            let side = if far > 0.0 { (x * -0.55 + y * -0.6) / far * lean } else { 0.0 }
+            0.22 + 0.95 * std.num.max(side + up * 0.58, 0.0)
+        },
+    }
+}

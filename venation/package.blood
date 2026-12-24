@@ -1,0 +1,2 @@
+/// `venation`: icons for the web and the terminal, drawn from one description. No dependencies.
+Package { name: "venation", version: "0.1.0" }

@@ -1,0 +1,51 @@
+namespace venation
+
+test "names find their icon, and glyphs are all different" {
+    let seen: Set<str> = Set.new<str>()
+    for i in ICONS {
+        assert icon_named(i.name()) == .Some(i)
+        assert seen.insert(i.glyph())
+        let long: u64 = 0
+        for _ in i.glyph().chars() { long += 1 }
+        assert long == 1
+    }
+    assert icon_named("nothing") == .None
+}
+
+test "every picture is whole, and can be told from the others" {
+    for v in VARIANTS { for size in SIZES {
+        let seen: Set<str> = Set.new<str>()
+        for i in ICONS {
+            let p = i.picture(size, v)
+            assert p.side == size.dots() && p.dots.len() == p.side * p.side
+            assert p.text().lines().len() == size.rows()
+            assert seen.insert(p.packed())
+            let on: u64 = 0
+            for d in p.dots { if d { on += 1 } }
+            assert on * 20 > p.dots.len() && on * 10 < p.dots.len() * 9
+        }
+    } }
+}
+
+fn count(p: Picture, from: u64, to: u64) -> u64 {
+    let n: u64 = 0
+    for y in from..to { for x in from..to { if p.dots[y * p.side + x] { n += 1 } } }
+    n
+}
+
+test "light comes from the upper left" {
+    let ball = lit([disc(round(12.0), 12.0, 12.0, 12.0)], 48)
+    assert count(ball, 8, 24) > count(ball, 24, 40) * 2
+}
+
+test "a gap takes away what is under it, and a dark shape keeps its edge" {
+    let p = lit([bar(face(1.0, 1.0), 0.0, 0.0, 24.0, 24.0), bar(.Cut, 6.0, 6.0, 18.0, 18.0), bar(face(0.0, 0.0), 9.0, 9.0, 15.0, 15.0)], 24)
+    assert p.dots[0] && !p.dots[7 * 24 + 7] && p.dots[9 * 24 + 9] && !p.dots[12 * 24 + 12]
+}
+
+test "dots land where braille, base64 and SVG have them" {
+    let p = Picture { side: 4, dots: [k == 0 || k == 3 || k == 13 || k == 14 for k in 0..16] }
+    assert p.text() == "⢁⡈\n"
+    assert p.packed() == "kAY="
+    assert p.svg().contains("d=\"M0 0h1v1H0zM3 0h1v1H3zM1 3h2v1H1z\"")
+}
