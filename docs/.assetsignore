@@ -1,0 +1,11 @@
+# What makes the page, and what tools leave behind. Not part of the site.
+build.py
+page.html
+.blood
+.nojekyll
+.DS_Store
+page.js
+words.txt
+dance/main.blood
+dance/package.blood
+dance/package.lock

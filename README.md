@@ -1,8 +1,8 @@
 # venation
 
-[![venation: a midge made of red characters](docs/media/venation.png)](https://ouaickaka.github.io/venation/)
+[![venation: a midge made of red characters](docs/media/venation.png)](https://venation.byeblud.com/)
 
-**[See every icon](https://ouaickaka.github.io/venation/)**
+**[See every icon](https://venation.byeblud.com/)**
 
 Icons for terminal apps and websites, written in [Blood](https://blood-lang.org). Sixty-two of them, shaded or in line. Both places show the same dots: as SVG on a page, as text in a terminal. No dependencies.
 
@@ -236,7 +236,7 @@ blood build venation_cli.main --release -o venation-bin
 
 ## Thanks
 
-The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono) by Robin Brämer, under the SIL Open Font License. Its sounds are [tymbal](https://ouaickaka.github.io/tymbal/).
+The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono) by Robin Brämer, under the SIL Open Font License. Its sounds are [tymbal](https://tymbal.byeblud.com/).
 
 ## License
 
