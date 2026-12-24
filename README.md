@@ -25,8 +25,10 @@ Set up venation from https://github.com/ouaickaka/venation and read its skill.
 For a website, from GitHub. It is not on npm yet.
 
 ```sh
-npm install github:ouaickaka/venation#v0.1.0
+npm install --allow-git=root github:ouaickaka/venation#v0.1.0
 ```
+
+npm takes nothing from GitHub unless you say so. Put `allow-git=root` in your project's `.npmrc` too, so that later installs work. With pnpm or Bun, `add github:ouaickaka/venation#v0.1.0` is enough.
 
 For a terminal app, in the folder of its `package.blood`. It asks for no permissions. Blood 0.0.21 or newer.
 

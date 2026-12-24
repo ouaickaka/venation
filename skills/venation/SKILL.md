@@ -14,8 +14,10 @@ First find out which kind of project this is: `package.blood` means a terminal a
 1. Install it with the project's own package manager. It is not on npm, so install from GitHub:
 
    ```sh
-   npm install github:ouaickaka/venation#v0.1.0
+   npm install --allow-git=root github:ouaickaka/venation#v0.1.0
    ```
+
+   npm refuses packages from GitHub by default. Tell the user, and with their yes add `allow-git=root` to the project's `.npmrc`, or the next `npm install` or `npm ci` fails. pnpm and Bun need neither: `pnpm add github:ouaickaka/venation#v0.1.0`.
 
 2. React 19 or newer: every icon is a component, named as in the table below.
 
