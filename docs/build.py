@@ -139,8 +139,6 @@ def main():
         assert f"<!--{mark}-->" in page
         page = page.replace(f"<!--{mark}-->", value)
     (ROOT / "docs/index.html").write_text(page)
-    drop = re.search(r' d="([^"]*)"', (ROOT / "svg/16/drop.svg").read_text())[1]
-    (ROOT / "docs/icon.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#090909"/><path fill="#da223c" transform="translate(8 8) scale(3)" shape-rendering="crispEdges" d="{drop}"/></svg>\n')
     print(f"docs/index.html, {len(page) // 1024} KB")
 
 
