@@ -52,19 +52,21 @@ for (const [id, all] of [['variant', ['shaded', 'line']], ['size', [16, 24, 48]]
 $('lens').innerHTML = icon('search');
 $('grid').innerHTML = Object.keys(ICONS).sort().map((n) => `<li><button type="button" data-tymbal="tap" data-name="${n}"><span></span>${n}</button></li>`).join('');
 const cells = [...$('grid').querySelectorAll('button')];
-// Pressed in this order, these set off the bite.
-const BITE = ['bot', 'vein', 'drop'];
-let step = 0;
+// Two icons, in either order, set something off. After the first of them the other one drips.
+const PAIRS = [['drop', 'vial', 'fill']];
+let first = '';
+const pair = (name) => PAIRS.find(([a, b]) => name === a || name === b);
+const partner = (name) => { const [a, b] = pair(name) ?? []; return name === a ? b : a; };
+function drip(on) { for (const b of cells) b.classList.toggle('drips', b.dataset.name === on); }
 $('grid').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   chosen.name = b.dataset.name;
   show();
-  step = chosen.name === BITE[step] ? step + 1 : +(chosen.name === BITE[0]);
-  $('hint').textContent = step === 2 ? 'something is whining.' : '';
-  if (step < BITE.length) return;
-  step = 0;
-  import('./bite.js').then((m) => m.bite(ICONS.bot.shaded[2], play, b)?.addEventListener('close', hush), () => {});
+  const set = first && partner(first) === chosen.name && pair(first)[2];
+  first = !set && pair(chosen.name) ? chosen.name : '';
+  drip(first && partner(first));
+  if (set) import(`./eggs/${set}.js`).then((m) => m[set](play, b)?.addEventListener('close', hush), () => {});
 });
 $('find').addEventListener('input', () => {
   const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
