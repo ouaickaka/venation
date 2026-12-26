@@ -118,12 +118,12 @@ pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
 .portrait b { color: var(--ink); font-weight: 400; }
 svg.dots { display: block; flex: none; pointer-events: none; }
 
-/* What happens when it is pressed often enough: dance/dance.js */
-.dance { position: fixed; inset: 0; z-index: 10; background: #050505; overflow: hidden; animation: dusk 1.2s; }
-.dance canvas { display: block; image-rendering: pixelated; }
-.dance button { position: absolute; inset: 1rem 1.25rem auto auto; color: var(--soft); padding: 0.5rem 0.75rem; }
-.dance button:hover { color: var(--ink); }
-@keyframes dusk { from { opacity: 0; } }
+/* The bite, set off from the icons: bite.js */
+.hint { position: fixed; z-index: 4; inset: auto 0 max(1.25rem, env(safe-area-inset-bottom)); margin: 0 auto; inline-size: fit-content; max-inline-size: 90%; padding: 0.5rem 1rem; background: var(--panel-up); border-block-end: 3px solid var(--blood); pointer-events: none; }
+.hint:empty { display: none; }
+.bite::backdrop { background: none; }
+.bite canvas:first-child { display: block; inline-size: 100%; block-size: 100%; image-rendering: pixelated; }
+.bite button { position: absolute; inset: auto 1.25rem max(1.25rem, env(safe-area-inset-bottom)) auto; color: var(--ink); background: var(--ground); padding: 0.5rem 0.75rem; }
 
 /* The page: a wordmark across it, the icons at full width, then docs beside their own menu */
 .bar-top { position: sticky; inset-block-start: 0; z-index: 3; display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-inline: -1rem; padding: 0.75rem 1rem; background: var(--ground); }
@@ -257,7 +257,7 @@ tr:has(.named) > * { vertical-align: middle; }
   <div class="bar-top"><a class="small-mark away" href="#top" aria-label="purpura, back to the top"><svg class="mark" viewBox="0 0 287 60" aria-hidden="true"><g filter="url(#torn)"><path fill-rule="evenodd" d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h23l7 7v24l-7 7h-10v22h-13zM65 13v12h5v-12zM85 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM119 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM132 13v11h5v-11zM154 0h23l7 7v24l-7 7h-10v22h-13zM167 13v12h5v-12zM187 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM221 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM234 13v11h5v-11zM256 60l9-60h13l9 60h-13l-1.3-10h-4.4l-1.3 10zM269.5 39h4l-2-17z"/></g></svg></a><nav aria-label="On this page"><ul><!--NAV--></ul></nav><button type="button" id="sound" aria-pressed="true">sound: on</button></div>
   <header id="top">
     <h1><svg class="mark" viewBox="0 0 287 60" role="img" aria-label="purpura"><g filter="url(#torn)"><path fill-rule="evenodd" d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h23l7 7v24l-7 7h-10v22h-13zM65 13v12h5v-12zM85 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM119 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM132 13v11h5v-11zM154 0h23l7 7v24l-7 7h-10v22h-13zM167 13v12h5v-12zM187 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM221 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM234 13v11h5v-11zM256 60l9-60h13l9 60h-13l-1.3-10h-4.4l-1.3 10zM269.5 39h4l-2-17z"/></g></svg></h1>
-    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. <span id="face-more">press it.</span></figcaption></figure>
+    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. press it.</figcaption></figure>
     <div class="intro">
       <p class="lead">icons for terminal apps and websites, written in Blood.<br>
         <strong>sixty-two icons</strong>, shaded or in line. a <strong>coffin</strong> deletes, a <strong>crystal ball</strong> is a terminal. <strong>the same dots</strong> on a page and in a terminal.</p>
@@ -290,6 +290,7 @@ tr:has(.named) > * { vertical-align: middle; }
       <div class="pages"><!--BODY--></div>
     </div>
   </main>
+  <p class="hint" id="hint" role="status"></p>
 </div>
 <script type="module">
 <!--CODE-->

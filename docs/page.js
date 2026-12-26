@@ -20,6 +20,12 @@ $('sound').addEventListener('click', () => {
 });
 hear();
 tymbal.bind();
+/** Cuts off what is still ringing. The next press brings sound back. */
+function hush() {
+  tymbal.setEnabled(false);
+  const again = () => tymbal.setEnabled(sound);
+  for (const type of ['pointerdown', 'keydown']) addEventListener(type, again, { once: true, capture: true });
+}
 // The engine is made ready as a press begins, so the first one is heard too.
 for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (sound) tymbal.unlock(); }, { once: true, capture: true });
 
@@ -46,7 +52,20 @@ for (const [id, all] of [['variant', ['shaded', 'line']], ['size', [16, 24, 48]]
 $('lens').innerHTML = icon('search');
 $('grid').innerHTML = Object.keys(ICONS).sort().map((n) => `<li><button type="button" data-tymbal="tap" data-name="${n}"><span></span>${n}</button></li>`).join('');
 const cells = [...$('grid').querySelectorAll('button')];
-$('grid').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chosen.name = b.dataset.name; show(); } });
+// Pressed in this order, these set off the bite.
+const BITE = ['bot', 'vein', 'drop'];
+let step = 0;
+$('grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  chosen.name = b.dataset.name;
+  show();
+  step = chosen.name === BITE[step] ? step + 1 : +(chosen.name === BITE[0]);
+  $('hint').textContent = step === 2 ? 'something is whining.' : '';
+  if (step < BITE.length) return;
+  step = 0;
+  import('./bite.js').then((m) => m.bite(ICONS.bot.shaded[2], play, b)?.addEventListener('close', hush), () => {});
+});
 $('find').addEventListener('input', () => {
   const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
   let found = 0;
@@ -148,7 +167,7 @@ const canvas = document.querySelector('.face canvas'), g = canvas.getContext('2d
 const SIDE = 48, MARKS = '.:-=+*oa#%@', LEVELS = 24, LAST = 900;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const FACES = ['bot', 'skull', 'ghost', 'candle', 'heart', 'bug', 'lantern', 'crown', 'lock', 'terminal', 'trash', 'web', 'rose', 'eye', 'refresh', 'bell'];
-let face = 0, presses = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
+let face = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
 
 /** How bright each dot is: by how many are lit around it, and from the upper left. */
 function lights(name) {
@@ -205,13 +224,6 @@ document.querySelector('.face').addEventListener('click', () => {
   face = (face + 1) % FACES.length;
   before = after; after = lights(FACES[face]); start = performance.now();
   title(); repaint(); play('navigate', { weight: 'subtle' });
-  // Unlucky for some.
-  presses++;
-  if (presses === 9) $('face-more').textContent = 'they are waking up.';
-  if (presses < 13) return;
-  presses = 0;
-  $('face-more').textContent = 'press it.';
-  import('./dance/dance.js').then((d) => d.dance(ICONS, sound), () => {});
 });
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / b.width * SIDE, y: (e.clientY - b.top) / b.height * SIDE }; repaint(); });
 canvas.addEventListener('pointerleave', () => { pointer = null; repaint(); });

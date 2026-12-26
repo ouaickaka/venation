@@ -1,7 +1,0 @@
-/// The instruments for the dance on the site, made by tymbal.
-Package {
-    name: "dance"
-    version: "0.1.0"
-    entry: "dance.main"
-    deps: [Dep { name: "tymbal", source: .Git { url: "https://github.com/ouaickaka/tymbal.git", tag: "v0.4.0", path: "tymbal" }, caps: [.Clock, .Fs, .Process], allow_ffi: true }]
-}

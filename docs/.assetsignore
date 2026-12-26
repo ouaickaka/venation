@@ -6,6 +6,3 @@ page.html
 .DS_Store
 page.js
 words.txt
-dance/main.blood
-dance/package.blood
-dance/package.lock
