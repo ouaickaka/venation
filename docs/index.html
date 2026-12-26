@@ -118,19 +118,6 @@ pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
 .portrait b { color: var(--ink); font-weight: 400; }
 svg.dots { display: block; flex: none; pointer-events: none; }
 
-/* Pressing one of a pair makes the other drip. eggs/shell.js draws what the two set off. */
-.icons .drips { position: relative; box-shadow: inset 0 -4px var(--blood); }
-.icons .drips::after { content: ""; position: absolute; inset: auto auto 0.4rem calc(50% + 1.6rem); inline-size: 12px; block-size: 18px; background: var(--blood); clip-path: polygon(37% 0, 63% 0, 63% 25%, 82% 45%, 100% 60%, 100% 82%, 75% 100%, 25% 100%, 0 82%, 0 60%, 18% 45%, 37% 25%); animation: drip 1.5s infinite; pointer-events: none; }
-@keyframes drip { 0% { transform: translateY(-4.6rem) scale(0.3); animation-timing-function: ease-out; } 45% { transform: translateY(-4.6rem); animation-timing-function: ease-in; } 92% { transform: none; opacity: 1; } 100% { transform: scale(1.3, 0.3); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .icons .drips { box-shadow: inset 0 0 0 2px var(--blood); } .icons .drips::after { animation: none; transform: translateY(-4.6rem); } }
-.egg { position: fixed; inset: 0; margin: 0; padding: 0; border: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; overflow: hidden; background: none; color: var(--ink); }
-.egg::backdrop { background: none; }
-.egg canvas { display: block; inline-size: 100%; block-size: 100%; touch-action: none; outline: 0; }
-.egg p { position: absolute; z-index: 2; inset: auto auto max(1.25rem, env(safe-area-inset-bottom)) 1.25rem; max-inline-size: calc(100% - 9rem); margin: 0; padding: 0.5rem 0.75rem; background: var(--ground); color: var(--soft); pointer-events: none; }
-.egg .shut { position: absolute; z-index: 2; inset: auto 1.25rem max(1.25rem, env(safe-area-inset-bottom)) auto; background: var(--ground); padding: 0.5rem 0.75rem; }
-.lifted { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
-.lifted svg { display: block; inline-size: 100%; block-size: 100%; }
-
 /* The page: a wordmark across it, the icons at full width, then docs beside their own menu */
 .bar-top { position: sticky; inset-block-start: 0; z-index: 3; display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-inline: -1rem; padding: 0.75rem 1rem; background: var(--ground); }
 .bar-top nav { margin-inline-start: auto; }
@@ -688,12 +675,6 @@ $('sound').addEventListener('click', () => {
 });
 hear();
 tymbal.bind();
-/** Cuts off what is still ringing. The next press brings sound back. */
-function hush() {
-  tymbal.setEnabled(false);
-  const again = () => tymbal.setEnabled(sound);
-  for (const type of ['pointerdown', 'keydown']) addEventListener(type, again, { once: true, capture: true });
-}
 // The engine is made ready as a press begins, so the first one is heard too.
 for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (sound) tymbal.unlock(); }, { once: true, capture: true });
 
@@ -720,22 +701,7 @@ for (const [id, all] of [['variant', ['shaded', 'line']], ['size', [16, 24, 48]]
 $('lens').innerHTML = icon('search');
 $('grid').innerHTML = Object.keys(ICONS).sort().map((n) => `<li><button type="button" data-tymbal="tap" data-name="${n}"><span></span>${n}</button></li>`).join('');
 const cells = [...$('grid').querySelectorAll('button')];
-// Two icons, in either order, set something off. After the first of them the other one drips.
-const PAIRS = [['drop', 'vial', 'fill']];
-let first = '';
-const pair = (name) => PAIRS.find(([a, b]) => name === a || name === b);
-const partner = (name) => { const [a, b] = pair(name) ?? []; return name === a ? b : a; };
-function drip(on) { for (const b of cells) b.classList.toggle('drips', b.dataset.name === on); }
-$('grid').addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  chosen.name = b.dataset.name;
-  show();
-  const set = first && partner(first) === chosen.name && pair(first)[2];
-  first = !set && pair(chosen.name) ? chosen.name : '';
-  drip(first && partner(first));
-  if (set) import(`./eggs/${set}.js`).then((m) => m[set](play, b)?.addEventListener('close', hush), () => {});
-});
+$('grid').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chosen.name = b.dataset.name; show(); } });
 $('find').addEventListener('input', () => {
   const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
   let found = 0;
