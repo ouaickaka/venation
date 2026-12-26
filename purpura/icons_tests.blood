@@ -1,4 +1,4 @@
-namespace drawblud
+namespace purpura
 
 test "names find their icon, and glyphs are all different" {
     let seen: Set<str> = Set.new<str>()

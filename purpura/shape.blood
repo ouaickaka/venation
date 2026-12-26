@@ -1,5 +1,5 @@
 /// Solid shapes and the light on them.
-namespace drawblud
+namespace purpura
 
 @derive(Copy)
 pub struct Spot { pub x: f64, pub y: f64 }

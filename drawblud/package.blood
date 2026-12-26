@@ -1,2 +1,0 @@
-/// `drawblud`: icons for the web and the terminal, drawn from one description. No dependencies.
-Package { name: "drawblud", version: "0.3.0" }

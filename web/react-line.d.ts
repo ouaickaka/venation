@@ -1,4 +1,4 @@
-// Made by `drawblud write`. Edit drawblud/icons.blood.
+// Made by `purpura write`. Edit purpura/icons.blood.
 import type { Icon } from './component.js';
 export type { Icon, IconProps } from './component.js';
 export const Check: Icon;

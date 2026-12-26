@@ -1,0 +1,2 @@
+/// `purpura`: icons for the web and the terminal, drawn from one description. No dependencies.
+Package { name: "purpura", version: "0.3.0" }

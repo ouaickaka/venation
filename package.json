@@ -1,5 +1,5 @@
 {
-  "name": "@ouaickaka/drawblud",
+  "name": "@ouaickaka/purpura",
   "version": "0.3.0",
   "description": "Icons for terminal apps and websites, written in Blood. The same dots in both. No dependencies.",
   "type": "module",
@@ -55,9 +55,9 @@
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ouaickaka/drawblud.git"
+    "url": "git+https://github.com/ouaickaka/purpura.git"
   },
-  "homepage": "https://drawblud.byeblud.com/",
+  "homepage": "https://purpura.byeblud.com/",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

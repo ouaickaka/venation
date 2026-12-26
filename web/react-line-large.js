@@ -1,4 +1,4 @@
-// Made by `drawblud write`. Edit drawblud/icons.blood.
+// Made by `purpura write`. Edit purpura/icons.blood.
 import * as d from './icons-line-large.js';
 import { icon } from './component.js';
 export const Check = /*#__PURE__*/ icon(d.Check);

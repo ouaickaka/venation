@@ -1,4 +1,4 @@
-// Made by `drawblud write`. Edit drawblud/icons.blood.
+// Made by `purpura write`. Edit purpura/icons.blood.
 import type { IconData } from './dots.js';
 export const Check: IconData;
 export const Close: IconData;

@@ -1,7 +1,7 @@
-/// `drawblud` from the shell, and what writes the web files.
+/// `purpura` from the shell, and what writes the web files.
 Package {
-    name: "drawblud-cli"
+    name: "purpura-cli"
     version: "0.3.0"
-    entry: "drawblud_cli.main"
-    deps: [Dep { name: "drawblud" }]
+    entry: "purpura_cli.main"
+    deps: [Dep { name: "purpura" }]
 }
