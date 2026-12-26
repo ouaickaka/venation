@@ -4,11 +4,11 @@ const component = (name) => name[0].toUpperCase() + name.slice(1);
 const icon = (name, size = 16, variant = 'line') => svg(size >= 48 ? [ICONS[name][variant][2]] : ICONS[name][variant].slice(0, 2), { size }).replace('<svg ', '<svg class="dots" ');
 
 // Browsers allow no sound before the first press. After that everything marked has its cue, unless it is turned off.
-const { play } = tymbal;
+const { play } = bruit;
 let sound = true;
 try { sound = localStorage.getItem('sound') !== 'off'; } catch {}
 function hear() {
-  tymbal.setEnabled(sound);
+  bruit.setEnabled(sound);
   $('sound').textContent = `sound: ${sound ? 'on' : 'off'}`;
   $('sound').setAttribute('aria-pressed', sound);
 }
@@ -19,9 +19,9 @@ $('sound').addEventListener('click', () => {
   if (sound) play('toggle');
 });
 hear();
-tymbal.bind();
+bruit.bind();
 // The engine is made ready as a press begins, so the first one is heard too.
-for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (sound) tymbal.unlock(); }, { once: true, capture: true });
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { if (sound) bruit.unlock(); }, { once: true, capture: true });
 
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); play('success', { weight: 'subtle' }); return 'copied'; } catch { return 'copy failed'; }
@@ -38,13 +38,13 @@ document.addEventListener('click', async (e) => {
 });
 
 // Every icon
-const chosen = { variant: 'shaded', size: 48, name: 'bot' };
+const chosen = { variant: 'shaded', size: 48, name: 'candle' };
 for (const [id, all] of [['variant', ['shaded', 'line']], ['size', [16, 24, 48]]]) {
-  $(id).innerHTML = all.map((x) => `<button type="button" data-tymbal="select" data-pick="${x}">${x}</button>`).join('');
+  $(id).innerHTML = all.map((x) => `<button type="button" data-bruit="select" data-pick="${x}">${x}</button>`).join('');
   $(id).addEventListener('click', (e) => { const to = e.target.dataset.pick; if (to) { chosen[id] = id === 'size' ? +to : to; show(); } });
 }
 $('lens').innerHTML = icon('search');
-$('grid').innerHTML = Object.keys(ICONS).sort().map((n) => `<li><button type="button" data-tymbal="tap" data-name="${n}"><span></span>${n}</button></li>`).join('');
+$('grid').innerHTML = Object.keys(ICONS).sort().map((n) => `<li><button type="button" data-bruit="tap" data-name="${n}"><span></span>${n}</button></li>`).join('');
 const cells = [...$('grid').querySelectorAll('button')];
 $('grid').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { chosen.name = b.dataset.name; show(); } });
 $('find').addEventListener('input', () => {
@@ -92,7 +92,7 @@ for (const id of links.keys()) where.observe($(id));
 new IntersectionObserver(([top]) => document.querySelector('.bar-top').classList.toggle('stuck', !top.isIntersecting)).observe($('top'));
 
 // In an app
-const app = { page: 'chat', asked: true, find: '', eye: true, files: [['folder', 'sounds', '4 files'], ['file', 'main.blood', '2 KB'], ['file', 'notes.md', '1 KB'], ['lock', 'keys.env', 'locked'], ['disk', 'chats.db', '18 MB'], ['bag', 'tymbal', 'package']], seen: false };
+const app = { page: 'chat', asked: true, find: '', eye: true, files: [['folder', 'sounds', '4 files'], ['file', 'main.blood', '2 KB'], ['file', 'notes.md', '1 KB'], ['lock', 'keys.env', 'locked'], ['disk', 'chats.db', '18 MB'], ['bag', 'bruit', 'package']], seen: false };
 const pages = { chat: 'chat', files: 'folder', alerts: 'bell', bots: 'bot', settings: 'settings' };
 const button = (act, glyph, label, extra = '') => `<button type="button" class="tool" data-act="${act}" aria-label="${label}" title="${label}" ${extra}>${icon(glyph)}</button>`;
 const alerts = [['warning', 'the disk is nearly full', 'now'], ['vial', 'one test failed', '4 min'], ['skull', 'moth crashed', '6 min'], ['check', 'the build is done', '9 min'], ['clock', 'a routine starts at 09:00', '1 h']];
@@ -102,18 +102,18 @@ const panes = {
   chat: () => `<div class="say">${icon('user', 24, 'shaded')}<p>tidy the sounds folder</p></div>
     <div class="say">${icon('bot', 24, 'shaded')}<div><p>two files are not used anywhere.</p>
       <p class="step">${icon('search')}looked in 41 files</p><p class="step">${icon('vial')}blood test</p><p class="step">${icon(app.asked ? 'clock' : 'check')}${app.asked ? 'waiting for you' : app.said}</p></div></div>
-    ${app.asked ? `<div class="wait">${icon('warning', 24, 'shaded')}<p>delete 2 files?</p><button type="button" class="do main" data-act="yes" data-tymbal="success">${icon('trash', 16, 'shaded')}delete</button><button type="button" class="do" data-act="no" data-tymbal="close">${icon('close', 16, 'shaded')}keep</button></div>` : ''}`,
+    ${app.asked ? `<div class="wait">${icon('warning', 24, 'shaded')}<p>delete 2 files?</p><button type="button" class="do main" data-act="yes" data-bruit="success">${icon('trash', 16, 'shaded')}delete</button><button type="button" class="do" data-act="no" data-bruit="close">${icon('close', 16, 'shaded')}keep</button></div>` : ''}`,
   files: () => {
     const rows = app.files.filter((f) => f[1].includes(app.find));
-    return `<label class="bar">${icon('search')}<input id="file" placeholder="find a file" aria-label="find a file" data-tymbal="type" value="${app.find.replace(/[&"<]/g, '')}">${button('add', 'plus', 'new file', 'data-tymbal="open"')}</label>` +
-      (rows.map(([g, n, s]) => `<div class="row">${icon(g)}<b>${n}</b><small>${s}</small>${button('delete', 'trash', `delete ${n}`, `data-file="${n}" data-tymbal="close"`)}</div>`).join('') || `<div class="blank">${icon('search', 48, 'shaded')}<p>nothing here</p></div>`);
+    return `<label class="bar">${icon('search')}<input id="file" placeholder="find a file" aria-label="find a file" data-bruit="type" value="${app.find.replace(/[&"<]/g, '')}">${button('add', 'plus', 'new file', 'data-bruit="open"')}</label>` +
+      (rows.map(([g, n, s]) => `<div class="row">${icon(g)}<b>${n}</b><small>${s}</small>${button('delete', 'trash', `delete ${n}`, `data-file="${n}" data-bruit="close"`)}</div>`).join('') || `<div class="blank">${icon('search', 48, 'shaded')}<p>nothing here</p></div>`);
   },
   alerts: () => alerts.map(([g, t, w]) => `<div class="row">${icon(g, 24, 'shaded')}<b>${t}</b><small>${w}</small></div>`).join(''),
-  bots: () => `<div class="blank">${icon('bot', 48, 'shaded')}<p>one bot is working</p><button type="button" class="do main" data-tymbal="join">${icon('plus', 16, 'shaded')}new bot</button></div>`,
-  settings: () => [['eye', 'show each step'], ['lock', 'lock when idle'], ['sound', 'sounds']].map(([g, t]) => `<div class="row">${icon(app[g] ? g : off[g], 24, app[g] ? 'shaded' : 'line')}<b>${t}</b><small><button type="button" class="do" data-act="switch" data-key="${g}" data-tymbal="toggle" aria-pressed="${!!app[g]}" aria-label="${t}">${app[g] ? 'on' : 'off'}</button></small></div>`).join(''),
+  bots: () => `<div class="blank">${icon('bot', 48, 'shaded')}<p>one bot is working</p><button type="button" class="do main" data-bruit="join">${icon('plus', 16, 'shaded')}new bot</button></div>`,
+  settings: () => [['eye', 'show each step'], ['lock', 'lock when idle'], ['sound', 'sounds']].map(([g, t]) => `<div class="row">${icon(app[g] ? g : off[g], 24, app[g] ? 'shaded' : 'line')}<b>${t}</b><small><button type="button" class="do" data-act="switch" data-key="${g}" data-bruit="toggle" aria-pressed="${!!app[g]}" aria-label="${t}">${app[g] ? 'on' : 'off'}</button></small></div>`).join(''),
 };
 function draw() {
-  $('nav').innerHTML = Object.entries(pages).map(([p, g]) => `<button type="button" data-page="${p}" aria-label="${p}" data-tymbal="navigate" ${p === app.page ? 'aria-current="page"' : ''}>${icon(g, 24, p === app.page ? 'shaded' : 'line')}<em>${p}</em>${p === 'alerts' && !app.seen ? `<i>${alerts.length}</i>` : ''}</button>`).join('');
+  $('nav').innerHTML = Object.entries(pages).map(([p, g]) => `<button type="button" data-page="${p}" aria-label="${p}" data-bruit="navigate" ${p === app.page ? 'aria-current="page"' : ''}>${icon(g, 24, p === app.page ? 'shaded' : 'line')}<em>${p}</em>${p === 'alerts' && !app.seen ? `<i>${alerts.length}</i>` : ''}</button>`).join('');
   $('pane').innerHTML = panes[app.page]();
 }
 /** Drawing again replaces what was pressed, so the keyboard is put back where it was. */

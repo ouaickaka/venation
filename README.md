@@ -1,6 +1,6 @@
 # Purpura
 
-[![Purpura: a midge made of red characters](docs/media/purpura.png)](https://purpura.byeblud.com/)
+[![Purpura: a skull made of red characters](docs/media/purpura.png)](https://purpura.byeblud.com/)
 
 **[See every icon](https://purpura.byeblud.com/)**
 
@@ -8,7 +8,9 @@ Icons for terminal apps and websites, written in [Blood](https://blood-lang.org)
 
 They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a midge is a bot. Purpura are the spots blood makes under the skin, and these icons are made of spots.
 
-![All sixty-two icons, shaded and in line](docs/media/icons.png)
+Purpura was called venation until 0.2.0.
+
+![The icons, shaded and in line](docs/media/icons.png)
 
 ## With an agent
 
@@ -236,7 +238,7 @@ blood build purpura_cli.main --release -o purpura-bin
 
 ## Thanks
 
-The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono) by Robin Brämer, under the SIL Open Font License. Its sounds are [tymbal](https://tymbal.byeblud.com/).
+The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono) by Robin Brämer, under the SIL Open Font License. Its sounds are [Bruit](https://bruit.byeblud.com/).
 
 ## License
 

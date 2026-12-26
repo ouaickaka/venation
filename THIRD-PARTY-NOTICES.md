@@ -2,7 +2,7 @@
 
 ## Blood
 
-Blood's own code (https://blood-lang.org) is compiled into every program built from this source, and into the copy of tymbal that `docs/index.html` carries. It is under this license:
+Blood's own code (https://blood-lang.org) is compiled into every program built from this source, and into the copy of Bruit that `docs/index.html` carries. It is under this license:
 
 MIT License
 

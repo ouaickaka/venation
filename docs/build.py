@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Makes docs/index.html from docs/page.html, docs/page.js, the README and the files in web.
-Needs blood and a network, for tymbal. The page itself loads nothing but the font beside it."""
+Needs blood and a network, for Bruit. The page itself loads nothing but the font beside it."""
 import html, json, os, re, subprocess, tempfile, urllib.request
 from pathlib import Path
 
@@ -24,12 +24,12 @@ def code_of(path):
     return re.sub(r"^export ", "", (ROOT / path).read_text(), flags=re.M)
 
 
-def tymbal():
-    """tymbal as part of the page, so the first press is heard at once."""
-    with urllib.request.urlopen("https://cdn.jsdelivr.net/gh/ouaickaka/tymbal@v0.4.0/web/tymbal.js") as r:
+def bruit():
+    """Bruit as part of the page, so the first press is heard at once."""
+    with urllib.request.urlopen("https://cdn.jsdelivr.net/gh/ouaickaka/bruit@v0.5.0/web/bruit.js") as r:
         text = r.read().decode()
     names = re.findall(r"^export (?:async )?(?:function|const) (\w+)", text, re.M)
-    return "const tymbal = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
+    return "const bruit = (() => {\n" + re.sub(r"^export ", "", text, flags=re.M) + "\nreturn { " + ", ".join(names) + " };\n})();"
 
 
 def inline(t):
@@ -132,7 +132,7 @@ def main():
     menu = "".join(f'<li><a href="#{slug(s)}">{tiny[n]}{html.escape(s)}</a></li>' for s, n in DOCS.items())
     body = "\n".join(f'<section id="{slug(s)}"><h2>{small[n]}{html.escape(s)}</h2>{parts[s]}</section>' for s, n in DOCS.items())
     ask = re.search(r'<div class="code">.*?</div>', parts["With an agent"], re.S)[0].replace('"code-', '"ask-').replace('class="code"', 'class="code ask"')
-    script = f"const ICONS = {json.dumps(pictures, ensure_ascii=False, separators=(',', ':'))};\nconst svg = (() => {{\n{code_of('web/dots.js')}return svg;\n}})();\n{tymbal()}\n{(ROOT / 'docs/page.js').read_text()}"
+    script = f"const ICONS = {json.dumps(pictures, ensure_ascii=False, separators=(',', ':'))};\nconst svg = (() => {{\n{code_of('web/dots.js')}return svg;\n}})();\n{bruit()}\n{(ROOT / 'docs/page.js').read_text()}"
     assert "</script" not in script
     page = (ROOT / "docs/page.html").read_text()
     for mark, value in {"NAV": "".join(f'<li><a href="#{k}">{v}</a></li>' for k, v in NAV.items()), "ASK": ask, "MENU": menu, "BODY": body, "CODE": script}.items():
