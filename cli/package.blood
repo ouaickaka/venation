@@ -1,7 +1,7 @@
 /// `purpura` from the shell, and what writes the web files.
 Package {
     name: "purpura-cli"
-    version: "0.3.0"
+    version: "0.3.1"
     entry: "purpura_cli.main"
     deps: [Dep { name: "purpura" }]
 }

@@ -34,7 +34,7 @@ First find out which kind of project this is: `package.blood` means a terminal a
    element.innerHTML = svg(Trash, { size: 16 });
    ```
 
-   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/purpura@v0.3.0/web/index.js`.
+   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/purpura@v0.3.1/web/index.js`.
 
 4. Colour comes from the text: set `color` on the icon or around it. There is no stroke width to set.
 
@@ -43,7 +43,7 @@ First find out which kind of project this is: `package.blood` means a terminal a
 1. Install it, in the folder of the app's `package.blood`. It needs no caps:
 
    ```sh
-   blood pkg add github:ouaickaka/purpura@v0.3.0 --path purpura
+   blood pkg add github:ouaickaka/purpura@v0.3.1 --path purpura
    ```
 
 2. Draw one. Keep the text: it is the same every time.

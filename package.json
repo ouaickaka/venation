@@ -1,6 +1,6 @@
 {
   "name": "@ouaickaka/purpura",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Icons for terminal apps and websites, written in Blood. The same dots in both. No dependencies.",
   "type": "module",
   "exports": {

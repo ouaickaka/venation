@@ -3,7 +3,7 @@ bell: church cross notification alert
 bolt: lightning flash power energy
 bone: dog bones library
 book: open spellbook docs read guide documentation
-bot: midge fly insect mosquito robot agent ai
+bot: cat robot agent ai
 bug: beetle insect error issue
 build: cauldron compile brew cook
 calendar: torn page date schedule

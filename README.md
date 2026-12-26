@@ -6,7 +6,7 @@
 
 Icons for terminal apps and websites, written in [Blood](https://blood-lang.org). Sixty-two of them, shaded or in line. Both places show the same dots: as SVG on a page, as text in a terminal. No dependencies.
 
-They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a midge is a bot. Purpura are the spots blood makes under the skin, and these icons are made of spots.
+They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a cat is a bot. Purpura are the spots blood makes under the skin, and these icons are made of spots.
 
 Purpura was called venation until 0.2.0.
 
@@ -33,7 +33,7 @@ npm install @ouaickaka/purpura
 For a terminal app, in the folder of its `package.blood`. It asks for no permissions. Blood 0.0.21 or newer.
 
 ```sh
-blood pkg add github:ouaickaka/purpura@v0.3.0 --path purpura
+blood pkg add github:ouaickaka/purpura@v0.3.1 --path purpura
 ```
 
 ## React
@@ -149,7 +149,7 @@ With no build step, load the same file from a CDN:
 ```html
 <span id="hidden"></span>
 <script type="module">
-  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/purpura@v0.3.0/web/index.js';
+  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/purpura@v0.3.1/web/index.js';
   document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24 });
 </script>
 ```
@@ -196,7 +196,7 @@ Most are what they look like. These are the ones to know.
 | `Terminal` | A crystal ball | A command |
 | `Search` | Spectacles | Look for something |
 | `Edit` | A knife | Change the text |
-| `Bot` | A midge | A bot |
+| `Bot` | A cat | A bot |
 | `Bug` | A beetle | Something is wrong |
 | `Skull` | A skull | It crashed |
 | `Vial` | A test tube | A test |
