@@ -2,7 +2,7 @@
 
 [![Purpura: a skull made of red characters](docs/media/purpura.png)](https://purpura.byeblud.com/)
 
-**[See every icon](https://purpura.byeblud.com/)**
+**[See every icon](https://purpura.byeblud.com/)** · [npm](https://www.npmjs.com/package/@ouaickaka/purpura)
 
 Icons for terminal apps and websites, written in [Blood](https://blood-lang.org). Sixty-two of them, shaded or in line. Both places show the same dots: as SVG on a page, as text in a terminal. No dependencies.
 
@@ -239,6 +239,10 @@ blood build purpura_cli.main --release -o purpura-bin
 ## Thanks
 
 The docs page is set in [Blood Mono](https://github.com/robinbraemer/blood-mono) by Robin Brämer, under the SIL Open Font License. Its sounds are [Bruit](https://bruit.byeblud.com/).
+
+## More
+
+More from kaka: [byeblud.com](https://byeblud.com/) and [kaka.sh](https://kaka.sh/).
 
 ## License
 
