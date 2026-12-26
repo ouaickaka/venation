@@ -95,7 +95,7 @@ new IntersectionObserver(([top]) => document.querySelector('.bar-top').classList
 const app = { page: 'chat', asked: true, find: '', eye: true, files: [['folder', 'sounds', '4 files'], ['file', 'main.blood', '2 KB'], ['file', 'notes.md', '1 KB'], ['lock', 'keys.env', 'locked'], ['disk', 'chats.db', '18 MB'], ['bag', 'bruit', 'package']], seen: false };
 const pages = { chat: 'chat', files: 'folder', alerts: 'bell', bots: 'bot', settings: 'settings' };
 const button = (act, glyph, label, extra = '') => `<button type="button" class="tool" data-act="${act}" aria-label="${label}" title="${label}" ${extra}>${icon(glyph)}</button>`;
-const alerts = [['warning', 'the disk is nearly full', 'now'], ['vial', 'one test failed', '4 min'], ['skull', 'moth crashed', '6 min'], ['check', 'the build is done', '9 min'], ['clock', 'a routine starts at 09:00', '1 h']];
+const alerts = [['warning', 'the disk is nearly full', 'now'], ['vial', 'one test failed', '4 min'], ['skull', 'ada crashed', '6 min'], ['check', 'the build is done', '9 min'], ['clock', 'a routine starts at 09:00', '1 h']];
 /** What a setting looks like when it is off. */
 const off = { eye: 'hide', lock: 'unlock', sound: 'mute' };
 const panes = {
