@@ -47,13 +47,13 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 code, pre { font: inherit; }
 p { margin: 0 0 1rem; }
 .defs { position: absolute; inline-size: 0; block-size: 0; }
-.shell { max-inline-size: 80rem; margin-inline: auto; padding: 1.25rem max(3rem, env(safe-area-inset-right)) 7rem max(3rem, env(safe-area-inset-left)); }
+.shell { max-inline-size: 80rem; margin-inline: auto; padding: 0 max(3rem, env(safe-area-inset-right)) 7rem max(3rem, env(safe-area-inset-left)); }
 
 nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 1.5rem; }
 nav a { color: var(--soft); display: block; padding-block: 0.25rem; }
 nav a:hover { color: var(--ink); }
 
-h1 { margin: 0 0 2rem; line-height: 0; }
+h1 { margin: 0; line-height: 0; }
 .mark { block-size: 3.25rem; inline-size: auto; max-inline-size: 100%; fill: var(--blood); overflow: visible; }
 .lead { max-inline-size: 60ch; }
 .lead strong { position: relative; isolation: isolate; color: #0a0a0a; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding-inline: 0.4em; white-space: nowrap; }
@@ -102,6 +102,7 @@ pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
 .copy > * { grid-area: 1 / 1; }
 .copy-button { color: var(--soft); min-block-size: 1.75rem; }
 .copy-button:hover { color: var(--ink); }
+.about-them { margin-block-end: 3rem; }
 .tip { color: var(--blood-text); background: var(--panel); pointer-events: none; }
 
 @media (width < 60rem) {
@@ -111,32 +112,31 @@ pre .c { color: #8d8885; font-feature-settings: "calt" 0; }
   .copy { padding: 0 1.25rem 0.75rem; justify-items: start; }
 }
 
-/* The picture at the top */
-.face { inline-size: 100%; max-inline-size: 30rem; margin-inline: auto; aspect-ratio: 1; display: block; }
-.face canvas { inline-size: 100%; block-size: 100%; display: block; }
-.portrait { margin: 0; text-align: center; color: var(--soft); }
-.portrait b { color: var(--ink); font-weight: 400; }
 svg.dots { display: block; flex: none; pointer-events: none; }
 
-/* The page: a wordmark across it, the icons at full width, then docs beside their own menu */
-.bar-top { position: sticky; inset-block-start: 0; z-index: 3; display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-inline: -1rem; padding: 0.75rem 1rem; background: var(--ground); }
+/* The page: the wordmark and the links, a line, then the icons beside the one chosen, and docs beside their own menu */
+.bar-top { position: sticky; inset-block-start: 0; z-index: 3; display: flex; align-items: center; gap: 0.25rem 1.5rem; margin-inline: -1rem; padding: 1.25rem 1rem 0.5rem; background: var(--ground); }
 .bar-top nav { margin-inline-start: auto; }
 .bar-top button { color: var(--soft); padding-block: 0.25rem; white-space: nowrap; }
 .bar-top button:hover { color: var(--ink); }
-.small-mark { transition: opacity 0.2s; }
-.small-mark.away { opacity: 0 !important; visibility: hidden; }
-.small-mark .mark { block-size: 1.375rem; display: block; }
-header { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 2.5rem 5rem; align-items: center; padding-block: 1.5rem 6rem; }
-header h1 { grid-column: 1 / -1; margin: 0; }
-header h1 .mark { inline-size: 100%; block-size: auto; display: block; }
+.bar-top .mark { block-size: 3.25rem; display: block; }
+/* Scrolled, the wordmark is small. The room it gives up stays in the page, so nothing jumps. */
+.bar-top.stuck { padding-block: 0.75rem; margin-block-end: 2.375rem; }
+.bar-top.stuck .mark { block-size: 1.375rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 2rem; margin-block-end: 1.25rem; }
+header p { margin: 0; }
+header .out { font-size: 0.875rem; gap: 0.25rem 0.75rem; }
+.unseen { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#icons { padding-block-end: 6rem; }
 .wide { padding-block-end: 6rem; }
 .wide h2 { margin-block-end: 0.5rem; }
 .about { color: var(--soft); margin-block-end: 1.5rem; }
-.about code { color: var(--ink); }
-.browse { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 0.5rem; align-items: start; }
-.shown { position: sticky; inset-block-start: 4rem; display: grid; background: var(--panel-up); padding: 1.5rem; }
-.shown > svg { inline-size: 144px; block-size: 144px; margin: 0.5rem auto 1.75rem; }
-.shown p { margin: 0 0 1.25rem; }
+.browse { display: grid; grid-template-columns: minmax(0, 1fr) clamp(22rem, 28vw, 25rem); gap: 0.5rem; align-items: start; }
+.shown { position: sticky; inset-block-start: 4.5rem; display: grid; background: var(--panel-up); padding: 1rem 1.5rem 1.25rem; }
+.face { inline-size: 100%; max-inline-size: max(14rem, min(100%, 100vh - 30rem)); margin: 0 auto 0.5rem; aspect-ratio: 1; display: block; }
+.face canvas { inline-size: 100%; block-size: 100%; display: block; }
+.shown p { margin: 0 0 0.75rem; }
+.shown p b { font-weight: 400; }
 .shown p span { display: block; color: var(--soft); }
 .takes { display: grid; border-block-start: 1px solid #3a3836; }
 .takes span { display: none; }
@@ -155,7 +155,7 @@ header h1 .mark { inline-size: 100%; block-size: auto; display: block; }
 .pages h2 svg { color: var(--blood); }
 
 /* Every icon */
-.pick { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; margin-block-end: 1.5rem; }
+.pick { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; align-items: center; margin-block-end: 0.75rem; }
 .find { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 16rem; padding: 0.5rem 0.875rem; background: var(--panel); border-block-end: 1px solid #4a4847; }
 .find:focus-within { border-color: var(--blood); }
 .find input { font: inherit; color: inherit; background: none; border: 0; outline: 0; padding: 0; inline-size: 100%; min-inline-size: 0; }
@@ -216,25 +216,28 @@ tr:has(.named) > * { vertical-align: middle; }
 .term i { font-style: normal; color: #8d8885; }
 .term u { text-decoration: none; color: var(--blood-text); }
 @media (width < 60rem) {
-  .bar-top { flex-wrap: wrap; justify-content: space-between; margin-inline: 0; padding-inline: 0; }
+  .bar-top { flex-wrap: wrap; justify-content: space-between; margin-inline: 0; padding: 1rem 0 0.25rem; }
   .bar-top nav { order: 1; inline-size: 100%; }
   .bar-top nav ul { flex-wrap: nowrap; overflow-x: auto; }
   .bar-top nav a { white-space: nowrap; }
-  header { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 1rem 4rem; }
-  .face { max-inline-size: 18rem; }
+  .bar-top .mark { block-size: 2.5rem; }
+  .bar-top.stuck { margin-block-end: 1.375rem; }
+  header { margin-block-end: 0.75rem; }
   .browse, .docs { grid-template-columns: minmax(0, 1fr); }
-  .shown { order: -1; inset-block-start: 5.25rem; z-index: 2; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0.75rem 0.875rem; }
-  .shown > svg { inline-size: 48px; block-size: 48px; margin: 0; grid-row: span 2; }
+  /* A low panel at the foot of the window for as long as the icons are there, and never over what follows them. */
+  .shown { inset: auto 0 0 0; z-index: 2; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.875rem; align-content: start; margin-inline: -1rem; padding: 0.5rem 1rem max(0.5rem, env(safe-area-inset-bottom)); border-block-start: 2px solid var(--blood); }
+  .face { grid-row: span 2; inline-size: 6rem; margin: 0; align-self: center; }
   .shown p { margin: 0; }
   .shown p span { display: inline; }
   .takes { display: flex; flex-wrap: wrap; column-gap: 1.125rem; border: 0; }
+  .takes span { display: none; }
   .takes button { border: 0; padding-block: 0.125rem; }
   .takes button::before { content: none; }
   .takes output { padding: 0; min-block-size: 0; }
   .docs { gap: 2.5rem; padding-block-start: 2.5rem; }
   .menu { position: static; }
   .menu ul { grid-template-columns: 1fr 1fr; }
-  html { scroll-padding-block-start: 7rem; }
+  html { scroll-padding-block: 7rem 10rem; }
   .app { grid-template-columns: 3.5rem minmax(0, 1fr); }
   .app nav button { justify-content: center; padding-inline: 0; }
   .app nav em, .app nav i, .row small { display: none; }
@@ -247,30 +250,27 @@ tr:has(.named) > * { vertical-align: middle; }
 <body>
 <svg class="defs" aria-hidden="true"><filter id="torn" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09 0.14" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="shell">
-  <div class="bar-top"><a class="small-mark away" href="#top" aria-label="purpura, back to the top"><svg class="mark" viewBox="0 0 287 60" aria-hidden="true"><g filter="url(#torn)"><path fill-rule="evenodd" d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h23l7 7v24l-7 7h-10v22h-13zM65 13v12h5v-12zM85 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM119 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM132 13v11h5v-11zM154 0h23l7 7v24l-7 7h-10v22h-13zM167 13v12h5v-12zM187 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM221 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM234 13v11h5v-11zM256 60l9-60h13l9 60h-13l-1.3-10h-4.4l-1.3 10zM269.5 39h4l-2-17z"/></g></svg></a><nav aria-label="On this page"><ul><li><a href="#icons">Icons</a></li><li><a href="#in-an-app">In an app</a></li><li><a href="#docs">Docs</a></li></ul></nav><button type="button" id="sound" aria-pressed="true">sound: on</button></div>
-  <header id="top">
-    <h1><svg class="mark" viewBox="0 0 287 60" role="img" aria-label="purpura"><g filter="url(#torn)"><path fill-rule="evenodd" d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h23l7 7v24l-7 7h-10v22h-13zM65 13v12h5v-12zM85 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM119 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM132 13v11h5v-11zM154 0h23l7 7v24l-7 7h-10v22h-13zM167 13v12h5v-12zM187 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM221 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM234 13v11h5v-11zM256 60l9-60h13l9 60h-13l-1.3-10h-4.4l-1.3 10zM269.5 39h4l-2-17z"/></g></svg></h1>
-    <figure class="portrait"><button type="button" class="face" aria-label="A picture made of characters. Press it for another"><canvas aria-hidden="true"></canvas></button><figcaption><b id="face-name">bot</b>: <span id="face-job"></span>. press it.</figcaption></figure>
-    <div class="intro">
-      <p class="lead">icons for terminal apps and websites, written in Blood.<br>
-        <strong>sixty-two icons</strong>, shaded or in line. a <strong>coffin</strong> deletes, a <strong>crystal ball</strong> is a terminal. <strong>the same dots</strong> on a page and in a terminal.</p>
-      <p class="why">purpura are the spots blood makes under the skin, and these icons are made of spots.</p>
-      <div class="code ask"><pre tabindex="0"><code id="ask-1"><span class="sh">Set up Purpura from <b>https://github.com/ouaickaka/purpura</b> and read its skill.</span></code></pre><span class="copy"><button type="button" class="copy-button" data-copy="ask-1" aria-label="Copy code 1">copy</button><span class="tip" role="status"></span></span></div>
-      <p class="out"><a href="https://github.com/ouaickaka/purpura">GitHub &#8599;&#xFE0E;</a> <a href="https://www.npmjs.com/package/@ouaickaka/purpura">npm &#8599;&#xFE0E;</a> <a href="https://blood-lang.org">Blood &#8599;&#xFE0E;</a> <a href="https://tymbal.byeblud.com/">tymbal, its sounds &#8599;&#xFE0E;</a></p>
-    </div>
+  <div id="top"></div>
+  <div class="bar-top"><h1><a href="#top"><svg class="mark" viewBox="0 0 287 60" role="img" aria-label="purpura"><g filter="url(#torn)"><path fill-rule="evenodd" d="M20 0C23 14 40 25 40 40a20 20 0 0 1-40 0C0 25 17 14 20 0zM52 0h23l7 7v24l-7 7h-10v22h-13zM65 13v12h5v-12zM85 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM119 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM132 13v11h5v-11zM154 0h23l7 7v24l-7 7h-10v22h-13zM167 13v12h5v-12zM187 0h13v47h5v-47h13v53l-7 7h-17l-7-7zM221 0h23l7 7v22l-6 6 8 25h-14l-5-21v21h-13zM234 13v11h5v-11zM256 60l9-60h13l9 60h-13l-1.3-10h-4.4l-1.3 10zM269.5 39h4l-2-17z"/></g></svg></a></h1><nav aria-label="On this page"><ul><li><a href="#icons">Icons</a></li><li><a href="#in-an-app">In an app</a></li><li><a href="#docs">Docs</a></li></ul></nav><button type="button" id="sound" aria-pressed="true">sound: on</button></div>
+  <header>
+    <p>icons for terminal apps and websites, written in Blood.</p>
+    <p class="out"><a href="https://github.com/ouaickaka/purpura">GitHub &#8599;&#xFE0E;</a> <a href="https://www.npmjs.com/package/@ouaickaka/purpura">npm &#8599;&#xFE0E;</a> <a href="https://blood-lang.org">Blood &#8599;&#xFE0E;</a> <a href="https://tymbal.byeblud.com/">tymbal, its sounds &#8599;&#xFE0E;</a></p>
   </header>
   <main>
-    <section class="wide" id="icons">
-      <h2>Icons</h2>
-      <p class="about">search by name, by what it is for or by what it shows: try <code>delete</code> or <code>bones</code>.</p>
+    <section id="icons">
+      <h2 class="unseen">Icons</h2>
       <div class="pick">
-        <label class="find"><span id="lens"></span><input type="search" id="find" placeholder="find an icon" aria-label="find an icon" autocomplete="off" spellcheck="false" data-tymbal="type"></label>
+        <label class="find"><span id="lens"></span><input type="search" id="find" placeholder="find: try delete or bones" aria-label="find an icon" autocomplete="off" spellcheck="false" data-tymbal="type"></label>
         <div class="tabs" id="variant" role="group" aria-label="Variant"></div>
         <div class="tabs" id="size" role="group" aria-label="Size"></div>
       </div>
       <div class="browse">
         <div><ul class="icons" id="grid"></ul><p class="nothing" id="nothing" role="status"></p></div>
-        <div class="shown" id="shown"></div>
+        <div class="shown" id="shown">
+          <button type="button" class="face" aria-label="The chosen icon, drawn in characters. Press it for the next one"><canvas aria-hidden="true"></canvas></button>
+          <p><b id="face-name"></b> <span id="face-job"></span></p>
+          <div class="takes" id="takes"></div>
+        </div>
       </div>
     </section>
     <section class="wide" id="in-an-app">
@@ -280,7 +280,13 @@ tr:has(.named) > * { vertical-align: middle; }
     </section>
     <div class="docs" id="docs">
       <nav class="menu" aria-label="Docs"><ul><li><a href="#install"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M5 1h6v1H5zM8 2h1v1H8zM8 3h1v1H8zM4 4h9v1H4zM5 5h1v1H5zM10 5h1v1H10zM5 6h1v1H5zM10 6h1v1H10zM5 7h1v1H5zM10 7h1v1H10zM5 8h1v1H5zM8 8h3v1H8zM5 9h1v1H5zM10 9h1v1H10zM5 10h1v1H5zM10 10h1v1H10zM5 11h2v1H5zM9 11h2v1H9zM6 12h4v1H6zM8 13h1v1H8zM8 14h1v1H8zM8 15h1v1H8z"/></svg>Install</a></li><li><a href="#react"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M7 2h5v1H7zM4 3h10v1H4zM3 4h2v1H3zM13 4h1v1H13zM2 5h2v1H2zM9 5h2v1H9zM13 5h2v1H13zM2 6h1v1H2zM6 6h5v1H6zM14 6h1v1H14zM1 7h2v1H1zM5 7h2v1H5zM10 7h2v1H10zM14 7h1v1H14zM1 8h1v1H1zM5 8h1v1H5zM9 8h2v1H9zM13 8h2v1H13zM1 9h1v1H1zM5 9h5v1H5zM13 9h1v1H13zM1 10h2v1H1zM5 10h2v1H5zM12 10h2v1H12zM2 11h1v1H2zM11 11h2v1H11zM2 12h10v1H2zM4 13h5v1H4z"/></svg>React</a></li><li><a href="#size"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M5 3h6v1H5zM3 4h3v1H3zM10 4h3v1H10zM3 5h2v1H3zM12 5h1v1H12zM2 6h2v1H2zM8 6h1v1H8zM12 6h2v1H12zM1 7h2v1H1zM8 7h1v1H8zM13 7h2v1H13zM1 8h1v1H1zM8 8h1v1H8zM14 8h1v1H14zM1 9h2v1H1zM8 9h1v1H8zM13 9h2v1H13zM2 10h2v1H2zM8 10h1v1H8zM12 10h2v1H12zM3 11h3v1H3zM10 11h3v1H10zM5 12h6v1H5z"/></svg>Size</a></li><li><a href="#colour"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M8 1h1v1H8zM7 2h3v1H7zM6 3h4v1H6zM6 4h2v1H6zM9 4h2v1H9zM5 5h2v1H5zM9 5h2v1H9zM4 6h2v1H4zM10 6h2v1H10zM4 7h1v1H4zM11 7h1v1H11zM3 8h2v1H3zM11 8h2v1H11zM3 9h1v1H3zM12 9h1v1H12zM3 10h1v1H3zM12 10h1v1H12zM3 11h1v1H3zM12 11h1v1H12zM3 12h2v1H3zM11 12h2v1H11zM4 13h3v1H4zM10 13h2v1H10zM5 14h6v1H5z"/></svg>Colour</a></li><li><a href="#variants"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M7 1h6v1H7zM6 2h3v1H6zM12 2h3v1H12zM13 3h2v1H13zM4 4h5v1H4zM14 4h1v1H14zM3 5h2v1H3zM8 5h2v1H8zM14 5h1v1H14zM2 6h2v1H2zM9 6h2v1H9zM14 6h1v1H14zM2 7h1v1H2zM6 7h1v1H6zM10 7h1v1H10zM14 7h1v1H14zM2 8h1v1H2zM4 8h4v1H4zM10 8h1v1H10zM14 8h1v1H14zM2 9h1v1H2zM6 9h1v1H6zM10 9h1v1H10zM14 9h1v1H14zM2 10h1v1H2zM6 10h1v1H6zM10 10h1v1H10zM14 10h1v1H14zM2 11h1v1H2zM6 11h1v1H6zM10 11h1v1H10zM14 11h1v1H14zM2 12h1v1H2zM10 12h1v1H10zM12 12h3v1H12zM2 13h1v1H2zM10 13h1v1H10zM2 14h9v1H2z"/></svg>Variants</a></li><li><a href="#accessibility"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M3 3h3v1H3zM10 3h3v1H10zM2 4h12v1H2zM1 5h1v1H1zM3 5h3v1H3zM10 5h3v1H10zM14 5h1v1H14zM0 6h1v1H0zM4 6h1v1H4zM11 6h1v1H11zM15 6h1v1H15zM0 7h1v1H0zM15 7h1v1H15zM1 8h1v1H1zM14 8h1v1H14zM2 9h1v1H2zM13 9h1v1H13zM3 10h2v1H3zM11 10h2v1H11zM5 11h6v1H5z"/></svg>Accessibility</a></li><li><a href="#without-react"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M9 1h2v1H9zM8 2h4v1H8zM8 3h1v1H8zM11 3h2v1H11zM8 4h2v1H8zM11 4h3v1H11zM7 5h3v1H7zM13 5h2v1H13zM6 6h3v1H6zM10 6h2v1H10zM13 6h2v1H13zM5 7h3v1H5zM9 7h5v1H9zM2 8h5v1H2zM8 8h3v1H8zM1 9h2v1H1zM4 9h2v1H4zM7 9h3v1H7zM1 10h2v1H1zM6 10h3v1H6zM2 11h3v1H2zM6 11h2v1H6zM3 12h2v1H3zM7 12h1v1H7zM4 13h4v1H4zM5 14h2v1H5z"/></svg>Without React</a></li><li><a href="#in-a-terminal"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M5 1h6v1H5zM4 2h3v1H4zM10 2h2v1H10zM3 3h2v1H3zM11 3h2v1H11zM2 4h2v1H2zM6 4h2v1H6zM12 4h2v1H12zM2 5h1v1H2zM5 5h2v1H5zM13 5h1v1H13zM2 6h1v1H2zM5 6h1v1H5zM13 6h1v1H13zM2 7h1v1H2zM13 7h1v1H13zM2 8h2v1H2zM12 8h2v1H12zM3 9h1v1H3zM12 9h1v1H12zM3 10h2v1H3zM11 10h2v1H11zM4 11h3v1H4zM9 11h3v1H9zM3 12h2v1H3zM6 12h5v1H6zM12 12h1v1H12zM2 13h3v1H2zM12 13h2v1H12zM2 14h12v1H2z"/></svg>In a terminal</a></li><li><a href="#with-an-agent"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M8 0h1v1H8zM8 1h1v1H8zM7 2h2v1H7zM1 3h4v1H1zM6 3h4v1H6zM11 3h4v1H11zM1 4h1v1H1zM4 4h8v1H4zM14 4h1v1H14zM1 5h1v1H1zM5 5h6v1H5zM14 5h1v1H14zM1 6h1v1H1zM6 6h4v1H6zM14 6h1v1H14zM1 7h3v1H1zM6 7h4v1H6zM12 7h3v1H12zM2 8h5v1H2zM9 8h5v1H9zM6 9h1v1H6zM9 9h1v1H9zM5 10h2v1H5zM9 10h2v1H9zM4 11h3v1H4zM9 11h3v1H9zM3 12h2v1H3zM6 12h4v1H6zM11 12h2v1H11zM2 13h2v1H2zM7 13h3v1H7zM12 13h2v1H12zM2 14h1v1H2zM7 14h2v1H7zM13 14h1v1H13z"/></svg>With an agent</a></li><li><a href="#what-they-stand-for"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M1 2h6v1H1zM10 2h5v1H10zM1 3h1v1H1zM5 3h3v1H5zM9 3h3v1H9zM14 3h1v1H14zM1 4h1v1H1zM7 4h3v1H7zM14 4h1v1H14zM1 5h1v1H1zM8 5h1v1H8zM14 5h1v1H14zM1 6h1v1H1zM4 6h2v1H4zM8 6h1v1H8zM10 6h3v1H10zM14 6h1v1H14zM1 7h1v1H1zM8 7h1v1H8zM14 7h1v1H14zM1 8h1v1H1zM4 8h2v1H4zM8 8h1v1H8zM10 8h3v1H10zM14 8h1v1H14zM1 9h1v1H1zM8 9h1v1H8zM14 9h1v1H14zM1 10h1v1H1zM8 10h1v1H8zM14 10h1v1H14zM1 11h1v1H1zM8 11h1v1H8zM14 11h1v1H14zM1 12h6v1H1zM8 12h1v1H8zM10 12h5v1H10zM5 13h7v1H5zM7 14h3v1H7z"/></svg>What they stand for</a></li><li><a href="#what-it-takes-care-of"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M7 1h3v1H7zM4 2h4v1H4zM9 2h4v1H9zM2 3h4v1H2zM11 3h4v1H11zM2 4h1v1H2zM14 4h1v1H14zM2 5h1v1H2zM14 5h1v1H14zM2 6h1v1H2zM7 6h3v1H7zM13 6h2v1H13zM2 7h2v1H2zM6 7h5v1H6zM13 7h2v1H13zM2 8h2v1H2zM5 8h2v1H5zM9 8h2v1H9zM13 8h1v1H13zM3 9h1v1H3zM12 9h2v1H12zM3 10h2v1H3zM12 10h2v1H12zM4 11h1v1H4zM11 11h2v1H11zM4 12h2v1H4zM10 12h2v1H10zM5 13h3v1H5zM9 13h2v1H9zM7 14h3v1H7z"/></svg>What it takes care of</a></li><li><a href="#your-own-icons"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M9 2h6v1H9zM7 3h4v1H7zM13 3h2v1H13zM6 4h2v1H6zM13 4h2v1H13zM5 5h2v1H5zM13 5h1v1H13zM5 6h1v1H5zM8 6h1v1H8zM12 6h2v1H12zM4 7h2v1H4zM7 7h2v1H7zM11 7h2v1H11zM4 8h1v1H4zM6 8h2v1H6zM10 8h2v1H10zM4 9h7v1H4zM4 10h5v1H4zM4 11h2v1H4zM3 12h2v1H3zM2 13h2v1H2zM2 14h1v1H2zM8 14h6v1H8z"/></svg>Your own icons</a></li><li><a href="#thanks"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M6 1h5v1H6zM5 2h2v1H5zM10 2h2v1H10zM4 3h2v1H4zM8 3h1v1H8zM11 3h2v1H11zM4 4h1v1H4zM6 4h4v1H6zM12 4h1v1H12zM4 5h1v1H4zM6 5h1v1H6zM9 5h1v1H9zM12 5h1v1H12zM4 6h1v1H4zM6 6h1v1H6zM12 6h1v1H12zM4 7h2v1H4zM11 7h2v1H11zM5 8h2v1H5zM10 8h2v1H10zM6 9h5v1H6zM8 10h1v1H8zM8 11h1v1H8zM10 11h2v1H10zM8 12h3v1H8zM8 13h2v1H8zM8 14h1v1H8z"/></svg>Thanks</a></li><li><a href="#license"><svg class="dots" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M6 1h4v1H6zM6 2h1v1H6zM9 2h1v1H9zM6 3h4v1H6zM4 4h8v1H4zM4 5h1v1H4zM6 5h1v1H6zM9 5h1v1H9zM11 5h2v1H11zM4 6h1v1H4zM6 6h1v1H6zM8 6h2v1H8zM11 6h2v1H11zM4 7h3v1H4zM8 7h4v1H8zM8 8h1v1H8zM8 9h1v1H8zM8 10h1v1H8zM8 11h3v1H8zM8 12h1v1H8zM8 13h1v1H8zM8 14h3v1H8z"/></svg>License</a></li></ul></nav>
-      <div class="pages"><section id="install"><h2><svg class="dots" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges"><path d="M8 0h8v1H8zM8 1h8v1H8zM11 2h2v1H11zM11 3h2v1H11zM11 4h2v1H11zM11 5h2v1H11zM5 6h14v1H5zM5 7h14v1H5zM8 9h8v1H8zM8 10h8v1H8zM8 11h4v1H8zM8 12h5v1H8zM14 12h2v1H14zM8 13h6v1H8zM15 13h1v1H15zM8 14h4v1H8zM8 15h6v1H8zM15 15h1v1H15zM8 16h3v1H8zM12 16h1v1H12zM14 16h2v1H14zM8 17h4v1H8zM13 17h2v1H13zM9 18h5v1H9zM11 19h1v1H11zM11 20h1v1H11zM11 21h1v1H11zM11 22h1v1H11zM11 23h1v1H11z"/></svg>Install</h2><p>For a website:</p>
+      <div class="pages">
+        <div class="about-them">
+          <p class="lead"><strong>sixty-two icons</strong>, shaded or in line. a <strong>coffin</strong> deletes, a <strong>crystal ball</strong> is a terminal. <strong>the same dots</strong> on a page and in a terminal.</p>
+          <p class="why">purpura are the spots blood makes under the skin, and these icons are made of spots.</p>
+      <div class="code ask"><pre tabindex="0"><code id="ask-1"><span class="sh">Set up Purpura from <b>https://github.com/ouaickaka/purpura</b> and read its skill.</span></code></pre><span class="copy"><button type="button" class="copy-button" data-copy="ask-1" aria-label="Copy code 1">copy</button><span class="tip" role="status"></span></span></div>
+        </div>
+        <section id="install"><h2><svg class="dots" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges"><path d="M8 0h8v1H8zM8 1h8v1H8zM11 2h2v1H11zM11 3h2v1H11zM11 4h2v1H11zM11 5h2v1H11zM5 6h14v1H5zM5 7h14v1H5zM8 9h8v1H8zM8 10h8v1H8zM8 11h4v1H8zM8 12h5v1H8zM14 12h2v1H14zM8 13h6v1H8zM15 13h1v1H15zM8 14h4v1H8zM8 15h6v1H8zM15 15h1v1H15zM8 16h3v1H8zM12 16h1v1H12zM14 16h2v1H14zM8 17h4v1H8zM13 17h2v1H13zM9 18h5v1H9zM11 19h1v1H11zM11 20h1v1H11zM11 21h1v1H11zM11 22h1v1H11zM11 23h1v1H11z"/></svg>Install</h2><p>For a website:</p>
 <div class="code"><pre tabindex="0"><code id="code-2"><span class="sh">npm install @ouaickaka/purpura</span></code></pre><span class="copy"><button type="button" class="copy-button" data-copy="code-2" aria-label="Copy command 2">copy</button><span class="tip" role="status"></span></span></div>
 <p>For a terminal app, in the folder of its <code>package.blood</code>. It asks for no permissions. Blood 0.0.21 or newer.</p>
 <div class="code"><pre tabindex="0"><code id="code-3"><span class="sh">blood pkg add github:ouaickaka/purpura@v0.3.0 --path purpura</span></code></pre><span class="copy"><button type="button" class="copy-button" data-copy="code-3" aria-label="Copy command 3">copy</button><span class="tip" role="status"></span></span></div></section>
@@ -693,7 +699,7 @@ document.addEventListener('click', async (e) => {
 });
 
 // Every icon
-const chosen = { variant: 'shaded', size: 48, name: 'ghost' };
+const chosen = { variant: 'shaded', size: 48, name: 'bot' };
 for (const [id, all] of [['variant', ['shaded', 'line']], ['size', [16, 24, 48]]]) {
   $(id).innerHTML = all.map((x) => `<button type="button" data-tymbal="select" data-pick="${x}">${x}</button>`).join('');
   $(id).addEventListener('click', (e) => { const to = e.target.dataset.pick; if (to) { chosen[id] = id === 'size' ? +to : to; show(); } });
@@ -722,17 +728,18 @@ const TAKE = {
   Blood: () => `purpura.Icon.${component(chosen.name)}.picture(.${{ 16: 'Small', 24: 'Medium', 48: 'Large' }[chosen.size]}${chosen.variant === 'line' ? ', .Line' : ''}).text()`,
   character: () => ICONS[chosen.name].glyph,
 };
-$('shown').addEventListener('click', async (e) => { const how = e.target.dataset.take; if (how) { const said = await copy(TAKE[how]()); tell($('shown').querySelector('output'), said); } });
+$('takes').innerHTML = `<span>copy</span>${Object.keys(TAKE).map((t) => `<button type="button" data-take="${t}">${t}</button>`).join('')}<output></output>`;
+$('takes').addEventListener('click', async (e) => { const how = e.target.dataset.take; if (how) { const said = await copy(TAKE[how]()); tell($('takes').querySelector('output'), said); } });
 function show() {
   for (const id of ['variant', 'size']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.pick === String(chosen[id]));
   for (const b of cells) {
     b.firstChild.innerHTML = icon(b.dataset.name, chosen.size, chosen.variant);
     b.setAttribute('aria-pressed', b.dataset.name === chosen.name);
   }
-  const big = icon(chosen.name, chosen.size, chosen.variant).replace(/width="\d+" height="\d+"/, 'width="96" height="96"');
-  $('shown').innerHTML = `${big}<p>${chosen.name} <span>${ICONS[chosen.name].job}</span></p><div class="takes"><span>copy</span>${Object.keys(TAKE).map((t) => `<button type="button" data-take="${t}">${t}</button>`).join('')}<output></output></div>`;
+  $('face-name').textContent = chosen.name;
+  $('face-job').textContent = ICONS[chosen.name].job;
+  draws(chosen.name, chosen.variant);
 }
-show();
 
 // The menu beside the docs shows where you are.
 const links = new Map([...document.querySelectorAll('.menu a')].map((a) => [a.hash.slice(1), a]));
@@ -742,8 +749,8 @@ const where = new IntersectionObserver((seen) => {
 }, { rootMargin: '-20% 0px -75%' });
 for (const id of links.keys()) where.observe($(id));
 
-// The small wordmark comes when the big one has gone.
-new IntersectionObserver(([big]) => document.querySelector('.small-mark').classList.toggle('away', big.isIntersecting)).observe(document.querySelector('h1'));
+// The wordmark grows small once the top of the page has gone.
+new IntersectionObserver(([top]) => document.querySelector('.bar-top').classList.toggle('stuck', !top.isIntersecting)).observe($('top'));
 
 // In an app
 const app = { page: 'chat', asked: true, find: '', eye: true, files: [['folder', 'sounds', '4 files'], ['file', 'main.blood', '2 KB'], ['file', 'notes.md', '1 KB'], ['lock', 'keys.env', 'locked'], ['disk', 'chats.db', '18 MB'], ['bag', 'tymbal', 'package']], seen: false };
@@ -798,22 +805,23 @@ $('pane').addEventListener('input', (e) => {
 });
 draw();
 
-// The picture at the top: an icon's 48 by 48 dots, each a character. It bleeds from one icon into the next.
+// The chosen icon, large: its 48 by 48 dots, each a character. It bleeds from one icon into the next.
 const canvas = document.querySelector('.face canvas'), g = canvas.getContext('2d');
 const SIDE = 48, MARKS = '.:-=+*oa#%@', LEVELS = 24, LAST = 900;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const FACES = ['bot', 'skull', 'ghost', 'candle', 'heart', 'bug', 'lantern', 'crown', 'lock', 'terminal', 'trash', 'web', 'rose', 'eye', 'refresh', 'bell'];
-let face = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
+let drawn = '', atlas, dot, before, after = new Float32Array(SIDE * SIDE), start = -LAST, pointer = null, moving = false;
 
 /** How bright each dot is: by how many are lit around it, and from the upper left. */
-function lights(name) {
-  const bits = atob(ICONS[name].shaded[2]);
+function lights(name, variant) {
+  const bits = atob(ICONS[name][variant][2]);
   const on = (x, y) => x >= 0 && y >= 0 && x < SIDE && y < SIDE ? (bits.charCodeAt((y * SIDE + x) >> 3) >> (7 - ((y * SIDE + x) & 7))) & 1 : 0;
   return Float32Array.from({ length: SIDE * SIDE }, (_, k) => {
     const x = k % SIDE, y = Math.floor(k / SIDE);
     let near = 0;
     for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) near += on(x + a, y + b);
-    return on(x, y) ? 0.3 + 0.7 * (near / 25) ** 1.4 * (1.12 - 0.5 * (x + y) / (2 * SIDE)) : 0;
+    // A line has few dots about it, so it is lit for itself.
+    const base = variant === 'line' ? 0.62 : 0.3;
+    return on(x, y) ? base + (1 - base) * (near / 25) ** 1.4 * (1.12 - 0.5 * (x + y) / (2 * SIDE)) : 0;
   });
 }
 function size() {
@@ -855,16 +863,23 @@ function paint(now) {
   if (moving) requestAnimationFrame(paint);
 }
 const repaint = () => { if (atlas && !moving) { moving = true; requestAnimationFrame(paint); } };
-function title() { $('face-name').textContent = FACES[face]; $('face-job').textContent = ICONS[FACES[face]].job; }
+function draws(name, variant) {
+  if (drawn === `${name} ${variant}`) return;
+  before = after; after = lights(name, variant); start = drawn ? performance.now() : -LAST;
+  drawn = `${name} ${variant}`;
+  repaint();
+}
+// The next of the icons that the search has left.
 document.querySelector('.face').addEventListener('click', () => {
-  face = (face + 1) % FACES.length;
-  before = after; after = lights(FACES[face]); start = performance.now();
-  title(); repaint(); play('navigate', { weight: 'subtle' });
+  const left = cells.filter((b) => !b.parentElement.hidden);
+  if (!left.length) return;
+  chosen.name = left[(left.findIndex((b) => b.dataset.name === chosen.name) + 1) % left.length].dataset.name;
+  show(); play('navigate', { weight: 'subtle' });
 });
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / b.width * SIDE, y: (e.clientY - b.top) / b.height * SIDE }; repaint(); });
 canvas.addEventListener('pointerleave', () => { pointer = null; repaint(); });
 new ResizeObserver(() => { if (size()) repaint(); }).observe(canvas);
-title();
+show();
 
 </script>
 </body>

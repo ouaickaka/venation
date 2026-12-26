@@ -38,7 +38,7 @@ document.addEventListener('click', async (e) => {
 });
 
 // Every icon
-const chosen = { variant: 'shaded', size: 48, name: 'ghost' };
+const chosen = { variant: 'shaded', size: 48, name: 'bot' };
 for (const [id, all] of [['variant', ['shaded', 'line']], ['size', [16, 24, 48]]]) {
   $(id).innerHTML = all.map((x) => `<button type="button" data-tymbal="select" data-pick="${x}">${x}</button>`).join('');
   $(id).addEventListener('click', (e) => { const to = e.target.dataset.pick; if (to) { chosen[id] = id === 'size' ? +to : to; show(); } });
@@ -67,17 +67,18 @@ const TAKE = {
   Blood: () => `purpura.Icon.${component(chosen.name)}.picture(.${{ 16: 'Small', 24: 'Medium', 48: 'Large' }[chosen.size]}${chosen.variant === 'line' ? ', .Line' : ''}).text()`,
   character: () => ICONS[chosen.name].glyph,
 };
-$('shown').addEventListener('click', async (e) => { const how = e.target.dataset.take; if (how) { const said = await copy(TAKE[how]()); tell($('shown').querySelector('output'), said); } });
+$('takes').innerHTML = `<span>copy</span>${Object.keys(TAKE).map((t) => `<button type="button" data-take="${t}">${t}</button>`).join('')}<output></output>`;
+$('takes').addEventListener('click', async (e) => { const how = e.target.dataset.take; if (how) { const said = await copy(TAKE[how]()); tell($('takes').querySelector('output'), said); } });
 function show() {
   for (const id of ['variant', 'size']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.pick === String(chosen[id]));
   for (const b of cells) {
     b.firstChild.innerHTML = icon(b.dataset.name, chosen.size, chosen.variant);
     b.setAttribute('aria-pressed', b.dataset.name === chosen.name);
   }
-  const big = icon(chosen.name, chosen.size, chosen.variant).replace(/width="\d+" height="\d+"/, 'width="96" height="96"');
-  $('shown').innerHTML = `${big}<p>${chosen.name} <span>${ICONS[chosen.name].job}</span></p><div class="takes"><span>copy</span>${Object.keys(TAKE).map((t) => `<button type="button" data-take="${t}">${t}</button>`).join('')}<output></output></div>`;
+  $('face-name').textContent = chosen.name;
+  $('face-job').textContent = ICONS[chosen.name].job;
+  draws(chosen.name, chosen.variant);
 }
-show();
 
 // The menu beside the docs shows where you are.
 const links = new Map([...document.querySelectorAll('.menu a')].map((a) => [a.hash.slice(1), a]));
@@ -87,8 +88,8 @@ const where = new IntersectionObserver((seen) => {
 }, { rootMargin: '-20% 0px -75%' });
 for (const id of links.keys()) where.observe($(id));
 
-// The small wordmark comes when the big one has gone.
-new IntersectionObserver(([big]) => document.querySelector('.small-mark').classList.toggle('away', big.isIntersecting)).observe(document.querySelector('h1'));
+// The wordmark grows small once the top of the page has gone.
+new IntersectionObserver(([top]) => document.querySelector('.bar-top').classList.toggle('stuck', !top.isIntersecting)).observe($('top'));
 
 // In an app
 const app = { page: 'chat', asked: true, find: '', eye: true, files: [['folder', 'sounds', '4 files'], ['file', 'main.blood', '2 KB'], ['file', 'notes.md', '1 KB'], ['lock', 'keys.env', 'locked'], ['disk', 'chats.db', '18 MB'], ['bag', 'tymbal', 'package']], seen: false };
@@ -143,22 +144,23 @@ $('pane').addEventListener('input', (e) => {
 });
 draw();
 
-// The picture at the top: an icon's 48 by 48 dots, each a character. It bleeds from one icon into the next.
+// The chosen icon, large: its 48 by 48 dots, each a character. It bleeds from one icon into the next.
 const canvas = document.querySelector('.face canvas'), g = canvas.getContext('2d');
 const SIDE = 48, MARKS = '.:-=+*oa#%@', LEVELS = 24, LAST = 900;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const FACES = ['bot', 'skull', 'ghost', 'candle', 'heart', 'bug', 'lantern', 'crown', 'lock', 'terminal', 'trash', 'web', 'rose', 'eye', 'refresh', 'bell'];
-let face = 0, atlas, dot, before = new Float32Array(SIDE * SIDE), after = lights('bot'), start = -LAST, pointer = null, moving = false;
+let drawn = '', atlas, dot, before, after = new Float32Array(SIDE * SIDE), start = -LAST, pointer = null, moving = false;
 
 /** How bright each dot is: by how many are lit around it, and from the upper left. */
-function lights(name) {
-  const bits = atob(ICONS[name].shaded[2]);
+function lights(name, variant) {
+  const bits = atob(ICONS[name][variant][2]);
   const on = (x, y) => x >= 0 && y >= 0 && x < SIDE && y < SIDE ? (bits.charCodeAt((y * SIDE + x) >> 3) >> (7 - ((y * SIDE + x) & 7))) & 1 : 0;
   return Float32Array.from({ length: SIDE * SIDE }, (_, k) => {
     const x = k % SIDE, y = Math.floor(k / SIDE);
     let near = 0;
     for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) near += on(x + a, y + b);
-    return on(x, y) ? 0.3 + 0.7 * (near / 25) ** 1.4 * (1.12 - 0.5 * (x + y) / (2 * SIDE)) : 0;
+    // A line has few dots about it, so it is lit for itself.
+    const base = variant === 'line' ? 0.62 : 0.3;
+    return on(x, y) ? base + (1 - base) * (near / 25) ** 1.4 * (1.12 - 0.5 * (x + y) / (2 * SIDE)) : 0;
   });
 }
 function size() {
@@ -200,13 +202,20 @@ function paint(now) {
   if (moving) requestAnimationFrame(paint);
 }
 const repaint = () => { if (atlas && !moving) { moving = true; requestAnimationFrame(paint); } };
-function title() { $('face-name').textContent = FACES[face]; $('face-job').textContent = ICONS[FACES[face]].job; }
+function draws(name, variant) {
+  if (drawn === `${name} ${variant}`) return;
+  before = after; after = lights(name, variant); start = drawn ? performance.now() : -LAST;
+  drawn = `${name} ${variant}`;
+  repaint();
+}
+// The next of the icons that the search has left.
 document.querySelector('.face').addEventListener('click', () => {
-  face = (face + 1) % FACES.length;
-  before = after; after = lights(FACES[face]); start = performance.now();
-  title(); repaint(); play('navigate', { weight: 'subtle' });
+  const left = cells.filter((b) => !b.parentElement.hidden);
+  if (!left.length) return;
+  chosen.name = left[(left.findIndex((b) => b.dataset.name === chosen.name) + 1) % left.length].dataset.name;
+  show(); play('navigate', { weight: 'subtle' });
 });
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const b = canvas.getBoundingClientRect(); pointer = { x: (e.clientX - b.left) / b.width * SIDE, y: (e.clientY - b.top) / b.height * SIDE }; repaint(); });
 canvas.addEventListener('pointerleave', () => { pointer = null; repaint(); });
 new ResizeObserver(() => { if (size()) repaint(); }).observe(canvas);
-title();
+show();
