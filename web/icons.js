@@ -1,4 +1,4 @@
-// Made by `venation write`. Edit venation/icons.blood.
+// Made by `drawblud write`. Edit drawblud/icons.blood.
 export const Check = ['AAAAHAAfAA8AHwAYIDBwYPDA8MAZgA8ADwAPgAMAAAA=', 'AAAAAABwAAB4AAB+AAB/AAA/AAB+AADgAADgAAHAPAOAPAeA/AcA+A4A/BwATjwAB7gAA/AAA/AAA/gAAfgAAHgAACAAAAAA'];
 export const Close = ['EAg4HHge+B98Pg5wBuABwAPAB+AOcHw++B94HjgcEAg=', 'BAAgHgB4HwD4fwD+fgB+/gD/fwH+N4PMA8eAAe8AAN4AADwAAHgAAPYAAe8AA8eAN4PMfwH+/gD/fgB+fwD+HwD4HgB4BAAg'];
 export const Search = ['AAAAACAEYAZAAnw+ZmbDw5GRw8PDw35+GBgAAAAAAAA=', 'AAAAAAAAAAAAMAAYMAAMMAAMIAAEbwD2f8P+eeeeYH4G5H5HzDzDyDyD4H4HYGYGeeeeP8P8DwDwAAAAAAAAAAAAAAAAAAAA'];

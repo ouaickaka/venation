@@ -1,4 +1,4 @@
-// Made by `venation write`. Edit venation/icons.blood.
+// Made by `drawblud write`. Edit drawblud/icons.blood.
 import type { IconData } from './dots.js';
 export const Check: IconData;
 export const Close: IconData;

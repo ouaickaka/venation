@@ -61,10 +61,10 @@ $('find').addEventListener('input', () => {
 
 const from = () => `${chosen.variant === 'line' ? '/line' : ''}${chosen.size === 48 ? '/large' : ''}`;
 const TAKE = {
-  React: () => `import { ${component(chosen.name)} } from '@ouaickaka/venation/react${from()}';\n\n<${component(chosen.name)} size={${chosen.size}} />`,
-  JavaScript: () => `import { svg } from '@ouaickaka/venation';\nimport { ${component(chosen.name)} } from '@ouaickaka/venation${from()}';\n\nsvg(${component(chosen.name)}, { size: ${chosen.size} })`,
+  React: () => `import { ${component(chosen.name)} } from '@ouaickaka/drawblud/react${from()}';\n\n<${component(chosen.name)} size={${chosen.size}} />`,
+  JavaScript: () => `import { svg } from '@ouaickaka/drawblud';\nimport { ${component(chosen.name)} } from '@ouaickaka/drawblud${from()}';\n\nsvg(${component(chosen.name)}, { size: ${chosen.size} })`,
   SVG: () => icon(chosen.name, chosen.size, chosen.variant).replace('class="dots" ', ''),
-  Blood: () => `venation.Icon.${component(chosen.name)}.picture(.${{ 16: 'Small', 24: 'Medium', 48: 'Large' }[chosen.size]}${chosen.variant === 'line' ? ', .Line' : ''}).text()`,
+  Blood: () => `drawblud.Icon.${component(chosen.name)}.picture(.${{ 16: 'Small', 24: 'Medium', 48: 'Large' }[chosen.size]}${chosen.variant === 'line' ? ', .Line' : ''}).text()`,
   character: () => ICONS[chosen.name].glyph,
 };
 $('shown').addEventListener('click', async (e) => { const how = e.target.dataset.take; if (how) { const said = await copy(TAKE[how]()); tell($('shown').querySelector('output'), said); } });

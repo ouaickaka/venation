@@ -33,8 +33,8 @@ jobs:
           echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
       - run: blood check
       - run: blood test
-      - run: blood build venation_cli.main --release -o venation-bin
+      - run: blood build drawblud_cli.main --release -o drawblud-bin
       - name: The files are the ones Blood makes
-        run: ./venation-bin write . && git diff --exit-code svg web
+        run: ./drawblud-bin write . && git diff --exit-code svg web
       - name: The browser shows the same dots
         run: node web/test.mjs

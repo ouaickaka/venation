@@ -1,6 +1,6 @@
 {
-  "name": "@ouaickaka/venation",
-  "version": "0.2.0",
+  "name": "@ouaickaka/drawblud",
+  "version": "0.3.0",
   "description": "Icons for terminal apps and websites, written in Blood. The same dots in both. No dependencies.",
   "type": "module",
   "exports": {
@@ -55,9 +55,9 @@
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ouaickaka/venation.git"
+    "url": "git+https://github.com/ouaickaka/drawblud.git"
   },
-  "homepage": "https://venation.byeblud.com/",
+  "homepage": "https://drawblud.byeblud.com/",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

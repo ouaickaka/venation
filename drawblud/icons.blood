@@ -3,7 +3,7 @@
 /// - One colour. Shade is fewer dots, never another colour.
 /// - Parts are held apart by a dark gap.
 /// - Where Blood has its own picture for something, it is that one: a knife edits, a coffin deletes.
-namespace venation
+namespace drawblud
 
 @derive(Copy, Eq, Hash)
 pub enum Icon { Check, Close, Search, Settings, Bell, Terminal, Folder, Trash, User, Heart, Clock, Disk, Plus, File, Edit, Lock, Eye, Play, Warning, Chat, Bot, Bug, Bolt, Drop, Vial, Syringe, Bag, Vein, Pulse, Skull, Cell, Link, Bone, Stop, Send, Refresh, Home, Key, Book, Quill, Build, Web, Mail, Moon, Ghost, Pause, Download, Copy, Upload, Undo, Image, Sound, Mute, Rose, Shield, Crown, Filter, Calendar, Candle, Lantern, Hide, Unlock }

@@ -1,9 +1,9 @@
 ---
-name: venation
-description: Add icons to a Blood terminal app or to a website with venation. Use when asked for icons in a Blood project, when a design should look like Blood's (gothic, dotted, one colour), or when a project already uses venation and an icon has to be chosen, added or changed.
+name: drawblud
+description: Add icons to a Blood terminal app or to a website with drawblud. Use when asked for icons in a Blood project, when a design should look like Blood's (gothic, dotted, one colour), or when a project already uses drawblud and an icon has to be chosen, added or changed.
 ---
 
-# venation
+# drawblud
 
 Sixty-two icons, shaded or in line. The same dots are SVG on a website and text in a terminal. No dependencies.
 
@@ -14,15 +14,15 @@ First find out which kind of project this is: `package.blood` means a terminal a
 1. Install it with the project's own package manager:
 
    ```sh
-   npm install @ouaickaka/venation
+   npm install @ouaickaka/drawblud
    ```
 
 2. React 19 or newer: every icon is a component, named as in the table below.
 
    ```jsx
-   import { Trash } from '@ouaickaka/venation/react';             // shaded, 16 and 24
-   import { Trash as LineTrash } from '@ouaickaka/venation/react/line'; // line, 16 and 24
-   import { Trash as BigTrash } from '@ouaickaka/venation/react/large'; // shaded, 48. Line: react/line/large
+   import { Trash } from '@ouaickaka/drawblud/react';             // shaded, 16 and 24
+   import { Trash as LineTrash } from '@ouaickaka/drawblud/react/line'; // line, 16 and 24
+   import { Trash as BigTrash } from '@ouaickaka/drawblud/react/large'; // shaded, 48. Line: react/line/large
 
    <button aria-label="Delete"><Trash size={16} /></button>
    ```
@@ -30,11 +30,11 @@ First find out which kind of project this is: `package.blood` means a terminal a
 3. Anything else: `svg(icon, { size, label })` gives SVG text.
 
    ```js
-   import { Trash, svg } from '@ouaickaka/venation'; // also /line, /large, /line/large for the icons; svg is only here
+   import { Trash, svg } from '@ouaickaka/drawblud'; // also /line, /large, /line/large for the icons; svg is only here
    element.innerHTML = svg(Trash, { size: 16 });
    ```
 
-   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.2.0/web/index.js`.
+   With no build step, import from `https://cdn.jsdelivr.net/gh/ouaickaka/drawblud@v0.3.0/web/index.js`.
 
 4. Colour comes from the text: set `color` on the icon or around it. There is no stroke width to set.
 
@@ -43,15 +43,15 @@ First find out which kind of project this is: `package.blood` means a terminal a
 1. Install it, in the folder of the app's `package.blood`. It needs no caps:
 
    ```sh
-   blood pkg add github:ouaickaka/venation@v0.2.0 --path venation
+   blood pkg add github:ouaickaka/drawblud@v0.3.0 --path drawblud
    ```
 
 2. Draw one. Keep the text: it is the same every time.
 
    ```blood
-   let art = venation.Icon.Ghost.picture(.Small).text()          // 4 rows of 8 characters
-   let line = venation.Icon.Ghost.picture(.Medium, .Line).text() // 6 rows of 12. .Large is 12 rows of 24
-   let one = venation.Icon.Ghost.glyph()                         // one ordinary character, for a line of text
+   let art = drawblud.Icon.Ghost.picture(.Small).text()          // 4 rows of 8 characters
+   let line = drawblud.Icon.Ghost.picture(.Medium, .Line).text() // 6 rows of 12. .Large is 12 rows of 24
+   let one = drawblud.Icon.Ghost.glyph()                         // one ordinary character, for a line of text
    ```
 
    The text has a line break after every row and no colour. Colour it as the app colours other text.

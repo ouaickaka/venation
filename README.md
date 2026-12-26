@@ -1,12 +1,12 @@
-# venation
+# drawblud
 
-[![venation: a midge made of red characters](docs/media/venation.png)](https://venation.byeblud.com/)
+[![drawblud: a midge made of red characters](docs/media/drawblud.png)](https://drawblud.byeblud.com/)
 
-**[See every icon](https://venation.byeblud.com/)**
+**[See every icon](https://drawblud.byeblud.com/)**
 
 Icons for terminal apps and websites, written in [Blood](https://blood-lang.org). Sixty-two of them, shaded or in line. Both places show the same dots: as SVG on a page, as text in a terminal. No dependencies.
 
-They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a midge is a bot. A venation is the pattern of veins in an insect's wing.
+They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a midge is a bot. The name says how they are made, drawn in Blood, and drawing blood is what a midge does.
 
 ![All sixty-two icons, shaded and in line](docs/media/icons.png)
 
@@ -15,23 +15,23 @@ They are drawn for Blood: a coffin deletes, a crystal ball is a terminal and a m
 Paste this to it:
 
 ```text
-Set up venation from https://github.com/ouaickaka/venation and read its skill.
+Set up drawblud from https://github.com/ouaickaka/drawblud and read its skill.
 ```
 
-[The skill](https://github.com/ouaickaka/venation/blob/main/skills/venation/SKILL.md) tells it how to install venation in a terminal app or on a website, which icon stands for what, and which size to use where. To keep it, copy `skills/venation` into your agent's skills folder.
+[The skill](https://github.com/ouaickaka/drawblud/blob/main/skills/drawblud/SKILL.md) tells it how to install drawblud in a terminal app or on a website, which icon stands for what, and which size to use where. To keep it, copy `skills/drawblud` into your agent's skills folder.
 
 ## Install
 
 For a website:
 
 ```sh
-npm install @ouaickaka/venation
+npm install @ouaickaka/drawblud
 ```
 
 For a terminal app, in the folder of its `package.blood`. It asks for no permissions. Blood 0.0.21 or newer.
 
 ```sh
-blood pkg add github:ouaickaka/venation@v0.2.0 --path venation
+blood pkg add github:ouaickaka/drawblud@v0.3.0 --path drawblud
 ```
 
 ## React
@@ -39,7 +39,7 @@ blood pkg add github:ouaickaka/venation@v0.2.0 --path venation
 Each icon is a component. Import the ones you use; the rest stay out of your bundle.
 
 ```jsx
-import { Trash } from '@ouaickaka/venation/react';
+import { Trash } from '@ouaickaka/drawblud/react';
 
 export const Row = () => (
   <button>
@@ -61,8 +61,8 @@ They keep no state, so they work in server components. React 19 or newer. Types 
 Every icon is drawn three times, not stretched: 16, 24 and 48 dots wide. Each size has its own amount of detail.
 
 ```jsx
-import { Skull } from '@ouaickaka/venation/react';
-import { Skull as BigSkull } from '@ouaickaka/venation/react/large';
+import { Skull } from '@ouaickaka/drawblud/react';
+import { Skull as BigSkull } from '@ouaickaka/drawblud/react/large';
 
 <Skull size={16} />
 <Skull size={24} />
@@ -100,8 +100,8 @@ Each icon comes two ways, shaded and in line.
 The names are the same in both, so one can stand in for the other:
 
 ```jsx
-import * as shaded from '@ouaickaka/venation/react';
-import * as line from '@ouaickaka/venation/react/line';
+import * as shaded from '@ouaickaka/drawblud/react';
+import * as line from '@ouaickaka/drawblud/react/line';
 
 function Tab({ name, chosen }) {
   const Icon = (chosen ? shaded : line)[name];
@@ -109,7 +109,7 @@ function Tab({ name, chosen }) {
 }
 ```
 
-Importing everything like this puts all sixty-two in your bundle: about 5 KB compressed for each variant.
+Importing everything like this puts all sixty-two in your bundle: compressed, about 5.5 KB for shaded and 5 KB for line.
 
 Some icons are pairs, in the same shape and place, so a switch can swap them: `Eye` and `Hide`, `Lock` and `Unlock`, `Sound` and `Mute`, `Upload` and `Download`.
 
@@ -136,8 +136,8 @@ Some of these pictures are unusual. Put a word beside an icon the first time som
 `svg` makes any icon into SVG text.
 
 ```js
-import { Ghost, svg } from '@ouaickaka/venation';
-import { Ghost as LineGhost } from '@ouaickaka/venation/line';
+import { Ghost, svg } from '@ouaickaka/drawblud';
+import { Ghost as LineGhost } from '@ouaickaka/drawblud/line';
 
 document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24, label: 'Hidden' });
 ```
@@ -147,7 +147,7 @@ With no build step, load the same file from a CDN:
 ```html
 <span id="hidden"></span>
 <script type="module">
-  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/venation@v0.2.0/web/index.js';
+  import { Ghost, svg } from 'https://cdn.jsdelivr.net/gh/ouaickaka/drawblud@v0.3.0/web/index.js';
   document.querySelector('#hidden').innerHTML = svg(Ghost, { size: 24 });
 </script>
 ```
@@ -160,7 +160,7 @@ There are plain files too, in `svg/16`, `svg/24` and `svg/48`, and in `svg/16-li
 
 ```blood
 pub fn main() needs { std.sys.Host } {
-    let ghost = venation.Icon.Ghost.picture(.Small)
+    let ghost = drawblud.Icon.Ghost.picture(.Small)
     std.sys.Stdio.write_out(ghost.text()) ?? ()
 }
 ```
@@ -221,15 +221,15 @@ Most are what they look like. These are the ones to know.
 
 ## Your own icons
 
-The drawings are in `venation/icons.blood`: shapes on a grid of 24, lit and turned into dots by `picture.blood`. After changing one, make the files again:
+The drawings are in `drawblud/icons.blood`: shapes on a grid of 24, lit and turned into dots by `picture.blood`. After changing one, make the files again:
 
 ```sh
 blood check && blood test
-blood build venation_cli.main --release -o venation-bin
-./venation-bin write .         # the files in svg and web
-./venation-bin ghost           # see one here
-./venation-bin ghost large line
-./venation-bin list            # every icon and what it stands for
+blood build drawblud_cli.main --release -o drawblud-bin
+./drawblud-bin write .         # the files in svg and web
+./drawblud-bin ghost           # see one here
+./drawblud-bin ghost large line
+./drawblud-bin list            # every icon and what it stands for
 ```
 
 `docs/build.py` makes the site from this file. `review/sheet.mjs` makes a page of every icon at every size, with what is new or changed marked.

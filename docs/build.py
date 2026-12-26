@@ -119,7 +119,7 @@ def main():
     assert set(words) == set(pictures), set(words) ^ set(pictures)
     with tempfile.TemporaryDirectory() as t:
         cli = Path(t) / "cli"
-        subprocess.run([BLOOD, "build", "venation_cli.main", "--release", "-o", cli], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
+        subprocess.run([BLOOD, "build", "drawblud_cli.main", "--release", "-o", cli], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
         for l in subprocess.run([cli, "list"], capture_output=True, text=True, check=True).stdout.splitlines():
             name, job, glyph = l.split("\t")
             pictures[name] |= {"job": job, "glyph": glyph, "words": words[name]}

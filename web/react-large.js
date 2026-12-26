@@ -1,4 +1,4 @@
-// Made by `venation write`. Edit venation/icons.blood.
+// Made by `drawblud write`. Edit drawblud/icons.blood.
 import * as d from './icons-large.js';
 import { icon } from './component.js';
 export const Check = /*#__PURE__*/ icon(d.Check);

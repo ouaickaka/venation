@@ -5,7 +5,7 @@ import { status } from './status.mjs';
 
 const here = import.meta.dirname;
 const is = status();
-const names = execFileSync(`${here}/../venation-bin`, ['list'], { encoding: 'utf8' }).trim().split('\n').map((l) => l.split('\t')[0]);
+const names = execFileSync(`${here}/../drawblud-bin`, ['list'], { encoding: 'utf8' }).trim().split('\n').map((l) => l.split('\t')[0]);
 const picture = (folder, name, to) => readFileSync(`${here}/../svg/${folder}/${name}.svg`, 'utf8').replace(/width="\d+" height="\d+"/, `width="${to}" height="${to}"`);
 const sizes = [['shaded', ''], ['line', '-line']].flatMap(([v, end]) => [[48, 96], [24, 72], [16, 48]].map(([z, to]) => [z === 48 ? `${v}<br>48` : z, `${z}${end}`, to]));
 
@@ -20,7 +20,7 @@ function section(title, all) {
   return out;
 }
 
-writeFileSync(`${here}/sheet.html`, `<!doctype html><meta charset="utf-8"><title>venation: every icon</title><style>
+writeFileSync(`${here}/sheet.html`, `<!doctype html><meta charset="utf-8"><title>drawblud: every icon</title><style>
 body { margin: 0; padding: 8px 20px 24px; background: #0c0c0c; color: #e8e6e0; font: 14px Menlo, monospace; width: 1500px; box-sizing: border-box; }
 h2 { margin: 24px 0 12px; font-size: 22px; text-transform: uppercase; } small { color: #8d8885; }
 table { border-spacing: 0; margin-bottom: 20px; } td, th { width: 116px; padding: 7px 10px; text-align: center; font-weight: 400; box-sizing: border-box; }

@@ -1,4 +1,4 @@
-// Made by `venation write`. Edit venation/icons.blood.
+// Made by `drawblud write`. Edit drawblud/icons.blood.
 import type { Icon } from './component.js';
 export type { Icon, IconProps } from './component.js';
 export const Check: Icon;

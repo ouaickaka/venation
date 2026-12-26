@@ -1,5 +1,5 @@
 /// An icon as dots, each there or not. The web and the terminal show the same ones.
-namespace venation
+namespace drawblud
 
 /// Three pictures of each icon, not one stretched: 16, 24 or 48 dots each way. In a terminal, whose characters are
 /// four dots high, that is 4, 6 or 12 rows.

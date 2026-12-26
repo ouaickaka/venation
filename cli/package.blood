@@ -1,7 +1,7 @@
-/// `venation` from the shell, and what writes the web files.
+/// `drawblud` from the shell, and what writes the web files.
 Package {
-    name: "venation-cli"
-    version: "0.2.0"
-    entry: "venation_cli.main"
-    deps: [Dep { name: "venation" }]
+    name: "drawblud-cli"
+    version: "0.3.0"
+    entry: "drawblud_cli.main"
+    deps: [Dep { name: "drawblud" }]
 }
